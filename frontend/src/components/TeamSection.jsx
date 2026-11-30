@@ -1,6 +1,5 @@
 // components/TeamSection.jsx
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { 
   Mail,
   Globe,
@@ -107,13 +106,7 @@ export default function TeamSection() {
   return (
     <section className="team-section">
       <div className="team-container">
-        <motion.div
-          className="team-header"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
+        <div className="team-header">
          
           <h2>The People <span className="gradient-text">Powering</span> VproTech Digital</h2>
           <p>Meet the talented individuals behind our success</p>
@@ -124,7 +117,7 @@ export default function TeamSection() {
               Add Team Member
             </Link>
           )}
-        </motion.div>
+        </div>
 
         {/* Department Filters */}
         <div className="department-filters">
@@ -152,26 +145,21 @@ export default function TeamSection() {
           </div>
         ) : (
           <div className="team-grid">
-            {filteredMembers.map((member, index) => (
-              <motion.div
+            {filteredMembers.map((member) => (
+              <div
                 key={member._id}
                 className={`team-card ${!member.isActive ? 'inactive-member' : ''}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
               >
                 <div className="team-card-image">
                   <img
-                    src={member.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=4F46E5&color=fff&size=200`}
+                    src={member.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=10213d&color=fff&size=400`}
                     alt={member.name}
                     onError={(e) => {
-                      e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=4F46E5&color=fff&size=200`;
+                      e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=10213d&color=fff&size=400`;
                     }}
                   />
                   {member.featured && (
-                    <span className="featured-badge">⭐ Featured</span>
+                    <span className="featured-badge">Featured</span>
                   )}
                   {!member.isActive && (
                     <div className="inactive-overlay">
@@ -208,12 +196,12 @@ export default function TeamSection() {
                 </div>
 
                 <div className="team-card-content">
+                  <span className="department-tag">{member.department}</span>
                   <h3>{member.name}</h3>
                   <p className="designation">{member.designation}</p>
-                  <span className="department-tag">{member.department}</span>
                   
                   {member.bio && (
-                    <p className="bio">{member.bio.substring(0, 80)}...</p>
+                    <p className="bio">{member.bio.substring(0, 80)}</p>
                   )}
 
                   {member.skills && member.skills.length > 0 && (
@@ -253,7 +241,7 @@ export default function TeamSection() {
                     </a> */}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

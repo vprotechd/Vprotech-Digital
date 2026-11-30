@@ -186,17 +186,6 @@ useEffect(() => {
               </p>
             </motion.div>
 
-            <motion.div className="founder-stats" variants={itemVariants}>
-              {stats.map((stat, index) => (
-                <div key={index} className="stat-card">
-                  <div className="stat-icon">{stat.icon}</div>
-                  <div className="stat-info">
-                    <h4>{stat.number}</h4>
-                    <p>{stat.label}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
 
             <motion.div className="founder-meta" variants={itemVariants}>
               <div className="meta-item">

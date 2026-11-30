@@ -174,16 +174,16 @@
 .about-image {
   width: 100%;
   max-width: 600px;
-  height: 600px;
-  object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
-  transition: 0.4s ease;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  mix-blend-mode: multiply;
+  transition: none;
 }
 
-.about-image:hover {
-  transform: scale(1.05) rotate(1deg);
-}
+
 
 /* ==========================
    TABLET

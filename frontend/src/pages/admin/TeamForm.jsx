@@ -192,7 +192,7 @@ const handleSubmit = async (e) => {
     navigate('/admin');
   } catch (error) {
     console.error('❌ Submit error:', error);
-    console.error('Error response:', error.response?.data);
+    console.error('Error response JSON:', JSON.stringify(error.response?.data ?? null, null, 2));
     console.error('Error status:', error.response?.status);
     
     const errorMessage = error.response?.data?.message || 

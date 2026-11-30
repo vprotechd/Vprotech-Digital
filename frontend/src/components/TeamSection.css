@@ -1,329 +1,483 @@
-/* components/TeamSection.css */
+/* components/TeamSection.css
+   Every rule is scoped under .team-section so other stylesheets
+   (same class names elsewhere) cannot break these cards. No animations. */
+
+.team-section,
+.team-section *,
+.team-section *::before,
+.team-section *::after {
+  box-sizing: border-box;
+}
+
 .team-section {
-  padding: 80px 0;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  --t-navy: #10213d;
+  --t-blue: #1769aa;
+  --t-text: #4a5a70;
+  --t-muted: #7a8799;
+  --t-line: #e3e9f1;
+
+  width: 100%;
+  padding: 90px 0;
+  background: #f6f8fb;
 }
 
-.team-container {
-  max-width: 1200px;
+.team-section .team-container {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 0 24px;
 }
 
-
-/* ===== HEADER SECTION - CENTERED ===== */
-.team-header {
+/* ===== HEADER ===== */
+.team-section .team-header {
+  max-width: 720px;
+  margin: 0 auto 36px;
   text-align: center;
-  margin-bottom: 60px;
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
-/* Decorative line under header */
-.team-header::after {
-  content: '';
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, #4F46E5, #7C3AED);
-  border-radius: 4px;
+.team-section .team-header::after {
+  display: none;
 }
 
-
-
-/* Main Heading */
-.team-header h2 {
-  font-size: 55px;
+.team-section .team-header h2 {
+  margin: 0 0 14px;
+  color: var(--t-navy);
+  font-size: clamp(30px, 4.2vw, 50px);
   font-weight: 700;
-  color: #1a202c;
-  margin-bottom: 15px;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.team-section .gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--t-blue);
 }
 
-/* Paragraph */
-.team-header p {
-  font-size: 18px;
-  color: #0a264d;
-  max-width: 560px;
-  margin: 0 auto 20px;
-  line-height: 1.8;
+.team-section .team-header p {
+  margin: 0;
+  max-width: 520px;
+  color: var(--t-text);
+  font-size: 17px;
+  line-height: 1.7;
 }
 
-/* Add Member Button */
-.add-member-btn {
+.team-section .add-member-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 28px;
-  background: linear-gradient(135deg, #4F46E5, #7C3AED);
-  color: white;
-  border: none;
-  border-radius: 12px;
+  margin-top: 22px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--t-navy);
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
-  margin-top: 8px;
+  transition: none;
 }
 
-.add-member-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+.team-section .add-member-btn:hover {
+  background: var(--t-blue);
+  transform: none;
+  box-shadow: none;
 }
 
-/* ===== DEPARTMENT FILTERS ===== */
-.department-filters {
+/* ===== FILTERS ===== */
+.team-section .department-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   justify-content: center;
-  margin-bottom: 40px;
+  gap: 8px;
+  margin-bottom: 44px;
 }
 
-.filter-btn {
-  padding: 8px 20px;
-  border: 2px solid #335480;
-  background: rgb(38, 35, 113);
-  color: #405776;
-  border-radius: 25px;
-  font-size: 14px;
+.team-section .filter-btn {
+  padding: 9px 18px;
+  border: 1px solid #d5deea;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--t-text);
+  font-family: inherit;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: none;
 }
 
-.filter-btn:hover {
-  border-color: #4F46E5;
-  color: #4F46E5;
+.team-section .filter-btn:hover {
+  border-color: var(--t-blue);
+  color: var(--t-blue);
 }
 
-.filter-btn.active {
-  background: #4F46E5;
-  border-color: #4F46E5;
-  color: rgb(15, 25, 89);
+.team-section .filter-btn.active {
+  background: var(--t-navy);
+  border-color: var(--t-navy);
+  color: #ffffff;
 }
 
-/* ===== TEAM GRID ===== */
-.team-grid {
+/* ===== GRID ===== */
+.team-section .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
 }
 
-/* ===== TEAM CARD ===== */
-.team-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
+/* ===== CARD ===== */
+.team-section .team-card {
   position: relative;
-}
-
-.team-card.inactive-member {
-  opacity: 0.7;
-}
-
-.team-card.inactive-member .team-card-content {
-  filter: grayscale(0.5);
-}
-
-.team-card-image {
-  position: relative;
-  width: 100%;
-  padding-top: 100%;
-  background: #f1f5f9;
-  overflow: hidden;
-}
-
-.team-card-image img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.featured-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #F59E0B;
-  color: white;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
-}
-
-.inactive-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 8px 24px;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* ===== ADMIN ACTIONS ===== */
-.admin-card-actions {
-  position: absolute;
-  top: 12px;
-  left: 12px;
   display: flex;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--t-line);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+  transition: none;
 }
 
-.team-card:hover .admin-card-actions {
+.team-section .team-card.inactive-member {
   opacity: 1;
 }
 
-.admin-action-btn {
+.team-section .team-card.inactive-member .team-card-image img {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+.team-section .team-card.inactive-member .team-card-content {
+  filter: none;
+}
+
+.team-section .team-card-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  aspect-ratio: 4 / 4.4;
+  overflow: hidden;
+  background: #e9eef5;
+}
+
+.team-section .team-card-image img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* badges: small labels in the corner */
+.team-section .featured-badge {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+  height: auto;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--t-navy);
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.team-section .inactive-overlay {
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+  transform: none;
+  padding: 5px 10px;
+  border: 1px solid #f1c7c2;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===== ADMIN ACTIONS ===== */
+.team-section .admin-card-actions {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: none;
+}
+
+.team-section .team-card:hover .admin-card-actions,
+.team-section .team-card:focus-within .admin-card-actions {
+  opacity: 1;
+}
+
+.team-section .admin-action-btn {
   width: 32px;
   height: 32px;
-  border: none;
-  border-radius: 8px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--t-line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+  color: var(--t-navy);
+  font-size: 14px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  transition: none;
 }
 
-.admin-action-btn.edit {
-  color: #3B82F6;
+.team-section .admin-action-btn:hover {
+  background: var(--t-navy);
+  border-color: var(--t-navy);
+  color: #ffffff;
 }
 
-.admin-action-btn.edit:hover {
-  background: #3B82F6;
-  color: white;
-}
-
-.admin-action-btn.toggle {
-  color: #10B981;
-  font-size: 18px;
-}
-
-.admin-action-btn.toggle:hover {
-  background: #10B981;
-  color: white;
-}
-
-.admin-action-btn.delete {
-  color: #EF4444;
-}
-
-.admin-action-btn.delete:hover {
-  background: #EF4444;
-  color: white;
+.team-section .admin-action-btn.delete:hover {
+  background: #b42318;
+  border-color: #b42318;
 }
 
 /* ===== CARD CONTENT ===== */
-.team-card-content {
-  padding: 20px;
+.team-section .team-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  font-family: "Roboto", system-ui, sans-serif;
 }
 
-.team-card-content h3 {
-  font-size: 18px;
-  font-weight: 600;
-  color: #1a202c;
-  margin: 0 0 4px 0;
+.team-section .department-tag {
+  display: block;
+  align-self: flex-start;
+  margin: 0 0 8px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--t-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.team-card-content .designation {
+.team-section .team-card-content h3 {
+  margin: 0 0 3px;
+  color: var(--t-navy);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.team-section .team-card-content .designation {
+  margin: 0;
+  color: var(--t-text);
   font-size: 14px;
-  color: #4F46E5;
   font-weight: 500;
-  margin: 0 0 8px 0;
 }
 
-.department-tag {
-  display: inline-block;
-  padding: 2px 12px;
-  background: #EEF2FF;
-  color: #4F46E5;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-  margin-bottom: 10px;
+.team-section .bio {
+  margin: 12px 0 0;
+  color: var(--t-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
 }
 
-.bio {
-  font-size: 14px;
-  color: #64748b;
-  line-height: 1.6;
-  margin: 10px 0;
-}
-
-/* ===== SKILLS ===== */
-.skills {
+.team-section .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 12px 0;
+  margin: 14px 0 0;
 }
 
-.skill-tag {
-  padding: 2px 10px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 12px;
-  font-size: 11px;
+.team-section .skill-tag {
+  padding: 3px 9px;
+  border: 1px solid var(--t-line);
+  border-radius: 6px;
+  background: #f6f8fb;
+  color: var(--t-text);
+  font-size: 11.5px;
   font-weight: 500;
 }
 
-.skill-tag.more {
-  background: #4F46E5;
-  color: white;
+.team-section .skill-tag.more {
+  background: #f6f8fb;
+  color: var(--t-blue);
 }
 
-/* ===== SOCIAL LINKS ===== */
-.social-links {
+/* ===== SOCIAL ===== */
+.team-section .social-links {
   display: flex;
-  gap: 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #11151a;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 0;
 }
 
-.social-links a {
-  color: #0f1114;
-  transition: all 0.3s ease;
+.team-section .social-links:empty {
+  display: none;
+}
+
+.team-section .social-links a {
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  border: 1px solid var(--t-line);
+  border-radius: 8px;
+  color: var(--t-text);
+  transition: none;
 }
 
-.social-links a:hover {
-  color: #4F46E5;
-  transform: translateY(-2px);
+.team-section .social-links a:hover {
+  background: var(--t-navy);
+  border-color: var(--t-navy);
+  color: #ffffff;
+  transform: none;
 }
 
-/* ===== LOADING ===== */
+/* ===== EMPTY ===== */
+.team-section .no-members {
+  grid-column: 1 / -1;
+  padding: 56px 20px;
+  border: 1px dashed #d5deea;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.team-section .no-members p {
+  margin: 0;
+  color: var(--t-muted);
+  font-size: 15px;
+}
+
+/* ===== MODALS ===== */
+.team-section .modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(16, 33, 61, 0.55);
+  backdrop-filter: none;
+  animation: none;
+}
+
+.team-section .modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  padding: 32px 28px 26px;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+  animation: none;
+}
+
+.team-section .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.team-section .modal-close:hover {
+  color: var(--t-navy);
+}
+
+.team-section .modal-content h3 {
+  margin: 0 0 10px;
+  color: var(--t-navy);
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.team-section .modal-content p {
+  margin: 0 0 24px;
+  color: #5b6b82;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.team-section .modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.team-section .modal-actions button {
+  min-width: 110px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+
+.team-section .cancel-btn {
+  background: #eef2f7;
+  color: var(--t-text);
+}
+
+.team-section .cancel-btn:hover {
+  background: #e1e8f0;
+}
+
+.team-section .delete-btn {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.team-section .delete-btn:hover {
+  background: #912018;
+  transform: none;
+  box-shadow: none;
+}
+
+.team-section .confirm-btn {
+  background: var(--t-navy);
+  color: #ffffff;
+}
+
+.team-section .confirm-btn:hover {
+  background: var(--t-blue);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== LOADING / ERROR (outside the section wrapper) ===== */
 .team-loading {
   display: flex;
   flex-direction: column;
@@ -332,309 +486,124 @@
   padding: 80px 0;
 }
 
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #4F46E5;
+.team-loading .spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #dfe6ef;
+  border-top-color: #1769aa;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: teamSpin 0.8s linear infinite;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes teamSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .team-loading p {
-  margin-top: 16px;
-  color: #64748b;
-  font-size: 16px;
+  margin: 16px 0 0;
+  color: #7a8799;
+  font-size: 15px;
 }
 
-/* ===== ERROR ===== */
 .team-error {
-  text-align: center;
   padding: 60px 20px;
+  text-align: center;
 }
 
 .team-error p {
-  color: #EF4444;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
+  color: #b42318;
 }
 
 .team-error button {
-  padding: 8px 24px;
-  background: #4F46E5;
-  color: white;
-  border: none;
+  padding: 9px 24px;
+  border: 0;
   border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.team-error button:hover {
-  background: #4338CA;
-}
-
-/* ===== NO MEMBERS ===== */
-.no-members {
-  text-align: center;
-  padding: 60px 20px;
-  background: white;
-  border-radius: 16px;
-  grid-column: 1 / -1;
-}
-
-.no-members p {
-  color: #64748b;
-  font-size: 16px;
-  margin-bottom: 20px;
-}
-
-/* ===== MODALS ===== */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal-content {
-  background: white;
-  padding: 32px;
-  border-radius: 16px;
-  max-width: 400px;
-  width: 90%;
-  position: relative;
-  animation: slideUp 0.3s ease;
-  text-align: center;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: none;
-  border: none;
-  color: #94a3b8;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.modal-close:hover {
-  color: #1a202c;
-}
-
-.modal-content h3 {
-  font-size: 20px;
-  font-weight: 600;
-  color: #1a202c;
-  margin: 0 0 12px 0;
-}
-
-.modal-content p {
-  color: #64748b;
-  margin-bottom: 24px;
-  line-height: 1.6;
-}
-
-.modal-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-}
-
-.modal-actions button {
-  padding: 8px 24px;
-  border: none;
-  border-radius: 8px;
+  background: #10213d;
+  color: #ffffff;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.cancel-btn {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
-.cancel-btn:hover {
-  background: #e2e8f0;
-}
-
-.delete-btn {
-  background: #EF4444;
-  color: white;
-}
-
-.delete-btn:hover {
-  background: #DC2626;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
-}
-
-.confirm-btn {
-  background: #4F46E5;
-  color: white;
-}
-
-.confirm-btn:hover {
-  background: #4338CA;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 992px) {
-  .team-header h2 {
-    font-size: 40px;
+@media (min-width: 1500px) {
+  .team-section .team-container {
+    max-width: 1360px;
+  }
+
+  .team-section .team-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .team-section {
-    padding: 60px 0;
+    padding: 72px 0;
   }
 
-  .team-header h2 {
-    font-size: 32px;
-  }
-  
-  .team-header p {
-    font-size: 16px;
-    padding: 0 16px;
-  }
-  
-  .team-header::after {
-    width: 60px;
-  }
-  
-  .team-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  .team-section .team-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
-  
-  .department-filters {
-    gap: 8px;
-  }
-  
-  .filter-btn {
-    padding: 6px 16px;
-    font-size: 13px;
-  }
-  
-  .admin-card-actions {
+}
+
+/* touch screens have no hover, so admin buttons stay visible */
+@media (hover: none) {
+  .team-section .admin-card-actions {
     opacity: 1;
-  }
-  
-  .modal-content {
-    padding: 24px;
-    margin: 20px;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .team-section {
-    padding: 48px 0;
+    padding: 56px 0;
   }
 
-  .team-container {
-    padding: 8px 16px;
+  .team-section .team-container {
+    padding: 0 16px;
   }
 
-  .team-header {
-    margin-bottom: 48px;
-  }
-
-  .team-header h2 {
-    font-size: clamp(24px, 7vw, 30px);
-    line-height: 1.25;
-    margin-bottom: 12px;
-  }
-
-  .team-header p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  
-  .department-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+  .team-section .team-header {
     margin-bottom: 28px;
   }
 
-  .filter-btn {
-    min-width: 0;
-    padding: 8px 6px;
-    background: #fff;
-    border-color: #c7d2fe;
-    color: #334155;
-    font-size: 12px;
+  .team-section .team-header p {
+    font-size: 15px;
   }
 
-  .filter-btn.active {
-    color: #fff;
-  }
-  
-  .team-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .team-card-content {
-    padding: 16px;
-  }
-
-  .admin-card-actions {
-    top: 8px;
-    left: 8px;
-    gap: 6px;
-  }
-
-  .admin-action-btn {
-    width: 30px;
-    height: 30px;
-  }
-
-  .modal-content {
-    box-sizing: border-box;
-    width: calc(100% - 32px);
-    margin: 0;
-    padding: 24px 18px;
-  }
-
-  .modal-actions {
+  .team-section .department-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    margin-bottom: 30px;
   }
 
-  .modal-actions button {
+  .team-section .filter-btn {
+    min-width: 0;
+    padding: 9px 8px;
+    font-size: 12.5px;
+  }
+
+  .team-section .team-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .team-section .team-card-image {
+    aspect-ratio: 4 / 3.8;
+  }
+
+  .team-section .team-card-content {
+    padding: 18px 18px 20px;
+  }
+
+  .team-section .modal-actions button {
     flex: 1;
-    padding: 8px 12px;
+    min-width: 0;
   }
 }

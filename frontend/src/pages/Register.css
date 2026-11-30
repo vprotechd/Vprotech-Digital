@@ -1,22 +1,46 @@
 /* =========================================================
-   REGISTER PAGE
-   VProTech Digital
-   Matching Login Page Design
+   REGISTER PAGE — fully responsive
+   ≥1600  large desktop
+   ≤1100  small laptop / tablet landscape
+   ≤950   stacked layout
+   ≤700   single-column form
+   ≤600   compact phones
+   ≤420 / ≤360 small phones
+   short landscape screens handled separately
    ========================================================= */
 
+.register-page,
+.register-page *,
+.register-page *::before,
+.register-page *::after {
+  box-sizing: border-box;
+}
+
 .register-page {
-  min-height: 100vh;
-  width: 100%;
+  /* space for the fixed floating navbar */
+  --reg-top: 120px;
+
   position: relative;
-  overflow-x: hidden;
-  padding: 55px 0;
-  background: #f7faff;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  color: #10213d;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  padding: var(--reg-top) 0 48px;
+
+  overflow-x: clip;
+  background: #f7faff;
+  color: #10213d;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* headings use the page font, not the global serif */
+.register-page h1,
+.register-page h2 {
+  font-family: inherit;
 }
 
 /* =========================================================
@@ -34,7 +58,6 @@
 .register-gradient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(2px);
   opacity: 0.5;
 }
 
@@ -67,15 +90,8 @@
   inset: 0;
   opacity: 0.3;
   background-image:
-    linear-gradient(
-      rgba(23, 105, 170, 0.035) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(23, 105, 170, 0.035) 1px,
-      transparent 1px
-    );
+    linear-gradient(rgba(23, 105, 170, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 105, 170, 0.035) 1px, transparent 1px);
   background-size: 42px 42px;
 }
 
@@ -84,18 +100,18 @@
    ========================================================= */
 
 .register-layout {
+  position: relative;
+  z-index: 2;
+
   width: min(1180px, calc(100% - 40px));
-  min-height: 720px;
+  min-height: 680px;
 
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
 
-  position: relative;
-  z-index: 2;
-
   overflow: hidden;
 
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid #e2eaf3;
   border-radius: 30px;
 
@@ -114,110 +130,59 @@
 .register-showcase {
   position: relative;
   overflow: hidden;
+  min-width: 0;
 
-  padding: 60px 55px;
+  padding: 56px 52px;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 32px;
 
   background:
-    radial-gradient(
-      circle at 85% 15%,
-      rgba(79, 70, 229, 0.25),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 10% 90%,
-      rgba(34, 151, 219, 0.18),
-      transparent 30%
-    ),
-    linear-gradient(
-      135deg,
-      #10213d 0%,
-      #12365d 52%,
-      #1769aa 100%
-    );
+    radial-gradient(circle at 85% 15%, rgba(79, 70, 229, 0.25), transparent 28%),
+    radial-gradient(circle at 10% 90%, rgba(34, 151, 219, 0.18), transparent 30%),
+    linear-gradient(135deg, #10213d 0%, #12365d 52%, #1769aa 100%);
 
   color: #ffffff;
 }
 
-/* Decorative circles */
-
 .register-showcase::before {
   content: "";
   position: absolute;
-
   width: 320px;
   height: 320px;
-
   top: -145px;
   right: -120px;
-
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .register-showcase::after {
   content: "";
   position: absolute;
-
   width: 220px;
   height: 220px;
-
   bottom: -105px;
   left: -90px;
-
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
+  pointer-events: none;
 }
-
-/* =========================================================
-   SHOWCASE TOP
-   ========================================================= */
 
 .register-showcase-top {
   position: relative;
   z-index: 2;
 }
 
-.register-showcase-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
-  padding: 9px 14px;
-
-  border-radius: 999px;
-
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-
-  color: #d9efff;
-
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.register-showcase-label svg {
-  color: #7fc7ff;
-}
-
-/* Heading */
-
 .register-showcase-top h1 {
-  margin: 28px 0 18px;
-
+  margin: 0 0 18px;
   max-width: 470px;
 
-  font-size: clamp(42px, 4vw, 62px);
-  line-height: 1.02;
-  letter-spacing: -2.8px;
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -2px;
   font-weight: 800;
 
   color: #ffffff;
@@ -225,14 +190,7 @@
 
 .register-showcase-top h1 span {
   display: inline-block;
-
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    #7fc7ff 50%,
-    #b6dfff 100%
-  );
-
+  background: linear-gradient(90deg, #ffffff 0%, #7fc7ff 50%, #b6dfff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -240,49 +198,53 @@
 
 .register-showcase-top p {
   max-width: 455px;
-
   margin: 0;
 
   color: rgba(255, 255, 255, 0.75);
-
   font-size: 15px;
   line-height: 1.8;
 }
 
-/* =========================================================
-   SHOWCASE FEATURES
-   ========================================================= */
+/* ---------- features ---------- */
 
 .register-showcase-features {
   display: flex;
   flex-direction: column;
-
-  gap: 14px;
-
-  margin-top: 40px;
-
-  position: relative;
-  z-index: 2;
+  gap: 10px;
+  margin-top: 36px;
 }
 
 .register-showcase-feature {
   display: flex;
   align-items: center;
-
   gap: 14px;
+  padding: 8px 0;
+}
 
-  padding: 12px 0;
+.register-showcase-feature > div:last-child {
+  min-width: 0;
+}
 
-  color: rgba(255, 255, 255, 0.9);
-
+.register-showcase-feature strong {
+  display: block;
+  color: rgba(255, 255, 255, 0.95);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.35;
+}
+
+.register-showcase-feature span {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .register-showcase-feature-icon {
   width: 42px;
   height: 42px;
-
   flex: 0 0 42px;
 
   display: flex;
@@ -293,54 +255,32 @@
 
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.13);
-
   color: #9ed7ff;
 
   box-shadow:
     inset 0 1px rgba(255, 255, 255, 0.08),
     0 8px 20px rgba(0, 0, 0, 0.08);
-
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
-.register-showcase-feature-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-/* =========================================================
-   SHOWCASE BOTTOM
-   ========================================================= */
+/* ---------- bottom ---------- */
 
 .register-showcase-bottom {
   position: relative;
   z-index: 2;
+
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .register-showcase-line {
   width: 60px;
   height: 3px;
-
   margin-bottom: 15px;
-
   border-radius: 999px;
-
-  background: linear-gradient(
-    90deg,
-    #7fc7ff,
-    rgba(127, 199, 255, 0)
-  );
-}
-
-.register-showcase-bottom span {
-  color: rgba(255, 255, 255, 0.58);
-
-  font-size: 10px;
-  font-weight: 800;
-
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  background: linear-gradient(90deg, #7fc7ff, rgba(127, 199, 255, 0));
 }
 
 /* =========================================================
@@ -348,15 +288,14 @@
    ========================================================= */
 
 .register-panel {
-  background: #ffffff;
-
-  padding: 48px 55px;
+  min-width: 0;
+  padding: 48px 52px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  overflow-y: auto;
+  background: #ffffff;
 }
 
 .register-box {
@@ -364,88 +303,62 @@
   max-width: 530px;
 }
 
-/* =========================================================
-   HEADER
-   ========================================================= */
+/* ---------- header ---------- */
 
 .register-header {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .register-icon {
   width: 50px;
   height: 50px;
+  margin-bottom: 18px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  margin-bottom: 18px;
-
   border-radius: 14px;
-
   background: #edf6ff;
   color: #1769aa;
-
   box-shadow: inset 0 0 0 1px rgba(23, 105, 170, 0.06);
-}
-
-.register-icon svg {
-  width: 23px;
-  height: 23px;
 }
 
 .register-mini-label {
   display: block;
-
   margin-bottom: 8px;
 
   color: #1769aa;
-
   font-size: 10px;
   font-weight: 800;
-
   letter-spacing: 1.8px;
   text-transform: uppercase;
 }
 
-.register-heading {
+.register-heading h2 {
   margin: 0;
 
   color: #10213d;
-
-  font-size: clamp(30px, 3vw, 40px);
+  font-size: clamp(28px, 3vw, 38px);
   line-height: 1.12;
-
-  letter-spacing: -1.5px;
-
+  letter-spacing: -1.2px;
   font-weight: 800;
 }
 
-.register-heading span {
+.register-heading h2 span {
   color: #1769aa;
-}
-
-.register-header p {
-  margin: 10px 0 0;
-
-  max-width: 480px;
-
-  color: #788697;
-
-  font-size: 13px;
-  line-height: 1.7;
 }
 
 /* =========================================================
    FORM
+   Name + Email = full width
+   Phone | Domain, Password | Confirm = two columns
    ========================================================= */
 
 .register-form {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
+  align-items: start;
   column-gap: 14px;
   row-gap: 16px;
 }
@@ -455,77 +368,69 @@
   min-width: 0;
 }
 
-.register-field-full {
+.register-form > .register-field:nth-child(-n + 2) {
   grid-column: 1 / -1;
 }
 
-/* =========================================================
-   INPUT WRAPPER
-   ========================================================= */
+.register-field label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #26364f;
+  font-size: 12px;
+  font-weight: 600;
+}
 
 .register-input-wrapper {
   position: relative;
   width: 100%;
 }
 
-/* =========================================================
-   INPUT ICON
-   ========================================================= */
-
 .register-input-icon {
   position: absolute;
-
   left: 16px;
   top: 50%;
-
   transform: translateY(-50%);
 
   width: 18px;
   height: 18px;
 
   color: #8b9aaa;
-
   pointer-events: none;
-
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.register-input-wrapper:focus-within
-.register-input-icon {
+.register-input-wrapper:focus-within .register-input-icon {
   color: #1769aa;
 }
 
-/* =========================================================
-   INPUTS
-   ========================================================= */
+/* ---------- inputs ---------- */
 
 .register-input-wrapper input,
 .register-input-wrapper select {
   width: 100%;
-  height: 53px;
+  height: 52px;
+  min-width: 0;
 
-  padding: 0 15px 0 46px;
+  padding: 0 46px 0 46px;
 
   border: 1px solid #dce5ee;
   border-radius: 13px;
-
   outline: none;
 
   background: #f9fbfd;
-
   color: #10213d;
 
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
+
+  text-overflow: ellipsis;
 
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
+    background 0.2s ease;
 }
 
 .register-input-wrapper input::placeholder {
@@ -542,25 +447,24 @@
 .register-input-wrapper input:focus,
 .register-input-wrapper select:focus {
   border-color: #1769aa;
-
   background: #ffffff;
-
   box-shadow:
     0 0 0 4px rgba(23, 105, 170, 0.08),
     0 6px 18px rgba(23, 105, 170, 0.05);
 }
 
-/* =========================================================
-   SELECT
-   ========================================================= */
+/* remove browser's own password reveal icon */
+.register-input-wrapper input::-ms-reveal,
+.register-input-wrapper input::-ms-clear {
+  display: none;
+}
+
+/* ---------- select ---------- */
 
 .register-input-wrapper select {
   appearance: none;
   -webkit-appearance: none;
-
   cursor: pointer;
-
-  padding-right: 42px;
 }
 
 .register-input-wrapper select:invalid {
@@ -574,34 +478,29 @@
 
 .register-select-arrow {
   position: absolute;
-
   right: 15px;
   top: 50%;
-
   transform: translateY(-50%);
 
   width: 17px;
   height: 17px;
 
   color: #8b9aaa;
-
   pointer-events: none;
 }
 
-/* =========================================================
-   PASSWORD TOGGLE
-   ========================================================= */
+/* ---------- password toggle ---------- */
 
 .register-password-toggle {
   position: absolute;
-
   top: 50%;
-  right: 13px;
-
+  right: 8px;
   transform: translateY(-50%);
+  z-index: 2;
 
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
 
   display: flex;
   align-items: center;
@@ -609,12 +508,12 @@
 
   border: 0;
   border-radius: 9px;
+  outline: none;
 
   background: transparent;
-
   color: #8b9aaa;
-
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   transition:
     background 0.2s ease,
@@ -626,56 +525,26 @@
   color: #1769aa;
 }
 
-.register-password-toggle svg {
-  width: 17px;
-  height: 17px;
-}
-
-.register-password-field input {
-  padding-right: 50px;
-}
-
-/* =========================================================
-   PASSWORD HINT
-   ========================================================= */
+/* ---------- hint + security ---------- */
 
 .register-password-hint {
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
   margin-top: 6px;
   padding-left: 3px;
 
   color: #8c99a8;
-
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
 }
-
-.register-password-hint svg {
-  color: #1769aa;
-  flex: 0 0 auto;
-}
-
-/* =========================================================
-   SECURITY NOTE
-   ========================================================= */
 
 .register-security-note {
   grid-column: 1 / -1;
 
   display: flex;
   align-items: center;
-
   gap: 7px;
 
-  margin-top: -3px;
-
   color: #7d8a9a;
-
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.4;
 }
 
@@ -684,42 +553,32 @@
   color: #22a06b;
 }
 
-/* =========================================================
-   REGISTER BUTTON
-   ========================================================= */
+/* ---------- button ---------- */
 
 .register-btn {
   grid-column: 1 / -1;
 
   width: 100%;
   height: 56px;
-
   margin-top: 2px;
-
-  border: 0;
-  border-radius: 14px;
 
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 9px;
 
-  background: linear-gradient(
-    135deg,
-    #1769aa 0%,
-    #315fb5 48%,
-    #4f46e5 100%
-  );
+  border: 0;
+  border-radius: 14px;
 
+  background: linear-gradient(135deg, #1769aa 0%, #315fb5 48%, #4f46e5 100%);
   color: #ffffff;
 
   font-family: inherit;
-
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   box-shadow:
     0 12px 25px rgba(23, 105, 170, 0.2),
@@ -733,12 +592,10 @@
 
 .register-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-
+  filter: brightness(1.03);
   box-shadow:
     0 16px 32px rgba(23, 105, 170, 0.25),
     0 7px 15px rgba(79, 70, 229, 0.13);
-
-  filter: brightness(1.03);
 }
 
 .register-btn:active:not(:disabled) {
@@ -750,24 +607,12 @@
   opacity: 0.7;
 }
 
-.register-btn svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* =========================================================
-   SPINNER
-   ========================================================= */
-
 .register-spinner {
   width: 18px;
   height: 18px;
-
   border: 2px solid rgba(255, 255, 255, 0.35);
   border-top-color: #ffffff;
-
   border-radius: 50%;
-
   animation: registerSpin 0.7s linear infinite;
 }
 
@@ -778,345 +623,90 @@
 }
 
 /* =========================================================
-   LOGIN LINK
+   LARGE DESKTOP
    ========================================================= */
 
-.register-login {
-  margin: 20px 0 0;
+@media (min-width: 1600px) {
+  .register-page {
+    --reg-top: 130px;
+  }
 
-  text-align: center;
+  .register-layout {
+    width: min(1320px, calc(100% - 80px));
+    min-height: 740px;
+  }
 
-  color: #7b8897;
+  .register-showcase {
+    padding: 70px 64px;
+  }
 
-  font-size: 12px;
-}
+  .register-panel {
+    padding: 56px 64px;
+  }
 
-.register-login a {
-  color: #1769aa;
+  .register-box {
+    max-width: 580px;
+  }
 
-  font-weight: 700;
-
-  text-decoration: none;
-
-  transition: color 0.2s ease;
-}
-
-.register-login a:hover {
-  color: #4f46e5;
-  text-decoration: underline;
+  .register-input-wrapper input,
+  .register-input-wrapper select {
+    height: 56px;
+    font-size: 15px;
+  }
 }
 
 /* =========================================================
-   VERIFICATION SCREEN
+   SMALL LAPTOP / TABLET LANDSCAPE
    ========================================================= */
 
-.register-verification {
-  width: min(620px, calc(100% - 40px));
+@media (max-width: 1100px) {
+  .register-page {
+    --reg-top: 104px;
+  }
 
-  position: relative;
-  z-index: 2;
-
-  padding: 55px 50px;
-
-  background: #ffffff;
-
-  border: 1px solid #e2eaf3;
-
-  border-radius: 30px;
-
-  text-align: center;
-
-  box-shadow:
-    0 30px 80px rgba(16, 33, 61, 0.12),
-    0 8px 30px rgba(16, 33, 61, 0.06);
-}
-
-/* Verification icon */
-
-.register-verification-icon {
-  width: 82px;
-  height: 82px;
-
-  margin: 0 auto 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 24px;
-
-  background: linear-gradient(
-    135deg,
-    #edf7ff,
-    #eef0ff
-  );
-
-  color: #1769aa;
-
-  box-shadow:
-    inset 0 0 0 1px rgba(23, 105, 170, 0.08),
-    0 15px 35px rgba(23, 105, 170, 0.08);
-}
-
-.register-verification-icon svg {
-  width: 36px;
-  height: 36px;
-}
-
-/* Verification label */
-
-.register-verification .register-mini-label {
-  margin-bottom: 9px;
-}
-
-/* Verification heading */
-
-.register-verification h2 {
-  margin: 0;
-
-  color: #10213d;
-
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.15;
-
-  letter-spacing: -1.4px;
-
-  font-weight: 800;
-}
-
-.register-verification h2 span {
-  color: #1769aa;
-}
-
-/* Verification text */
-
-.register-verification p {
-  margin: 12px auto 0;
-
-  max-width: 470px;
-
-  color: #7b8897;
-
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* =========================================================
-   EMAIL HIGHLIGHT
-   ========================================================= */
-
-.register-verification-email {
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  max-width: 100%;
-
-  margin: 18px auto 4px;
-  padding: 11px 18px;
-
-  border-radius: 12px;
-
-  background: #f1f7fc;
-
-  border: 1px solid #dceaf5;
-
-  color: #1769aa;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  word-break: break-word;
-}
-
-/* =========================================================
-   VERIFICATION ACTIONS
-   ========================================================= */
-
-.register-verification-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-wrap: wrap;
-
-  gap: 12px;
-
-  margin-top: 28px;
-}
-
-/* Resend */
-
-.register-resend-btn {
-  min-height: 48px;
-
-  padding: 0 19px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  border: 1px solid #d8e3ed;
-  border-radius: 12px;
-
-  background: #ffffff;
-
-  color: #1769aa;
-
-  font-family: inherit;
-
-  font-size: 12px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.register-resend-btn:hover {
-  background: #f3f8fc;
-  border-color: #bcd2e4;
-
-  transform: translateY(-1px);
-
-  box-shadow: 0 7px 18px rgba(23, 105, 170, 0.08);
-}
-
-.register-resend-btn svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* Login */
-
-.register-login-btn {
-  min-height: 48px;
-
-  padding: 0 20px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #1769aa,
-    #4f46e5
-  );
-
-  color: #ffffff;
-
-  font-size: 12px;
-  font-weight: 700;
-
-  text-decoration: none;
-
-  box-shadow: 0 10px 22px rgba(23, 105, 170, 0.18);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
-}
-
-.register-login-btn:hover {
-  color: #ffffff;
-
-  transform: translateY(-2px);
-
-  box-shadow: 0 14px 28px rgba(23, 105, 170, 0.23);
-
-  filter: brightness(1.03);
-}
-
-.register-login-btn svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* =========================================================
-   VERIFICATION SMALL TEXT
-   ========================================================= */
-
-.verification-small-text {
-  margin-top: 14px !important;
-
-  color: #94a3b8 !important;
-
-  font-size: 11px !important;
-}
-
-/* =========================================================
-   TOAST CUSTOMIZATION
-   ========================================================= */
-
-.register-page [data-sonner-toast],
-.register-page .go3958317564 {
-  font-family: "Inter", sans-serif;
-}
-
-/* =========================================================
-   TABLET
-   ========================================================= */
-
-@media (max-width: 1050px) {
   .register-layout {
     width: min(1000px, calc(100% - 30px));
-
     grid-template-columns: 0.9fr 1.1fr;
   }
 
   .register-showcase {
-    padding: 50px 42px;
+    padding: 44px 36px;
   }
 
   .register-panel {
-    padding: 45px 40px;
+    padding: 40px 36px;
   }
 
   .register-showcase-top h1 {
-    font-size: 48px;
+    font-size: 42px;
   }
 }
 
 /* =========================================================
-   950px
+   STACKED LAYOUT (tablets portrait)
    ========================================================= */
 
 @media (max-width: 950px) {
   .register-page {
-    padding: 30px 0;
+    --reg-top: 100px;
+    padding-bottom: 32px;
+    align-items: flex-start;
   }
 
   .register-layout {
     width: min(760px, calc(100% - 30px));
-
     grid-template-columns: 1fr;
-
-    min-height: auto;
+    min-height: 0;
   }
 
   .register-showcase {
-    min-height: 400px;
-
-    padding: 45px 42px;
+    padding: 40px 38px;
+    gap: 24px;
   }
 
   .register-showcase-top h1 {
     max-width: 650px;
-
-    font-size: 48px;
+    font-size: 44px;
   }
 
   .register-showcase-top p {
@@ -1125,357 +715,238 @@
 
   .register-showcase-features {
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 12px;
-
-    margin-top: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
   }
 
   .register-showcase-feature {
-    align-items: flex-start;
-
     flex-direction: column;
-
+    align-items: flex-start;
     gap: 10px;
-
-    padding: 8px 0;
   }
 
   .register-panel {
-    padding: 45px;
+    padding: 40px 38px;
   }
 
   .register-box {
-    max-width: 650px;
+    max-width: 640px;
   }
 }
 
 /* =========================================================
-   700px
+   SINGLE-COLUMN FORM
    ========================================================= */
 
 @media (max-width: 700px) {
-  .register-page {
-    padding: 20px 0;
-  }
-
   .register-layout {
     width: calc(100% - 24px);
-
     border-radius: 24px;
   }
 
   .register-showcase {
-    min-height: 360px;
-
-    padding: 38px 30px;
+    padding: 34px 28px;
   }
 
   .register-showcase-top h1 {
-    margin-top: 22px;
+    font-size: 38px;
+    letter-spacing: -1.6px;
+  }
 
-    font-size: 42px;
+  .register-showcase-top p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
 
-    letter-spacing: -2px;
+  .register-showcase-features {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .register-showcase-feature {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .register-showcase-feature-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .register-panel {
+    padding: 34px 26px;
+  }
+
+  .register-form {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+
+  /* 16px stops iPhones zooming in when a field is focused */
+  .register-input-wrapper input,
+  .register-input-wrapper select {
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   PHONES — compact banner, form comes first
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .register-page {
+    --reg-top: 92px;
+    padding-bottom: 20px;
+  }
+
+  .register-layout {
+    width: calc(100% - 20px);
+    border-radius: 22px;
+  }
+
+  .register-showcase {
+    padding: 28px 22px;
+    gap: 0;
+  }
+
+  .register-showcase-top h1 {
+    margin-bottom: 12px;
+    font-size: 34px;
+    line-height: 1.06;
   }
 
   .register-showcase-top p {
     font-size: 13px;
   }
 
-  .register-showcase-features {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .register-showcase-feature {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .register-showcase-feature-icon {
-    width: 38px;
-    height: 38px;
-
-    flex-basis: 38px;
-  }
-
+  /* hide extras so the form is reachable quickly */
+  .register-showcase-features,
   .register-showcase-bottom {
-    margin-top: 25px;
+    display: none;
   }
 
   .register-panel {
-    padding: 38px 28px;
-  }
-
-  .register-heading {
-    font-size: 32px;
-  }
-
-  .register-form {
-    grid-template-columns: 1fr;
-
-    row-gap: 14px;
-  }
-
-  .register-field-full {
-    grid-column: auto;
-  }
-
-  .register-security-note {
-    grid-column: auto;
-  }
-
-  .register-btn {
-    grid-column: auto;
-  }
-
-  .register-verification {
-    padding: 45px 28px;
-  }
-}
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 600px) {
-  .register-page {
-    min-height: 100svh;
-
-    padding: 12px 0;
-  }
-
-  .register-layout {
-    width: calc(100% - 16px);
-
-    border-radius: 20px;
-  }
-
-  .register-showcase {
-    min-height: 340px;
-
-    padding: 30px 24px;
-  }
-
-  .register-showcase-label {
-    padding: 8px 11px;
-
-    font-size: 9px;
-  }
-
-  .register-showcase-top h1 {
-    margin: clamp(26px, 8vw, 36px) 0 14px;
-
-    font-size: 37px;
-
-    line-height: 1.04;
-  }
-
-  .register-showcase-top p {
-    font-size: 12px;
-
-    line-height: 1.7;
-  }
-
-  .register-showcase-features {
-    margin-top: 24px;
-  }
-
-  .register-showcase-feature {
-    font-size: 12px;
-  }
-
-  .register-showcase-bottom {
-    margin-top: 20px;
-  }
-
-  .register-showcase-bottom span {
-    font-size: 8px;
-    letter-spacing: 2.3px;
-  }
-
-  .register-panel {
-    padding: 30px 20px;
+    padding: 28px 20px 30px;
   }
 
   .register-icon {
     width: 46px;
     height: 46px;
-
-    margin-bottom: 15px;
-
+    margin-bottom: 14px;
     border-radius: 13px;
   }
 
-  .register-heading {
-    font-size: 29px;
+  .register-header {
+    margin-bottom: 20px;
   }
 
-  .register-header p {
-    font-size: 12px;
-  }
-
-  .register-form {
-    gap: 13px;
+  .register-heading h2 {
+    font-size: 28px;
   }
 
   .register-input-wrapper input,
   .register-input-wrapper select {
-    height: 51px;
-
-    font-size: 12px;
+    height: 50px;
   }
 
   .register-btn {
-    height: 53px;
-
-    font-size: 12px;
-  }
-
-  .register-login {
-    font-size: 11px;
-  }
-
-  .register-verification {
-    width: calc(100% - 24px);
-
-    padding: 38px 22px;
-
-    border-radius: 22px;
-  }
-
-  .register-verification-icon {
-    width: 70px;
-    height: 70px;
-
-    border-radius: 20px;
-  }
-
-  .register-verification h2 {
-    font-size: 29px;
-  }
-
-  .register-verification p {
-    font-size: 12px;
-  }
-
-  .register-verification-email {
-    font-size: 11px;
-
-    padding: 10px 13px;
-  }
-
-  .register-verification-actions {
-    flex-direction: column;
-  }
-
-  .register-resend-btn,
-  .register-login-btn {
-    width: 100%;
+    height: 52px;
+    font-size: 14px;
   }
 }
 
 /* =========================================================
-   SMALL MOBILE
+   SMALL PHONES
    ========================================================= */
 
 @media (max-width: 420px) {
   .register-page {
-    padding: 8px 0;
+    --reg-top: 88px;
   }
 
   .register-layout {
-    width: calc(100% - 10px);
-
+    width: calc(100% - 14px);
     border-radius: 18px;
   }
 
   .register-showcase {
-    min-height: 310px;
-
-    padding: 25px 20px;
+    padding: 24px 18px;
   }
 
   .register-showcase-top h1 {
-    font-size: 33px;
-
-    letter-spacing: -1.5px;
+    font-size: 30px;
+    letter-spacing: -1.2px;
   }
 
   .register-showcase-top p {
-    font-size: 11px;
-  }
-
-  .register-showcase-feature {
-    padding: 5px 0;
-
-    font-size: 11px;
-  }
-
-  .register-showcase-feature-icon {
-    width: 34px;
-    height: 34px;
-
-    flex-basis: 34px;
-
-    border-radius: 10px;
-  }
-
-  .register-showcase-feature-icon svg {
-    width: 17px;
-    height: 17px;
+    font-size: 12.5px;
   }
 
   .register-panel {
-    padding: 26px 17px;
+    padding: 24px 16px 26px;
   }
 
-  .register-header {
-    margin-bottom: 22px;
-  }
-
-  .register-heading {
-    font-size: 27px;
-  }
-
-  .register-mini-label {
-    font-size: 8px;
-    letter-spacing: 1.5px;
+  .register-heading h2 {
+    font-size: 26px;
   }
 
   .register-input-wrapper input,
   .register-input-wrapper select {
-    height: 49px;
-
+    height: 48px;
     padding-left: 43px;
-
     border-radius: 11px;
   }
 
   .register-input-icon {
     left: 14px;
-
     width: 17px;
     height: 17px;
   }
 
-  .register-password-toggle {
-    right: 8px;
-  }
-
   .register-btn {
-    height: 51px;
-
+    height: 50px;
     border-radius: 12px;
   }
+}
 
-  .register-verification {
-    width: calc(100% - 14px);
+@media (max-width: 360px) {
+  .register-showcase-top h1 {
+    font-size: 27px;
+  }
 
-    padding: 32px 18px;
+  .register-panel {
+    padding: 22px 14px 24px;
+  }
+
+  .register-heading h2 {
+    font-size: 24px;
+  }
+
+  .register-field label {
+    font-size: 11.5px;
+  }
+}
+
+/* =========================================================
+   SHORT LANDSCAPE SCREENS
+   ========================================================= */
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .register-page {
+    --reg-top: 80px;
+    align-items: flex-start;
+  }
+
+  .register-layout {
+    min-height: 0;
+  }
+
+  .register-showcase-features,
+  .register-showcase-bottom {
+    display: none;
   }
 }
 
@@ -1484,24 +955,14 @@
    ========================================================= */
 
 .register-btn:focus-visible,
-.register-password-toggle:focus-visible,
-.register-resend-btn:focus-visible,
-.register-login-btn:focus-visible,
-.register-input-wrapper input:focus-visible,
-.register-input-wrapper select:focus-visible {
-  outline: 3px solid rgba(23, 105, 170, 0.2);
+.register-password-toggle:focus-visible {
+  outline: 3px solid rgba(23, 105, 170, 0.25);
   outline-offset: 2px;
 }
-
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .register-btn,
   .register-password-toggle,
-  .register-resend-btn,
-  .register-login-btn,
   .register-input-wrapper input,
   .register-input-wrapper select,
   .register-input-icon {
@@ -1509,37 +970,6 @@
   }
 
   .register-spinner {
-    animation: none;
+    animation-duration: 1.5s;
   }
-}
-
-
-
-
-/* Remove browser's default password reveal icon */
-.register-input-wrapper input::-ms-reveal,
-.register-input-wrapper input::-ms-clear {
-  display: none;
-}
-
-/* Keep only the custom eye icon */
-.register-password-toggle {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  padding: 5px;
-}
-
-/* Reserve space for the custom eye icon */
-.register-input-wrapper input {
-  padding-right: 45px;
 }

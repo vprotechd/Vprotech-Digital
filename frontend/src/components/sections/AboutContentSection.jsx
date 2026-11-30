@@ -1,108 +1,71 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import officeImg from '../../assets/vvv.png';
+import officeImg from '../../assets/vv.jpg';
 import { mediaService } from '../../services/api';
 
 export default function AboutContentSection() {
+  const [image, setImage] = useState(officeImg);
 
-const [image, setImage] = useState(officeImg);
+  useEffect(() => {
+    let isMounted = true;
 
-useEffect(() => {
-  let isMounted = true;
-
-  const loadAboutContentImage = async () => {
-    try {
-      const response = await mediaService.getMedia();
-
-      const aboutMedia = response.media?.find(
-        (item) => item.key === 'about_content'
-      );
-
-      if (isMounted && aboutMedia?.imageUrl) {
-        setImage(aboutMedia.imageUrl);
+    const loadAboutContentImage = async () => {
+      try {
+        const response = await mediaService.getMedia();
+        const aboutMedia = response.media?.find(
+          (item) => item.key === 'about_content'
+        );
+        if (isMounted && aboutMedia?.imageUrl) {
+          setImage(aboutMedia.imageUrl);
+        }
+      } catch (error) {
+        console.error('Failed to load About Content image:', error);
       }
-    } catch (error) {
-      console.error('Failed to load About Content image:', error);
-    }
-  };
+    };
 
-  loadAboutContentImage();
-
-  return () => {
-    isMounted = false;
-  };
-}, []);
-
+    loadAboutContentImage();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <section className="about-section">
       <div className="about-container">
         {/* Left Side */}
-        <motion.div
-          className="left-content"
-          initial={{ opacity: 0, x: -80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
+        <div className="left-content">
           <h5 className="about-small">WHO WE ARE</h5>
 
           <h2 className="about-heading">
             Building the Future with
-            <span style={{ color: "#4F46E5" }}> Innovation & Technology</span>
+            <span className="about-accent"> Innovation & Technology</span>
           </h2>
 
-          <p className="about-text">
-            Founded in march, 2020 by Rajat Kumar, VProtech Digital has come a long way from its beginning. When Rajat Kumar first started out, his passion for "making technically strong professional out of students" drove him to start his own business. We provide Industrial Training to students in Chandigarh for Btech, Diploma, BCA and MCA students. Our team of professional trainers train students in web development, web design, Android applications, SEO, social media marketing (SMM), digital marketing and other courses under our six (6) months / 6 weeks industrial training program in Mohali, Chandigarh.
+          <p className="about-text about-lead">
+           VProTech Digital
+            began with one mission: turning students into technically strong professionals.
           </p>
 
           <p className="about-text">
-            Under the 9001:2015 ISO Certification, we offer you standardize trainings and 
-            personality development sessions that helps building the mindset and vision of the 
-            students for their bright future.
+            We deliver <strong>6-month and 6-week industrial training</strong> in Mohali,
+            Chandigarh for B.Tech, Diploma, BCA and MCA students, covering web development,
+            web design, Android apps, SEO, SMM and digital marketing.
           </p>
 
           <p className="about-text">
-            VProTech Digital is a technology-driven company dedicated to helping
-            businesses and aspiring professionals succeed in today's digital world.
-            We combine creativity, technical expertise, and strategic thinking to
-            deliver solutions that solve real business challenges while creating
-            meaningful digital experiences.
+            As an <strong>ISO 9001:2015 certified</strong> institute, we pair standardized
+            training with personality development to build confident, career-ready minds.
           </p>
 
           <p className="about-text">
-            Since our inception, we have focused on developing modern websites,
-            enterprise software, mobile applications, cloud-based systems, AI
-            solutions, and digital marketing strategies that help organizations
-            increase productivity, improve customer engagement, and accelerate
-            business growth.
+            Beyond training, we help businesses grow with creative, technical and strategic
+            digital solutions that solve real problems.
           </p>
-        </motion.div>
+        </div>
 
         {/* Right Side */}
-        <motion.div
-          className="right-image"
-          initial={{ opacity: 0, x: 80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <motion.img
-            src={image}
-            alt="VProTech Digital Office"
-            className="about-image"
-            initial={{ opacity: 0, x: 80, scale: 0.9 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            whileHover={{
-              scale: 1.05,
-              rotate: 1,
-            }}
-            width="600"
-            height="600"
-          />
-        </motion.div>
+        <div className="right-image">
+          <img src={image} alt="VProTech Digital Office" className="about-image" />
+        </div>
       </div>
     </section>
   );
