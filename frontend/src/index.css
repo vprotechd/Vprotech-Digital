@@ -38,17 +38,22 @@ html, body {
 }
 
 html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-}
-
 body {
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
-  background: #fff;
+}
+
+#root {
+  width: 100%;
+  overflow-x: clip;
 }
 
 #root {
   width: 100%;
 }
+
+/* * { outline: 1px solid red !important; } */
+
+
+

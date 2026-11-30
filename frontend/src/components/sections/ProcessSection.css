@@ -1,5 +1,5 @@
 /* =========================================================
-   PROCESS SECTION — SCROLL ROTATING CARDS
+   PROCESS SECTION (simple, static)
 ========================================================= */
 
 .pc-section,
@@ -14,64 +14,13 @@
   --pc-navy: #10213d;
   --pc-muted: #4d6280;
 
-  position: relative;
-
-  /* exactly one screen tall - the JS locks the scroll while it is open */
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-
-  background:
-    radial-gradient(circle at 10% 15%, rgba(107, 169, 221, 0.45), transparent 34%),
-    radial-gradient(circle at 90% 85%, rgba(60, 145, 220, 0.14), transparent 34%),
-    linear-gradient(135deg, #f5f8fc 0%, #eaf2fb 50%, #f8fafc 100%);
-
+  width: 100%;
+  padding: 100px 24px;
+  background: linear-gradient(135deg, #f5f8fc 0%, #eaf2fb 50%, #f8fafc 100%);
   color: var(--pc-navy);
 }
 
-/* inner screen */
-.pc-sticky {
-  position: relative;
-
-  height: 100%;
-
-  /* top padding is larger so the heading is not hidden by the navbar */
-  padding: 110px 24px 40px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-}
-
-.pc-glow {
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  filter: blur(70px);
-  pointer-events: none;
-}
-
-.pc-glow-one {
-  top: -160px;
-  left: -120px;
-  background: rgba(23, 105, 170, 0.14);
-}
-
-.pc-glow-two {
-  right: -140px;
-  bottom: -150px;
-  background: rgba(74, 155, 224, 0.16);
-}
-
-/* =========================================================
-   HEADINGS
-========================================================= */
-
 .pc-small {
-  position: relative;
-  z-index: 6;
   margin: 0 0 12px;
   text-align: center;
   color: var(--pc-blue);
@@ -81,9 +30,7 @@
 }
 
 .pc-title {
-  position: relative;
-  z-index: 6;
-  margin: 0;
+  margin: 0 0 50px;
   text-align: center;
   color: var(--pc-navy);
   font-size: clamp(30px, 4.5vw, 50px);
@@ -91,53 +38,28 @@
   letter-spacing: -1px;
 }
 
-/* =========================================================
-   STAGE — all cards share the same spot, JS moves them
-========================================================= */
+/* ---------- cards ---------- */
 
-.pc-stage {
-  position: relative;
-  z-index: 2;
-  top: 30px; 
-  flex: 1;
-  width: 100%;
+.pc-grid {
   max-width: 1100px;
-  min-height: 0;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 
-/* width here must match cardW in the JSX (340px / min(270px, 72vw)) */
 .pc-card {
-  position: absolute;
-
-  width: 340px;
-  height: min(470px, 100%);
-
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: 24px;
   background: #ffffff;
-
-  box-shadow: 0 24px 50px rgba(23, 80, 140, 0.18);
-
-  will-change: transform, opacity;
+  box-shadow: 0 16px 40px rgba(23, 80, 140, 0.14);
 }
-
-.pc-card.is-active {
-  box-shadow: 0 40px 80px rgba(23, 80, 140, 0.35);
-}
-
-/* ---------- image ---------- */
 
 .pc-media {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  height: 230px;
   overflow: hidden;
   background: #cfe0f8;
 }
@@ -152,25 +74,19 @@
 
 .pc-step {
   position: absolute;
-  top: 18px;
-  left: 18px;
-
+  top: 16px;
+  left: 16px;
   padding: 6px 12px;
   border-radius: 999px;
-
   background: rgba(255, 255, 255, 0.85);
   color: var(--pc-blue);
-
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.6px;
 }
 
-/* ---------- text panel ---------- */
-
 .pc-text {
   padding: 22px 24px 26px;
-  background: #ffffff;
 }
 
 .pc-text h3 {
@@ -189,47 +105,34 @@
   line-height: 1.65;
 }
 
-/* =========================================================
-   DOTS
-========================================================= */
+/* ---------- responsive ---------- */
 
-.pc-dots {
-  position: relative;
-  z-index: 6;
-  display: flex;
-  gap: 10px;
-  padding-top: 14px;
+@media (max-width: 992px) {
+  .pc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.pc-dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(23, 105, 170, 0.25);
-  transition: all 0.4s ease;
-}
-
-.pc-dots span.on {
-  width: 28px;
-  background: var(--pc-blue);
-}
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 800px) {
-  .pc-sticky {
-    padding: 90px 16px 30px;
+@media (max-width: 600px) {
+  .pc-section {
+    padding: 70px 16px;
   }
 
-  .pc-card {
-    width: min(270px, 72vw);
-    height: min(440px, 100%);
+  .pc-title {
+    margin-bottom: 32px;
+  }
+
+  .pc-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pc-media {
+    height: 200px;
   }
 
   .pc-text {
-    padding: 16px 18px 20px;
+    padding: 18px 20px 22px;
   }
 
   .pc-text h3 {
@@ -238,12 +141,5 @@
 
   .pc-text p {
     font-size: 13px;
-    line-height: 1.55;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pc-card {
-    transition: none !important;
   }
 }

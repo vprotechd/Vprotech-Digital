@@ -1,13 +1,30 @@
 /* =========================================================
-   VPROTECH DIGITAL
-   FLOATING PILL NAVBAR
+   VPROTECH DIGITAL — FLOATING PILL NAVBAR (fully responsive)
+   Breakpoints:
+   ≥2200  4K / ultrawide
+   ≥1700  large desktop
+   ≤1320  hide link icons
+   ≤1180  compact desktop / small laptop
+   ≤1100  drawer menu (tablets + phones)
+   ≤600   large phones
+   ≤480   phones
+   ≤360   small phones
+   landscape phones / short screens handled separately
    ========================================================= */
+
 .main-navbar,
 .main-navbar *,
 .nav-links,
 .mobile-only-actions button,
 .mobile-start-button {
   font-family: "Roboto", sans-serif;
+}
+
+.main-navbar,
+.main-navbar *,
+.main-navbar *::before,
+.main-navbar *::after {
+  box-sizing: border-box;
 }
 
 :root {
@@ -34,21 +51,26 @@ body.menu-open {
    ========================================================= */
 
 .main-navbar {
+  /* layout variables (changed per breakpoint) */
+  --nav-top: 18px;
+  --nav-side: 28px;
+  --nav-h: 70px;
+
   position: fixed;
-  top: 18px;
-  left: 50%;
+  top: calc(var(--nav-top) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
 
-  width: calc(100% - 56px);
+  width: calc(100% - (var(--nav-side) * 2));
   max-width: 1380px;
+  margin: 0 auto;
 
-  transform: translateX(-50%);
   z-index: 9999;
-
   transition: top 0.3s ease;
 }
 
 .main-navbar.scrolled {
-  top: 12px;
+  --nav-top: 12px;
 }
 
 /* =========================================================
@@ -56,10 +78,11 @@ body.menu-open {
    ========================================================= */
 
 .navbar-container {
-  min-height: 70px;
+  min-height: var(--nav-h);
 
   display: flex;
   align-items: center;
+  gap: 8px;
 
   padding: 8px 8px 8px 26px;
 
@@ -70,7 +93,7 @@ body.menu-open {
 }
 
 /* =========================================================
-   LOGO  (UPDATED: bigger + responsive on web and mobile)
+   LOGO
    ========================================================= */
 
 .navbar-logo {
@@ -83,7 +106,7 @@ body.menu-open {
 .navbar-logo img {
   display: block;
   width: auto;
-  height: 60px;          /* fixed height so the logo really scales UP */
+  height: 60px;
   max-width: 190px;
   margin: -6px 0;
   object-fit: contain;
@@ -150,7 +173,6 @@ body.menu-open {
   color: var(--nav-blue);
 }
 
-/* ACTIVE = solid blue pill, same idea as the reference */
 .nav-link.active {
   background: var(--nav-blue);
   color: #ffffff;
@@ -162,7 +184,7 @@ body.menu-open {
 }
 
 /* =========================================================
-   HIGHLIGHTED CTA — REGISTER FOR INTERNSHIP
+   CTA — REGISTER FOR INTERNSHIP
    ========================================================= */
 
 .navbar-actions {
@@ -204,7 +226,6 @@ body.menu-open {
     box-shadow 0.25s ease;
 }
 
-/* light sweep that passes over the button now and then */
 .get-started-button::after {
   content: "";
 
@@ -236,28 +257,6 @@ body.menu-open {
   }
 }
 
-.cta-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: #ffffff;
-
-  animation: ctaPulse 1.7s infinite;
-}
-
-@keyframes ctaPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-  }
-  70% {
-    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-}
-
 .get-started-button:hover {
   color: #ffffff;
   transform: translateY(-1px);
@@ -268,6 +267,7 @@ body.menu-open {
 }
 
 .get-started-button svg {
+  flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
@@ -284,6 +284,7 @@ body.menu-open {
 
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
 
   align-items: center;
   justify-content: center;
@@ -297,6 +298,7 @@ body.menu-open {
   color: var(--nav-text-strong);
 
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   transition:
     background 0.25s ease,
@@ -338,10 +340,165 @@ body.menu-open {
 }
 
 /* =========================================================
-   LAPTOP — hide icons so all links still fit in one row
+   EXPLORE DROPDOWN (desktop)
+   ========================================================= */
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-chevron {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+
+  min-width: 240px;
+  margin: 0;
+  padding: 8px;
+
+  list-style: none;
+  flex-direction: column;
+  gap: 2px;
+
+  background: #ffffff;
+  border: 1px solid var(--nav-border);
+  border-radius: 22px;
+  box-shadow: var(--nav-shadow);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+
+  z-index: 10;
+}
+
+/* invisible hover bridge */
+.nav-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.nav-dropdown-menu li {
+  width: 100%;
+}
+
+.nav-dropdown-menu .nav-link {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+}
+
+.nav-dropdown-menu .nav-link-icon {
+  display: block;
+}
+
+.nav-dropdown.open .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   LARGE SCREENS
+   ========================================================= */
+
+@media (min-width: 1700px) {
+  .main-navbar {
+    --nav-h: 78px;
+    max-width: 1560px;
+  }
+
+  .navbar-logo img {
+    height: 68px;
+    max-width: 220px;
+  }
+
+  .nav-link {
+    height: 50px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .nav-link-icon,
+  .nav-chevron {
+    width: 16px;
+    height: 16px;
+  }
+
+  .get-started-button {
+    height: 60px;
+    padding: 0 28px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .main-navbar {
+    --nav-top: 24px;
+    --nav-h: 90px;
+    max-width: 1900px;
+  }
+
+  .main-navbar.scrolled {
+    --nav-top: 16px;
+  }
+
+  .navbar-logo img {
+    height: 80px;
+    max-width: 260px;
+  }
+
+  .nav-link {
+    height: 58px;
+    padding: 0 20px;
+    font-size: 17px;
+  }
+
+  .get-started-button {
+    height: 68px;
+    padding: 0 34px;
+    font-size: 17px;
+  }
+}
+
+/* =========================================================
+   LAPTOPS — hide icons so everything fits in one row
    ========================================================= */
 
 @media (max-width: 1320px) {
+  .main-navbar {
+    --nav-side: 24px;
+  }
+
   .nav-link-icon {
     display: none;
   }
@@ -353,21 +510,21 @@ body.menu-open {
 
 @media (max-width: 1180px) {
   .main-navbar {
-    width: calc(100% - 30px);
+    --nav-side: 15px;
   }
 
   .navbar-container {
     padding-left: 20px;
   }
 
-  /* LOGO (UPDATED) */
   .navbar-logo img {
-    height: 64px;
-    max-width: 165px;
+    height: 56px;
+    max-width: 160px;
   }
 
   .nav-links {
-    margin: 0 8px;
+    margin: 0 4px;
+    gap: 0;
   }
 
   .nav-link {
@@ -375,69 +532,103 @@ body.menu-open {
     font-size: 13px;
   }
 
+  .admin-nav-item .nav-link {
+    font-size: 12px;
+  }
+
   .get-started-button {
+    height: 50px;
     padding: 0 18px;
     font-size: 13px;
   }
 }
 
 /* =========================================================
-   TABLET + MOBILE — slide-in drawer
+   TABLET + MOBILE — drawer menu (opens below the pill)
    ========================================================= */
 
-@media (max-width: 1040px) {
-  .main-navbar {
-    top: 10px;
-    width: calc(100% - 20px);
-  }
-
+@media (max-width: 1100px) {
+  .main-navbar,
   .main-navbar.scrolled {
-    top: 10px;
+    --nav-top: 10px;
+    --nav-side: 10px;
+    --nav-h: 64px;
   }
 
   .navbar-container {
-    min-height: 64px;
     padding: 6px 6px 6px 18px;
   }
 
-  /* LOGO (UPDATED) */
   .navbar-logo img {
-    height: 66px;
+    height: 58px;
     max-width: 170px;
-    margin: -5px 0;
+    margin: -4px 0;
   }
 
+  .navbar-actions {
+    margin-left: auto;
+    gap: 6px;
+  }
+
+  .get-started-button {
+    height: 46px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .mobile-menu-icon {
+    display: flex;
+  }
+
+  /* ----- drawer ----- */
   .nav-links {
     position: fixed;
-    top: 10px;
-    right: -110%;
+    top: calc(
+      var(--nav-top) + var(--nav-h) + env(safe-area-inset-top, 0px) + 10px
+    );
+    right: var(--nav-side);
 
-    width: min(360px, calc(100% - 24px));
-    height: calc(100vh - 20px);
+    width: min(380px, calc(100% - (var(--nav-side) * 2)));
+    height: calc(
+      100vh - var(--nav-top) - var(--nav-h) - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px) - 22px
+    );
+    height: calc(
+      100dvh - var(--nav-top) - var(--nav-h) - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px) - 22px
+    );
 
     margin: 0;
-    padding: 90px 20px 25px;
+    padding: 16px 16px 20px;
 
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-
     gap: 4px;
 
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 
     background: #ffffff;
     border: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 28px;
+    border-radius: 26px;
     box-shadow: 0 30px 70px rgba(15, 23, 42, 0.2);
 
     z-index: 10001;
 
-    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    /* closed state */
+    transform: translateX(calc(100% + 40px));
+    visibility: hidden;
+
+    transition:
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.35s;
   }
 
   .nav-links.active {
-    right: 10px;
+    transform: translateX(0);
+    visibility: visible;
   }
 
   .nav-links li {
@@ -478,29 +669,6 @@ body.menu-open {
     border-top: 1px solid #edf0f4;
   }
 
-  .mobile-search-button {
-    width: 100%;
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 0 18px;
-
-    border: 1px solid #e3e8ef;
-    border-radius: 999px;
-
-    background: #ffffff;
-    color: #526176;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-  }
-
   .mobile-start-button {
     width: 100%;
     min-height: 52px;
@@ -509,6 +677,8 @@ body.menu-open {
     align-items: center;
     justify-content: center;
     gap: 8px;
+
+    padding: 0 16px;
 
     border-radius: 999px;
 
@@ -522,216 +692,12 @@ body.menu-open {
     box-shadow: 0 10px 24px rgba(23, 105, 224, 0.3);
   }
 
-  .navbar-actions {
-    margin-left: auto;
-    gap: 4px;
+  /* ----- dropdown becomes an accordion inside the drawer ----- */
+  .nav-dropdown {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .get-started-button {
-    height: 46px;
-    padding: 0 16px;
-    font-size: 13px;
-  }
-
-  .mobile-menu-icon {
-    display: flex;
-  }
-}
-
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
-
-@media (max-width: 480px) {
-  .main-navbar {
-    top: 8px;
-    width: calc(100% - 16px);
-  }
-
-  .main-navbar.scrolled {
-    top: 8px;
-  }
-
-  .navbar-container {
-    min-height: 60px;
-    padding-left: 14px;
-  }
-
-  /* LOGO (UPDATED) */
-  .navbar-logo img {
-    height: 62px;
-    max-width: 150px;
-    margin: -4px 0;
-  }
-
-  /* CTA shrinks to a round, still-highlighted icon button */
-  .get-started-button {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-
-  .get-started-button .cta-label,
-  .get-started-button .cta-dot {
-    display: none;
-  }
-
-  .mobile-menu-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .nav-links {
-    top: 8px;
-
-    width: calc(100% - 16px);
-    height: calc(100vh - 16px);
-
-    padding: 80px 17px 20px;
-
-    border-radius: 24px;
-  }
-
-  .nav-links.active {
-    right: 8px;
-  }
-}
-
-@media (max-width: 360px) {
-  .navbar-container {
-    padding-left: 11px;
-  }
-
-  /* LOGO (UPDATED) */
-  .navbar-logo img {
-    height: 54px;
-    max-width: 130px;
-  }
-}
-
-/* =========================================================
-   ACCESSIBILITY
-   ========================================================= */
-
-.nav-link:focus-visible,
-.get-started-button:focus-visible,
-.mobile-menu-icon:focus-visible {
-  outline: 2px solid var(--nav-blue);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .main-navbar,
-  .nav-link,
-  .nav-links,
-  .get-started-button,
-  .get-started-button::after,
-  .get-started-button svg,
-  .mobile-overlay,
-  .cta-dot {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-
-
-/* =========================================================
-   EXPLORE DROPDOWN
-   Paste this at the VERY END of Navbar.css
-   ========================================================= */
-
-.nav-dropdown {
-  position: relative;
-}
-
-/* the button reuses .nav-link, just reset native button styles */
-.nav-dropdown-toggle {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.nav-chevron {
-  flex-shrink: 0;
-  width: 15px;
-  height: 15px;
-  transition: transform 0.25s ease;
-}
-
-.nav-dropdown.open .nav-chevron {
-  transform: rotate(180deg);
-}
-
-/* ---------- Desktop dropdown panel ---------- */
-
-.nav-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-
-  min-width: 240px;
-  margin: 0;
-  padding: 8px;
-
-  list-style: none;
-  flex-direction: column;
-  gap: 2px;
-
-  background: #ffffff;
-  border: 1px solid var(--nav-border);
-  border-radius: 22px;
-  box-shadow: var(--nav-shadow);
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate(-50%, 6px);
-
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0.2s ease;
-
-  z-index: 10;
-}
-
-/* invisible bridge so hover is not lost between button and panel */
-.nav-dropdown-menu::before {
-  content: "";
-  position: absolute;
-  top: -14px;
-  left: 0;
-  right: 0;
-  height: 14px;
-}
-
-.nav-dropdown-menu li {
-  width: 100%;
-}
-
-.nav-dropdown-menu .nav-link {
-  width: 100%;
-  height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
-}
-
-/* icons always visible inside the dropdown, even on laptop widths */
-.nav-dropdown-menu .nav-link-icon {
-  display: block;
-}
-
-.nav-dropdown.open .nav-dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate(-50%, 0);
-}
-
-/* ---------- Mobile / tablet: accordion inside the drawer ---------- */
-
-@media (max-width: 1040px) {
   .nav-dropdown-toggle {
     width: 100%;
   }
@@ -745,6 +711,7 @@ body.menu-open {
   .nav-dropdown-menu {
     position: static;
 
+    width: 100%;
     min-width: 0;
     max-height: 0;
     padding: 0 0 0 14px;
@@ -768,28 +735,28 @@ body.menu-open {
   }
 
   .nav-dropdown.open .nav-dropdown-menu {
-    max-height: 320px;
+    max-height: 420px;
     padding: 4px 0 4px 14px;
     transform: none;
   }
 
   .nav-dropdown-menu .nav-link {
     height: 46px;
+    padding: 0 18px;
     font-size: 14px;
     font-weight: 500;
   }
 }
 
-/* ---------- Accessibility ---------- */
+/* =========================================================
+   LARGE PHONES / SMALL TABLETS
+   ========================================================= */
 
-.nav-dropdown-toggle:focus-visible {
-  outline: 2px solid var(--nav-blue);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-dropdown-menu,
-  .nav-chevron {
-    transition: none !important;
+@media (max-width: 600px) {
+  .get-started-button {
+    padding: 0 14px;
+    font-size: 12.5px;
   }
 }
+
+/* =========================================================
