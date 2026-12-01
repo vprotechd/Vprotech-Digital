@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /reset-password/
+Disallow: /verify-email/
+Disallow: /verification-required
+Disallow: /forgot-password
+
+Sitemap: https://vprotechdigital.com/sitemap.xml
