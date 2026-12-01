@@ -23,6 +23,10 @@ import spendWiseImage from "../assets/portfolio/spendwise.png";
 import fitTrackImage from "../assets/portfolio/fittrack.png";
 import hireFlowImage from "../assets/portfolio/hireflow.png";
 import buySphereImage from "../assets/portfolio/buyshere.png";
+import brandoraImage from "../assets/portfolio/brandora.png";
+import clickvantaImage from "../assets/portfolio/clickvanta.png";
+import zudooImage from "../assets/portfolio/judoo.png";
+import zollseeImage from "../assets/portfolio/zollsee.png";
 
 
 const projects = [
@@ -522,6 +526,133 @@ const projects = [
   ],
   image: buySphereImage,
 },
+
+
+{
+  id: 21,
+  title: "Brandora",
+  category: "Digital Marketing",
+  type: "DIGITAL MARKETING & WEBSITE ANALYTICS",
+  description:
+    "A digital marketing project focused on improving online visibility, attracting new website visitors, increasing audience engagement.",
+  overview:
+    "Brandora showcases a digital marketing and analytics platform designed to track website traffic, audience growth, engagement, conversions, and traffic sources. It provides detailed performance comparisons between current and previous periods through interactive charts, visitor analytics, traffic source breakdowns, top-performing pages, and audience insights. The platform helps businesses understand their online performance and make data-driven marketing decisions.",
+  highlights: [
+    "Provides a comprehensive dashboard to monitor website traffic and visitor growth.",
+    "Compares current and previous marketing performance through visual analytics.",
+    "Displays audience engagement, conversions, and website performance metrics.",
+    "Includes traffic source analysis for organic search, social media, direct, and referral traffic.",
+    "Features interactive charts to track visitor trends and marketing performance.",
+    "Highlights top-performing website pages and audience activity.",
+    "Offers a modern and responsive analytics dashboard for businesses.",
+  ],
+  technologies: [
+    "Google Analytics",
+    "Google Search Console",
+    "SEO",
+    "Social Media Marketing",
+    "Content Marketing",
+    "Canva",
+    "Data Analytics",
+    "Responsive Design",
+  ],
+  image: brandoraImage,
+},
+
+
+{
+  id: 22,
+  title: "Clickvanta",
+  category: "Digital Marketing",
+  type: "DIGITAL ADVERTISING & SEO AGENCY",
+  description:
+    "A digital marketing project focused on helping businesses improve their online visibility, attract potential customers, increase website traffic .",
+  overview:
+    "Clickvanta represents a digital advertising and SEO agency platform designed to monitor and improve online marketing performance. It showcases website traffic analytics, advertising campaign performance, conversion tracking, keyword rankings, organic search growth, and traffic source analysis. The platform provides performance dashboards and marketing insights to help businesses understand audience behavior, optimize advertising campaigns, and strengthen their online presence.",
+  highlights: [
+    "Focuses on improving website visibility through search engine optimization.",
+    "Showcases digital advertising campaigns and marketing performance.",
+    "Tracks website visitors, clicks, conversions, and advertising expenditure.",
+    "Provides traffic source analysis for organic search, paid search, social media, and referrals.",
+    "Displays keyword performance and search engine ranking insights.",
+    "Includes campaign performance comparisons and audience growth analytics.",
+    "Features interactive charts and visual reports for marketing analysis.",
+    "Provides a modern and responsive dashboard for monitoring digital marketing activities.",
+  ],
+  technologies: [
+    "Google Ads",
+    "Google Analytics",
+    "Google Search Console",
+    "SEO Tools",
+    "Keyword Research",
+    "Social Media Marketing",
+    "Content Marketing",
+    "React.js",
+    "Responsive Design",
+  ],
+  image: clickvantaImage,
+},
+
+
+{
+  id: 23,
+  title: "Zollsee",
+  category: "UI/UX Design",
+  type: "MOBILE APP UI/UX DESIGN",
+  description:
+    "A modern mobile application UI/UX design project focused on creating a seamless digital experience with intuitive navigation, elegant interfaces, and user-friendly features for shopping, finance, communication, and personal management.",
+  overview:
+    "Zollsee represents a modern mobile application design concept built around simplicity, usability, and visual consistency. It showcases multiple application screens, including user authentication, personalized dashboards, financial analytics, messaging, music streaming, product shopping, cart management, checkout, user profiles, calendars, banking, and notifications. The design features clean layouts, smooth navigation, interactive components, and visually engaging dashboards. With a combination of soft gradients, white backgrounds, and vibrant purple accents, Zollsee delivers a consistent and responsive user experience across different application functionalities.",
+  highlights: [
+    "Features a modern and visually appealing mobile application interface.",
+    "Includes onboarding, welcome, login, and user authentication screens.",
+    "Showcases personalized dashboards with account balances and quick actions.",
+    "Provides financial analytics with interactive charts and expense tracking.",
+    "Includes messaging interfaces for seamless user communication.",
+    "Features a music player interface with playback controls and playlists.",
+    "Showcases an e-commerce shopping experience with product listings and details.",
+    "Includes shopping cart, checkout, wishlist, and payment-related interfaces.",
+    "Provides user profile management, settings, and notification screens.",
+    "Features calendar scheduling and personal goal-tracking dashboards.",
+    "Uses consistent typography, rounded components, soft gradients, and purple accents.",
+    "Designed with a clean, responsive, and user-friendly mobile-first approach."
+  ],
+  technologies: [
+    "UI/UX Design",
+    "Mobile App Design",
+    "Figma",
+    "Wireframing",
+    "Prototyping",
+    "User Interface Design",
+    "User Experience Design",
+    "Responsive Design",
+    "Design Systems",
+    "Visual Hierarchy",
+    "Dashboard Design",
+    "Interaction Design"
+  ],
+  image: zollseeImage,
+},
+
+{
+  id: 24,
+  title: "Zudoo",
+  category: "Graphic Design",
+  type: "BRAND IDENTITY & CREATIVE GRAPHICS",
+  description:
+    "A creative branding project focused on building a distinctive visual identity for Zudoo through modern graphics, engaging design elements.",
+  overview:
+    "Designed to establish a recognizable brand presence using visually appealing graphic elements, balanced typography, and a consistent color palette that communicates the brand's personality.",
+  highlights: [
+    "Creates a distinctive and memorable visual identity for Zudoo.",
+    "Uses modern graphic elements and creative visual compositions.",
+    "Maintains consistent branding through typography and colors.",
+    "Focuses on engaging and professional graphic presentation.",
+  ],
+  technologies: ["Adobe Photoshop", "Adobe Illustrator", "Graphic Design", "Brand Identity"],
+  image: zudooImage,
+},
+
 
 
 ];

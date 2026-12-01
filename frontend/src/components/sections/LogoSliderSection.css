@@ -13,6 +13,31 @@
   font-weight: 700;
 }
 
+/* Academic heading with star */
+.academic-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.heading-star {
+  color: #f5b301;
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+/* Space between academic block and partners block */
+.academic-slider {
+  margin-bottom: 55px;
+}
+
+/* Give the star badges room so they don't get clipped */
+.academic-slider .logo-row {
+  padding: 16px 0 10px;
+  margin-bottom: 0;
+}
+
 /* Slider container */
 .logo-slider {
   width: 100%;
@@ -43,6 +68,7 @@
 
 /* Logo cards */
 .logo-item {
+  position: relative;
   width: 180px;
   height: 100px;
   flex: 0 0 180px;
@@ -58,6 +84,34 @@
   box-sizing: border-box;
 
   box-shadow: 0 4px 15px rgba(16, 33, 61, 0.08);
+}
+
+/* Starred (academic) cards */
+.logo-item-starred {
+  border: 1.5px solid #f5b301;
+  box-shadow: 0 4px 15px rgba(245, 179, 1, 0.22);
+}
+
+/* Star badge */
+.star-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #ffd34d, #f5a300);
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(16, 33, 61, 0.25);
+  z-index: 2;
 }
 
 /* Images */
@@ -118,6 +172,10 @@
     margin-bottom: 25px;
   }
 
+  .academic-slider {
+    margin-bottom: 40px;
+  }
+
   .logo-item {
     width: 150px;
     height: 85px;
@@ -127,6 +185,14 @@
   .logo-item img {
     max-width: 125px;
     max-height: 60px;
+  }
+
+  .star-badge {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    top: -8px;
+    right: -8px;
   }
 
   .logo-group {
@@ -158,6 +224,10 @@
     margin-bottom: 22px;
   }
 
+  .academic-slider {
+    margin-bottom: 32px;
+  }
+
   .logo-item {
     width: 125px;
     height: 75px;
@@ -169,6 +239,14 @@
   .logo-item img {
     max-width: 105px;
     max-height: 52px;
+  }
+
+  .star-badge {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    top: -7px;
+    right: -7px;
   }
 
   .logo-group {

@@ -1,4 +1,4 @@
-/* Add to index.css or App.css */
+/* index.css */
 
 :root {
   --font-heading: "Cormorant Garamond", Georgia, serif;
@@ -20,16 +20,10 @@ button, input, select, textarea, nav a, label, small {
   font-family: var(--font-ui);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Or to force scroll to top */
 html, body {
   scroll-behavior: smooth;
   scroll-padding-top: 0;
 }
-
 
 * {
   margin: 0;
@@ -41,19 +35,10 @@ html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;   /* was: hidden. clip stops sideways scroll but keeps position: sticky working */
 }
 
 #root {
   width: 100%;
   overflow-x: clip;
 }
-
-#root {
-  width: 100%;
-}
-
-/* * { outline: 1px solid red !important; } */
-
-
-
