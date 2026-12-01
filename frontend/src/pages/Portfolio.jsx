@@ -23,10 +23,10 @@ import spendWiseImage from "../assets/portfolio/spendwise.png";
 import fitTrackImage from "../assets/portfolio/fittrack.png";
 import hireFlowImage from "../assets/portfolio/hireflow.png";
 import buySphereImage from "../assets/portfolio/buyshere.png";
-import brandoraImage from "../assets/portfolio/brandora.png";
-import clickvantaImage from "../assets/portfolio/clickvanta.png";
-import zudooImage from "../assets/portfolio/judoo.png";
-import zollseeImage from "../assets/portfolio/zollsee.png";
+import brandoraImage from "../assets/portfolio/Brandora.png";
+import clickvantaImage from "../assets/portfolio/Clickvanta.png";
+import zudooImage from "../assets/portfolio/Judoo.png";
+import zollseeImage from "../assets/portfolio/Zollsee.png";
 
 
 const projects = [
