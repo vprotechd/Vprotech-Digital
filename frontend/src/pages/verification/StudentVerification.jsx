@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { studentService } from "../../services/api";
 
+
 // Put your picture at src/assets/designn.jpg (adjust the path if your folder is different)
 import designBg from "../../assets/designn.jpg";
 
@@ -583,4 +584,65 @@ const css = `
   .sv-root *,.sv-root *::before,.sv-root *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .sv-badge-check{stroke-dashoffset:0}
 }
+
+
+/* ---- override any outside stylesheet that is breaking the hero column ---- */
+.sv-root .sv-shell .sv-hero{
+  display:block !important; flex-direction:column !important;
+  width:auto !important; height:auto !important; margin:0 !important;
+  padding:0 !important; background:none !important; border:0 !important;
+  box-shadow:none !important; text-align:left !important;
+  position:sticky; top:calc(var(--sv-nav, 0px) + 28px);
+}
+.sv-root .sv-hero > *{ max-width:100%; }
+.sv-root .sv-hero .sv-brand{ display:inline-flex !important; }
+.sv-root .sv-hero .sv-steps{ display:grid !important; }
+.sv-root .sv-hero .sv-steps li{ display:flex !important; }
+@media (max-width:1000px){
+  .sv-root .sv-shell .sv-hero{ position:static !important; }
+  .sv-root .sv-hero .sv-steps li{ flex-direction:column !important; }
+}
+
+
+/* ---- steps: force a clean vertical list, kill outside connector lines ---- */
+.sv-root .sv-hero .sv-steps{
+  display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+  gap:16px !important; margin:34px 0 0 !important; padding:0 !important;
+  max-width:420px !important; list-style:none !important;
+}
+.sv-root .sv-hero .sv-steps li{
+  display:flex !important; flex-direction:row !important; align-items:flex-start !important;
+  gap:14px !important; position:static !important; width:auto !important;
+  padding:0 !important; margin:0 !important; background:none !important; border:0 !important;
+}
+.sv-root .sv-hero .sv-steps li::before,
+.sv-root .sv-hero .sv-steps li::after{ content:none !important; display:none !important; border:0 !important; }
+.sv-root .sv-hero .sv-steps li > div{ display:block !important; min-width:0 !important; }
+.sv-root .sv-hero .sv-steps strong{ display:block !important; font-size:15.5px !important; margin-bottom:2px !important; color:#fff !important; }
+.sv-root .sv-hero .sv-steps span{ display:block !important; font-size:13.5px !important; line-height:1.5 !important; color:#aebfd8 !important; }
+@media (max-width:1000px){
+  .sv-root .sv-hero .sv-steps{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; max-width:none !important; }
+  .sv-root .sv-hero .sv-steps li{ flex-direction:column !important; gap:8px !important; }
+  .sv-root .sv-hero .sv-steps span{ display:none !important; }
+}
+@media (max-width:620px){
+  .sv-root .sv-hero .sv-steps{ display:none !important; }
+}
+
+
+
+/* ---- remove the stray blue block behind the verified badge ---- */
+.sv-root .sv-badge,
+.sv-root .sv-badge-corner{
+  background:none !important; border:0 !important; border-radius:0 !important;
+  padding:0 !important; box-shadow:none !important; outline:0 !important;
+  min-width:0 !important; min-height:0 !important;
+}
+.sv-root .sv-badge::before,
+.sv-root .sv-badge::after{ content:none !important; display:none !important; }
+
+/* section titles were showing in the global serif heading font */
+.sv-root .sv-sec h3{ font-family:'Figtree',system-ui,sans-serif !important; }
 `;
+
+
