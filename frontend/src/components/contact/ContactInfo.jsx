@@ -33,10 +33,10 @@ const contactInfo = [
 
 // TODO: replace "#" with your real social profile links
 const socials = [
-  { icon: <FaFacebookF />, label: "Facebook", url: "#" },
-  { icon: <FaInstagram />, label: "Instagram", url: "#" },
-  { icon: <FaLinkedinIn />, label: "LinkedIn", url: "#" },
-  { icon: <FaYoutube />, label: "YouTube", url: "#" },
+  { icon: <FaFacebookF />, label: "Facebook", url: "https://www.facebook.com/vprotechdigital/?_rdr" },
+  { icon: <FaInstagram />, label: "Instagram", url: "https://www.instagram.com/vprotech_digitalx/" },
+  { icon: <FaLinkedinIn />, label: "LinkedIn", url: "https://in.linkedin.com/company/vprotechdigital" },
+  { icon: <FaYoutube />, label: "YouTube", url: "https://www.youtube.com/@vprotechdigital5980" },
 ];
 
 export default function ContactInfo({ embedded = false }) {
