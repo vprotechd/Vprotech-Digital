@@ -1,226 +1,200 @@
 import React from "react";
-import { motion } from "framer-motion";
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
 } from "react-icons/fa";
 
 const contactInfo = [
   {
     icon: <FaMapMarkerAlt />,
-    title: "Office Address",
-    value:
+    title: "Head Office",
+    lines: [
       "SCF-116 A, Second Floor, Phase 5, Industrial Area, Sector 58, Sahibzada Ajit Singh Nagar, Punjab 160055",
+    ],
+  },
+  {
+    icon: <FaEnvelope />,
+    title: "Email Us",
+    lines: ["vprotechdigitalmohali@gmail.com"],
+    href: (v) => `mailto:${v}`,
   },
   {
     icon: <FaPhoneAlt />,
     title: "Call Us",
-    value: ["+91 8894110026", "+91 1724639508"],
-    type: "phone",
-  },
-  {
-    icon: <FaEnvelope />,
-    title: "Email Address",
-    value: "vprotechdigitalmohali@gmail.com",
-    type: "email",
+    lines: ["+91 8894110026", "+91 1724639508"],
+    href: (v) => `tel:${v.replace(/\s/g, "")}`,
   },
 ];
 
-export default function ContactInfo() {
+// TODO: replace "#" with your real social profile links
+const socials = [
+  { icon: <FaFacebookF />, label: "Facebook", url: "#" },
+  { icon: <FaInstagram />, label: "Instagram", url: "#" },
+  { icon: <FaLinkedinIn />, label: "LinkedIn", url: "#" },
+  { icon: <FaYoutube />, label: "YouTube", url: "#" },
+];
+
+export default function ContactInfo({ embedded = false }) {
+  // The card in ContactForm renders this panel. If the page also renders
+  // <ContactInfo /> on its own, it stays hidden so nothing shows twice.
+  if (!embedded) return null;
+
   return (
-    <section style={styles.section}>
-      {/* HEADER */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-      >
-        <p style={styles.tag}>CONTACT INFORMATION</p>
+    <div className="ct-info">
+      <h2>Get in touch</h2>
+      <p className="ct-info-intro">
+        Tell us about your project, internship query or business idea and our
+        team will get back to you.
+      </p>
 
-        <h2 style={styles.heading}>
-          Let's Start a <span style={styles.highlight}>Conversation</span>
-        </h2>
-
-        <p style={styles.subHeading}>
-          Reach out to us for software development, internships,
-          digital marketing, AI solutions, or any business inquiry.
-        </p>
-      </motion.div>
-
-      {/* CONTACT CARDS */}
-      <div style={styles.grid}>
-        {contactInfo.map((item, index) => (
-          <motion.div
-            key={index}
-            style={styles.card}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.6,
-              delay: index * 0.12,
-            }}
-            viewport={{ once: true }}
-            whileHover={{
-              y: -10,
-              scale: 1.02,
-            }}
-          >
-            {/* ICON */}
-            <div style={styles.icon}>{item.icon}</div>
-
-            {/* TITLE */}
-            <h3 style={styles.title}>{item.title}</h3>
-
-            {/* VALUE */}
-            <div style={styles.value}>
-              {Array.isArray(item.value) ? (
-                item.value.map((val, i) => {
-                  if (item.type === "phone") {
-                    return (
-                      <a
-                        key={i}
-                        href={`tel:${val}`}
-                        style={styles.link}
-                      >
-                        {val}
-                      </a>
-                    );
-                  }
-
-                  if (item.type === "email") {
-                    return (
-                      <a
-                        key={i}
-                        href={`mailto:${val}`}
-                        style={styles.link}
-                      >
-                        {val}
-                      </a>
-                    );
-                  }
-
-                  return <p key={i}>{val}</p>;
-                })
-              ) : item.type === "email" ? (
-                <a
-                  href={`mailto:${item.value}`}
-                  style={styles.link}
-                >
-                  {item.value}
-                </a>
-              ) : (
-                <p style={styles.address}>{item.value}</p>
+      <ul className="ct-info-list">
+        {contactInfo.map((item) => (
+          <li key={item.title}>
+            <span className="ct-info-icon">{item.icon}</span>
+            <div>
+              <h3>{item.title}</h3>
+              {item.lines.map((line) =>
+                item.href ? (
+                  <a key={line} href={item.href(line)}>
+                    {line}
+                  </a>
+                ) : (
+                  <p key={line}>{line}</p>
+                )
               )}
             </div>
-          </motion.div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="ct-follow">Follow our social media</h3>
+      <div className="ct-socials">
+        {socials.map((s) => (
+          <a key={s.label} href={s.url} aria-label={s.label}>
+            {s.icon}
+          </a>
         ))}
       </div>
-    </section>
+
+      <style>{`
+        .ct-info {
+          padding: 56px 44px;
+          background: #f4f7fc;
+        }
+
+        .ct-info h2,
+        .ct-info h3 {
+          font-family: inherit;
+        }
+
+        .ct-info h2 {
+          margin: 0 0 12px;
+          font-size: 28px;
+          font-weight: 700;
+          color: #172033;
+        }
+
+        .ct-info-intro {
+          margin: 0 0 28px;
+          max-width: 300px;
+          font-size: 15px;
+          line-height: 1.7;
+          color: #64748b;
+        }
+
+        .ct-info-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
+        }
+
+        .ct-info-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .ct-info-icon {
+          display: grid;
+          place-items: center;
+          flex-shrink: 0;
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: #1769e0;
+          color: #fff;
+          font-size: 15px;
+        }
+
+        .ct-info-list h3 {
+          margin: 0 0 4px;
+          font-size: 16px;
+          font-weight: 700;
+          color: #172033;
+        }
+
+        .ct-info-list p,
+        .ct-info-list a {
+          display: block;
+          margin: 0 0 2px;
+          font-size: 14.5px;
+          line-height: 1.6;
+          color: #475569;
+          text-decoration: none;
+          word-break: break-word;
+        }
+
+        .ct-info-list a:hover {
+          color: #1769e0;
+        }
+
+        .ct-follow {
+          margin: 32px 0 12px;
+          font-size: 14px;
+          font-weight: 700;
+          color: #172033;
+        }
+
+        .ct-socials {
+          display: flex;
+          gap: 8px;
+        }
+
+        .ct-socials a {
+          display: grid;
+          place-items: center;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: #1769e0;
+          color: #fff;
+          font-size: 13px;
+          transition: background 0.2s ease;
+        }
+
+        .ct-socials a:hover {
+          background: #0f4fb0;
+        }
+
+        .ct-socials a:focus-visible {
+          outline: 3px solid rgba(23, 105, 224, 0.4);
+          outline-offset: 2px;
+        }
+
+        @media (max-width: 560px) {
+          .ct-info {
+            padding: 34px 24px;
+          }
+        }
+      `}</style>
+    </div>
   );
 }
-
-const styles = {
-  section: {
-    padding: "110px 8%",
-    background: "#ffffff",
-    color: "#172033",
-    textAlign: "center",
-    position: "relative",
-    overflow: "hidden",
-  },
-
-  tag: {
-    color: "#1769e0",
-    letterSpacing: "4px",
-    fontWeight: "800",
-    fontSize: "13px",
-    marginBottom: "18px",
-  },
-
-  heading: {
-    fontSize: "48px",
-    fontWeight: "800",
-    margin: "0 0 20px",
-    color: "#172033",
-    lineHeight: "1.2",
-  },
-
-  highlight: {
-    color: "#1769e0",
-  },
-
-  subHeading: {
-    color: "#64748B",
-    fontSize: "18px",
-    lineHeight: "1.8",
-    maxWidth: "760px",
-    margin: "0 auto 70px",
-  },
-
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
-    gap: "30px",
-    maxWidth: "1250px",
-    margin: "0 auto",
-  },
-
-  card: {
-    background: "#ffffff",
-    border: "1px solid #E2E8F0",
-    borderRadius: "20px",
-    padding: "42px 30px",
-    transition: "all .35s ease",
-    cursor: "pointer",
-    boxShadow: "0 10px 35px rgba(15, 23, 42, 0.07)",
-    minHeight: "250px",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "flex-start",
-  },
-
-  icon: {
-    width: "72px",
-    height: "72px",
-    borderRadius: "18px",
-    margin: "0 auto 24px",
-    background: "linear-gradient(135deg, #1769e0, #1769e0)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    fontSize: "26px",
-    color: "#ffffff",
-    boxShadow: "0 12px 25px rgba(79, 70, 229, 0.22)",
-  },
-
-  title: {
-    fontSize: "21px",
-    fontWeight: "750",
-    margin: "0 0 15px",
-    color: "#172033",
-  },
-
-  value: {
-    color: "#64748B",
-    lineHeight: "1.7",
-    fontSize: "16px",
-    width: "100%",
-  },
-
-  address: {
-    margin: "0 auto",
-    maxWidth: "330px",
-  },
-
-  link: {
-    display: "block",
-    color: "#64748B",
-    textDecoration: "none",
-    margin: "7px 0",
-    transition: "all .25s ease",
-    fontWeight: "500",
-  },
-};

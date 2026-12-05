@@ -1,512 +1,325 @@
-
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import toast, { Toaster } from "react-hot-toast";
 import { sendContactMessage } from "../../services/contactService";
-import officeImage from "../../assets/vvv.png";
+import ContactInfo from "./ContactInfo";
 
-// Custom notification styles
-const toastStyles = {
-  success: {
-    style: {
-      background: "#10b981",
-      color: "#fff",
-      padding: "16px 24px",
-      borderRadius: "12px",
-      fontSize: "15px",
-      fontWeight: "600",
-      boxShadow: "0 8px 25px rgba(16, 185, 129, 0.3)",
-    },
-    icon: "✅",
-    duration: 4000,
-  },
-
-  error: {
-    style: {
-      background: "#ef4444",
-      color: "#fff",
-      padding: "16px 24px",
-      borderRadius: "12px",
-      fontSize: "15px",
-      fontWeight: "600",
-      boxShadow: "0 8px 25px rgba(239, 68, 68, 0.3)",
-    },
-    icon: "❌",
-    duration: 5000,
-  },
-
-  loading: {
-    style: {
-      background: "#3b82f6",
-      color: "#fff",
-      padding: "16px 24px",
-      borderRadius: "12px",
-      fontSize: "15px",
-      fontWeight: "600",
-    },
-  },
-
-  info: {
-    style: {
-      background: "#1769e0",
-      color: "#fff",
-      padding: "16px 24px",
-      borderRadius: "12px",
-      fontSize: "15px",
-      fontWeight: "600",
-      boxShadow: "0 8px 25px rgba(139, 92, 246, 0.3)",
-    },
-    icon: "ℹ️",
-    duration: 3000,
-  },
+const EMPTY_FORM = {
+  fullname: "",
+  company: "",
+  phone: "",
+  email: "",
+  subject: "",
+  message: "",
 };
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
-
-  const [isMobile, setIsMobile] = useState(
-    window.innerWidth <= 768
-  );
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const [formData, setFormData] = useState({
-    fullname: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-  });
-
-  // =========================
-  // NOTIFICATION HELPERS
-  // =========================
-
-  const showSuccess = (message) => {
-    toast.success(message, {
-      style: toastStyles.success.style,
-      icon: toastStyles.success.icon,
-      duration: toastStyles.success.duration,
-    });
-  };
-
-  const showError = (message) => {
-    toast.error(message, {
-      style: toastStyles.error.style,
-      icon: toastStyles.error.icon,
-      duration: toastStyles.error.duration,
-    });
-  };
-
-  const showLoading = (message) => {
-    return toast.loading(message, {
-      style: toastStyles.loading.style,
-    });
-  };
-
-  const showInfo = (message) => {
-    toast(message, {
-      style: toastStyles.info.style,
-      icon: toastStyles.info.icon,
-      duration: toastStyles.info.duration,
-    });
-  };
-
-  // =========================
-  // HANDLE CHANGE
-  // =========================
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // =========================
-  // FORM VALIDATION
-  // =========================
-
   const validateForm = () => {
-    if (!formData.fullname.trim()) {
-      showError("Please enter your full name.");
-      return false;
-    }
+    const { fullname, email, phone, subject, message } = formData;
 
-    if (formData.fullname.trim().length < 2) {
-      showError("Name must be at least 2 characters long.");
-      return false;
-    }
-
-    if (!formData.email.trim()) {
-      showError("Please enter your email address.");
-      return false;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(formData.email)) {
-      showError("Please enter a valid email address.");
-      return false;
-    }
-
-    if (!formData.phone.trim()) {
-      showError("Please enter your phone number.");
-      return false;
-    }
-
-    if (formData.phone.trim().length < 10) {
-      showError("Please enter a valid phone number.");
-      return false;
-    }
-
-    if (!formData.subject.trim()) {
-      showError("Please enter a subject.");
-      return false;
-    }
-
-    if (!formData.message.trim()) {
-      showError("Please enter your message.");
-      return false;
-    }
-
-    if (formData.message.trim().length < 10) {
-      showError("Message must be at least 10 characters long.");
-      return false;
-    }
+    if (!fullname.trim()) return toast.error("Please enter your full name."), false;
+    if (fullname.trim().length < 2)
+      return toast.error("Name must be at least 2 characters long."), false;
+    if (!phone.trim()) return toast.error("Please enter your phone number."), false;
+    if (phone.trim().length < 10)
+      return toast.error("Please enter a valid phone number."), false;
+    if (!email.trim()) return toast.error("Please enter your email address."), false;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return toast.error("Please enter a valid email address."), false;
+    if (!subject.trim()) return toast.error("Please enter a subject."), false;
+    if (!message.trim()) return toast.error("Please enter your message."), false;
+    if (message.trim().length < 10)
+      return toast.error("Message must be at least 10 characters long."), false;
 
     return true;
   };
 
-  // =========================
-  // SUBMIT
-  // =========================
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!validateForm()) return;
 
-    const loadingToast = showLoading("Sending your message...");
-
+    const loadingToast = toast.loading("Sending your message...");
     setLoading(true);
 
     try {
       await sendContactMessage(formData);
-
-      // Dismiss loading toast
       toast.dismiss(loadingToast);
-
-      // Success message
-      showSuccess(
+      toast.success(
         "Message sent successfully! Our team will contact you within 24 hours."
       );
-
-      // Reset form
-      setFormData({
-        fullname: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-
-      // Information notification
-      setTimeout(() => {
-        showInfo("📧 Check your email for confirmation.");
-      }, 3000);
+      setFormData(EMPTY_FORM);
     } catch (error) {
       toast.dismiss(loadingToast);
-
-      const errorMessage =
-        error.response?.data?.message ||
-        "Something went wrong. Please try again.";
-
-      showError(errorMessage);
+      toast.error(
+        error.response?.data?.message || "Something went wrong. Please try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  // =========================
-  // STYLES
-  // =========================
-
-  const styles = {
-    section: {
-      background:
-        "linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f8faff 100%)",
-      padding: isMobile ? "70px 20px" : "120px 8%",
-      position: "relative",
-      overflow: "hidden",
-    },
-
-    container: {
-      maxWidth: "1350px",
-      margin: "auto",
-      display: "grid",
-      gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-      gap: isMobile ? "50px" : "80px",
-      alignItems: "center",
-    },
-
-    left: {
-      textAlign: isMobile ? "center" : "left",
-    },
-
-    right: {
-      display: "flex",
-      justifyContent: "center",
-      width: "100%",
-    },
-
-    tag: {
-      color: "#1769e0",
-      letterSpacing: "3px",
-      fontWeight: "800",
-      marginBottom: "15px",
-      fontSize: isMobile ? "13px" : "15px",
-      textAlign: isMobile ? "center" : "left",
-    },
-
-    heading: {
-      color: "#172033",
-      fontSize: isMobile ? "34px" : "50px",
-      fontWeight: "800",
-      marginBottom: "20px",
-      lineHeight: "1.2",
-    },
-
-    highlight: {
-      color: "#1769e0",
-    },
-
-    description: {
-      color: "#64748B",
-      lineHeight: "1.8",
-      marginBottom: "35px",
-      fontSize: isMobile ? "16px" : "18px",
-      textAlign: isMobile ? "center" : "left",
-      maxWidth: "650px",
-    },
-
-    form: {
-      display: "flex",
-      flexDirection: "column",
-      gap: isMobile ? "15px" : "18px",
-    },
-
-    input: {
-      width: "100%",
-      padding: isMobile ? "15px 17px" : "17px 20px",
-      borderRadius: "12px",
-      border: "1px solid #E2E8F0",
-      background: "#ffffff",
-      color: "#172033",
-      fontSize: isMobile ? "15px" : "16px",
-      outline: "none",
-      boxSizing: "border-box",
-      transition: "all 0.3s ease",
-      boxShadow: "0 4px 15px rgba(15, 23, 42, 0.04)",
-    },
-
-    textarea: {
-      width: "100%",
-      padding: isMobile ? "15px 17px" : "17px 20px",
-      borderRadius: "12px",
-      border: "1px solid #E2E8F0",
-      background: "#ffffff",
-      color: "#172033",
-      fontSize: isMobile ? "15px" : "16px",
-      outline: "none",
-      resize: "none",
-      fontFamily: "inherit",
-      boxSizing: "border-box",
-      transition: "all 0.3s ease",
-      boxShadow: "0 4px 15px rgba(15, 23, 42, 0.04)",
-    },
-
-    button: {
-      width: "100%",
-      marginTop: "10px",
-      padding: isMobile ? "16px" : "18px",
-      border: "none",
-      borderRadius: "50px",
-      background:
-        "linear-gradient(135deg, #1769e0, #6366F1)",
-      color: "#fff",
-      fontWeight: "700",
-      fontSize: isMobile ? "16px" : "17px",
-      cursor: loading ? "not-allowed" : "pointer",
-      boxShadow:
-        "0 12px 30px rgba(79, 70, 229, 0.25)",
-      transition: "all 0.3s ease",
-      opacity: loading ? 0.7 : 1,
-    },
-
-    image: {
-      width: "100%",
-      maxWidth: isMobile ? "340px" : "600px",
-      height: isMobile ? "350px" : "650px",
-      objectFit: "cover",
-      borderRadius: "25px",
-      boxShadow:
-        "0 25px 60px rgba(15, 23, 42, 0.15)",
-      border: "1px solid #E2E8F0",
-    },
-  };
-
   return (
-    <section style={styles.section}>
-      {/* TOASTER */}
+    <section className="ct-section">
       <Toaster
         position="top-right"
-        reverseOrder={false}
-        gutter={8}
+        containerStyle={{ top: 110, zIndex: 99999 }}
         toastOptions={{
           duration: 4000,
           style: {
             maxWidth: "450px",
+            padding: "14px 20px",
+            borderRadius: "12px",
+            fontSize: "15px",
+            fontWeight: 600,
+            color: "#fff",
           },
+          success: { style: { background: "#10b981", color: "#fff" } },
+          error: { style: { background: "#ef4444", color: "#fff" } },
+          loading: { style: { background: "#1769e0", color: "#fff" } },
         }}
       />
 
-      <div style={styles.container}>
-        {/* =========================
-            LEFT - FORM
-        ========================= */}
+      <motion.div
+        className="ct-card"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+      >
+        <ContactInfo embedded />
 
-        <motion.div
-          style={styles.left}
-          initial={{ opacity: 0, x: -80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <p style={styles.tag}>SEND US A MESSAGE</p>
+        <div className="ct-form-wrap">
+          <h2>Send us a message</h2>
 
-          <h2 style={styles.heading}>
-            Let's Discuss Your
-            <span style={styles.highlight}> Concern</span>
-          </h2>
+          <form className="ct-form" autoComplete="off" onSubmit={handleSubmit} noValidate>
+            <div className="ct-row">
+              <div className="ct-field">
+                <label htmlFor="ct-fullname">Name</label>
+                <input
+                  id="ct-fullname"
+                  type="text"
+                  name="fullname"
+                  placeholder="Name"
+                  value={formData.fullname}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="ct-field">
+                <label htmlFor="ct-company">Company</label>
+                <input
+                  id="ct-company"
+                  type="text"
+                  name="company"
+                  placeholder="Company"
+                  value={formData.company}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
 
-          <p style={styles.description}>
-            Fill out the form below and our team will get back to you
-            within 24 hours.
-          </p>
+            <div className="ct-row">
+              <div className="ct-field">
+                <label htmlFor="ct-phone">Phone</label>
+                <input
+                  id="ct-phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="ct-field">
+                <label htmlFor="ct-email">Email</label>
+                <input
+                  id="ct-email"
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
 
-          <form
-            autoComplete="off"
-            style={styles.form}
-            onSubmit={handleSubmit}
-          >
-            <input
-              type="text"
-              name="fullname"
-              placeholder="Full Name"
-              value={formData.fullname}
-              onChange={handleChange}
-              style={styles.input}
-            />
+            <div className="ct-field">
+              <label htmlFor="ct-subject">Subject</label>
+              <input
+                id="ct-subject"
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                value={formData.subject}
+                onChange={handleChange}
+              />
+            </div>
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              value={formData.email}
-              onChange={handleChange}
-              style={styles.input}
-            />
+            <div className="ct-field">
+              <label htmlFor="ct-message">Message</label>
+              <textarea
+                id="ct-message"
+                rows="5"
+                name="message"
+                placeholder="Tell us about your project..."
+                value={formData.message}
+                onChange={handleChange}
+              />
+            </div>
 
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Phone Number"
-              value={formData.phone}
-              onChange={handleChange}
-              style={styles.input}
-            />
-
-            <input
-              type="text"
-              name="subject"
-              placeholder="Subject"
-              value={formData.subject}
-              onChange={handleChange}
-              style={styles.input}
-            />
-
-            <textarea
-              rows="6"
-              name="message"
-              placeholder="Tell us about your project..."
-              value={formData.message}
-              onChange={handleChange}
-              style={styles.textarea}
-            />
-
-            <motion.button
-              type="submit"
-              style={styles.button}
-              disabled={loading}
-              whileHover={
-                !loading
-                  ? {
-                      scale: 1.03,
-                      boxShadow:
-                        "0 16px 35px rgba(79, 70, 229, 0.35)",
-                    }
-                  : {}
-              }
-              whileTap={
-                !loading
-                  ? {
-                      scale: 0.97,
-                    }
-                  : {}
-              }
-            >
-              {loading ? "Sending..." : "Send Message"}
-            </motion.button>
+            <button type="submit" className="ct-send" disabled={loading}>
+              {loading ? "Sending..." : "Send"}
+            </button>
           </form>
-        </motion.div>
+        </div>
+      </motion.div>
 
-        {/* =========================
-            RIGHT - IMAGE
-        ========================= */}
+      <style>{`
+        .ct-section {
+          position: relative;
+          margin-top: -120px;
+          padding: 0 24px 80px;
+          background: #fff;
+        }
 
-        <motion.div
-          style={styles.right}
-          initial={{ opacity: 0, x: 80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <motion.img
-            src={officeImage}
-            alt="Office"
-            style={styles.image}
-            animate={{
-              y: [0, -15, 0],
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        </motion.div>
-      </div>
+        .ct-card {
+          display: grid;
+          grid-template-columns: 0.8fr 1.2fr;
+          max-width: 1180px;
+          margin: 0 auto;
+          overflow: hidden;
+          background: #fff;
+          border-radius: 18px;
+          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+        }
+
+        .ct-form-wrap {
+          padding: 56px 52px;
+          background: #fff;
+        }
+
+        .ct-form-wrap h2 {
+          font-family: inherit;
+          margin: 0 0 28px;
+          font-size: 28px;
+          font-weight: 700;
+          color: #1769e0;
+        }
+
+        .ct-form {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .ct-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+
+        .ct-field {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          min-width: 0;
+        }
+
+        .ct-field label {
+          font-size: 14px;
+          font-weight: 600;
+          color: #475569;
+        }
+
+        .ct-field input,
+        .ct-field textarea {
+          width: 100%;
+          padding: 16px 18px;
+          border: 1px solid transparent;
+          border-radius: 6px;
+          background: #f1f5fb;
+          font-family: inherit;
+          font-size: 15.5px;
+          color: #172033;
+          outline: none;
+          box-sizing: border-box;
+          transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .ct-field textarea {
+          resize: vertical;
+          min-height: 150px;
+        }
+
+        .ct-field input::placeholder,
+        .ct-field textarea::placeholder {
+          color: #a3aec2;
+        }
+
+        .ct-field input:focus,
+        .ct-field textarea:focus {
+          border-color: #1769e0;
+          background: #fff;
+        }
+
+        .ct-send {
+          width: 100%;
+          margin-top: 8px;
+          padding: 18px;
+          border: 0;
+          border-radius: 8px;
+          background: #1769e0;
+          color: #fff;
+          font-family: inherit;
+          font-size: 16px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.2s ease;
+        }
+
+        .ct-send:hover:not(:disabled) {
+          background: #0f4fb0;
+        }
+
+        .ct-send:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+
+        .ct-send:focus-visible {
+          outline: 3px solid rgba(23, 105, 224, 0.4);
+          outline-offset: 3px;
+        }
+
+        @media (max-width: 860px) {
+          .ct-card {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .ct-section {
+            margin-top: -100px;
+            padding: 0 16px 60px;
+          }
+        }
+
+        @media (max-width: 560px) {
+          .ct-form-wrap {
+            padding: 36px 24px;
+          }
+
+          .ct-row {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }

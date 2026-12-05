@@ -1,294 +1,224 @@
-
 // src/pages/AndroidDevelopment.jsx
 
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Check,
+  Smartphone,
+  LayoutTemplate,
+  Server,
+  ShieldCheck,
+} from "lucide-react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import appImg from "../assets/appp.jpg";
 import "./AndroidDevelopment.css";
 
-export default function AndroidDevelopment() {
-  const navigate = useNavigate();
+const services = [
+  {
+    icon: Smartphone,
+    title: "Custom Android Apps",
+    description:
+      "Modern Android applications designed around your business requirements and users.",
+  },
+  {
+    icon: LayoutTemplate,
+    title: "UI/UX Development",
+    description:
+      "Clean and intuitive mobile interfaces focused on usability and smooth experiences.",
+  },
+  {
+    icon: Server,
+    title: "Backend Integration",
+    description:
+      "Secure integration with APIs, databases, authentication systems and cloud services.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Performance & Security",
+    description:
+      "Optimized applications with reliable performance, secure data handling and scalable architecture.",
+  },
+];
 
+const technologies = [
+  "Kotlin",
+  "Java",
+  "Android SDK",
+  "Jetpack Compose",
+  "Firebase",
+  "Room Database",
+  "Retrofit",
+  "Gradle",
+];
+
+const steps = [
+  { title: "Plan", desc: "Understand the idea, requirements and target users." },
+  { title: "Design", desc: "Create a clear and engaging mobile experience." },
+  { title: "Develop", desc: "Build the application using modern Android technologies." },
+  { title: "Launch", desc: "Test, deploy and prepare the application for users." },
+];
+
+export default function AndroidDevelopment() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const services = [
-    {
-      number: "01",
-      title: "Custom Android Apps",
-      description:
-        "Modern Android applications designed around your business requirements and users.",
-    },
-    {
-      number: "02",
-      title: "UI/UX Development",
-      description:
-        "Clean and intuitive mobile interfaces focused on usability and smooth experiences.",
-    },
-    {
-      number: "03",
-      title: "Backend Integration",
-      description:
-        "Secure integration with APIs, databases, authentication systems and cloud services.",
-    },
-    {
-      number: "04",
-      title: "Performance & Security",
-      description:
-        "Optimized applications with reliable performance, secure data handling and scalable architecture.",
-    },
-  ];
-
-  const technologies = [
-    "Kotlin",
-    "Java",
-    "Android SDK",
-    "Jetpack Compose",
-    "Firebase",
-    "Room Database",
-    "Retrofit",
-    "Gradle",
-  ];
-
-  const process = [
-    {
-      number: "01",
-      title: "Plan",
-      desc: "Understand the idea, requirements and target users.",
-    },
-    {
-      number: "02",
-      title: "Design",
-      desc: "Create a clear and engaging mobile experience.",
-    },
-    {
-      number: "03",
-      title: "Develop",
-      desc: "Build the application using modern Android technologies.",
-    },
-    {
-      number: "04",
-      title: "Launch",
-      desc: "Test, deploy and prepare the application for users.",
-    },
-  ];
 
   return (
     <>
       <Navbar />
 
-      {/* =====================================================
-          SECTION 1 — HERO
-      ===================================================== */}
-      <section className="ad-hero">
-        <div className="ad-hero-glow"></div>
+      {/* clip shape used by the hero image (four tilted capsules) */}
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs>
+          <clipPath id="ad-capsules" clipPathUnits="objectBoundingBox">
+            <rect x="0.10" y="0.02" width="0.2" height="0.5" rx="0.1" transform="rotate(35 0.20 0.27)" />
+            <rect x="0.30" y="0.16" width="0.2" height="0.5" rx="0.1" transform="rotate(35 0.40 0.41)" />
+            <rect x="0.50" y="0.30" width="0.2" height="0.5" rx="0.1" transform="rotate(35 0.60 0.55)" />
+            <rect x="0.68" y="0.45" width="0.2" height="0.5" rx="0.1" transform="rotate(35 0.78 0.70)" />
+          </clipPath>
+        </defs>
+      </svg>
 
-        <div className="ad-container">
-          <motion.div
-            className="ad-hero-content"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="ad-label">
-              ANDROID DEVELOPMENT
-            </span>
+      <main className="ad-page">
+        {/* ================= HERO ================= */}
+        <section className="ad-hero">
+          <div className="ad-container ad-hero-grid">
+            <motion.div
+              className="ad-hero-content"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <h1>Android apps built around your business</h1>
 
-            <h1>
-              Build Powerful
-              <br />
-              <span>Android Applications</span>
-            </h1>
+              <p>
+                We create modern, scalable and user-focused Android applications for real business
+                needs, from the first idea to the Play Store.
+              </p>
 
-            <p>
-              We create modern, scalable and user-focused Android
-              applications built for real business needs.
-            </p>
-
-            <div className="ad-hero-buttons">
-              <Link to="/contact" className="ad-primary-btn">
-                Start Your Project
-              </Link>
-
-              <button
-                className="ad-secondary-btn"
-                onClick={() => navigate("/services")}
-              >
-                Back to Services
-              </button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="ad-hero-card"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-          >
-            <div className="ad-card-inner">
-              <span>ANDROID</span>
-
-              <h2>
-                Your idea.
-                <br />
-                <strong>Built better.</strong>
-              </h2>
-
-              <div className="ad-card-divider"></div>
-
-              <div className="ad-mini-grid">
-                <div>
-                  <small>DESIGN</small>
-                  <b>01</b>
-                </div>
-
-                <div>
-                  <small>BUILD</small>
-                  <b>02</b>
-                </div>
-
-                <div>
-                  <small>LAUNCH</small>
-                  <b>03</b>
-                </div>
+              <div className="ad-hero-buttons">
+                <Link to="/contact" className="ad-btn ad-btn-dark">
+                  Start your project
+                </Link>
+                <Link to="/services" className="ad-text-link">
+                  Back to services <ArrowRight size={15} />
+                </Link>
               </div>
+            </motion.div>
+
+            <div className="ad-hero-visual">
+              <span className="ad-dot ad-dot-orange" />
+              <span className="ad-dot ad-dot-green" />
+              <span className="ad-dot ad-dot-blue" />
+              <img src={appImg} alt="Android app development" />
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          SECTION 2 — SERVICES + TECHNOLOGY
-      ===================================================== */}
-      <section className="ad-services">
-        <div className="ad-container">
-
-          <motion.div
-            className="ad-section-heading"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="ad-label">WHAT WE DO</span>
-
-            <h2>
-              Android development
-              <br />
-              <span>built around your product.</span>
-            </h2>
-          </motion.div>
-
-          <div className="ad-services-grid">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.number}
-                className="ad-service"
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-                viewport={{ once: true }}
-              >
-                <span className="ad-number">
-                  {service.number}
-                </span>
-
-                <h3>{service.title}</h3>
-
-                <p>{service.description}</p>
-              </motion.div>
-            ))}
           </div>
+        </section>
 
-          <div className="ad-tech-section">
-            <div className="ad-tech-heading">
-              <span className="ad-label">TECHNOLOGY</span>
-
-              <h3>Modern Android stack</h3>
+        {/* ================= SERVICES (cards) ================= */}
+        <section className="ad-services">
+          <div className="ad-container">
+            <div className="ad-section-head">
+              <h2>Our services</h2>
+              <p>Everything you need to design, build and launch your Android application.</p>
             </div>
 
-            <div className="ad-tech-list">
-              {technologies.map((technology, index) => (
-                <div className="ad-tech-item" key={technology}>
-                  <span>0{index + 1}</span>
-                  <strong>{technology}</strong>
-                </div>
+            <div className="ad-cards">
+              {services.map(({ icon: Icon, title, description }) => (
+                <article className="ad-card" key={title}>
+                  <div className="ad-card-top">
+                    <span className="ad-card-icon">
+                      <Icon size={30} />
+                    </span>
+                  </div>
+                  <div className="ad-card-body">
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                    <Link to="/contact" className="ad-btn ad-btn-dark ad-btn-small">
+                      Ask about this
+                    </Link>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
+        </section>
 
-        </div>
-      </section>
+        {/* ================= WELCOME / TECH ================= */}
+        <section className="ad-tech">
+          <div className="ad-container">
+            <div className="ad-section-head ad-section-head-wide">
+              <h2>Built with the modern Android stack</h2>
+              <p>
+                We pick the tools that fit your product, so your app stays fast, secure and easy to
+                grow as your business does.
+              </p>
+            </div>
 
-      {/* =====================================================
-          SECTION 3 — PROCESS + CTA
-      ===================================================== */}
-      <section className="ad-process">
-        <div className="ad-container">
+            <ul className="ad-tech-list">
+              {technologies.map((tech) => (
+                <li key={tech}>
+                  <Check size={15} />
+                  {tech}
+                </li>
+              ))}
+            </ul>
 
-          <motion.div
-            className="ad-section-heading"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="ad-label">OUR PROCESS</span>
-
-            <h2>
-              From concept
-              <br />
-              <span>to launch.</span>
-            </h2>
-          </motion.div>
-
-          <div className="ad-process-grid">
-            {process.map((step, index) => (
-              <motion.div
-                className="ad-process-item"
-                key={step.number}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-                viewport={{ once: true }}
-              >
-                <span>{step.number}</span>
-
-                <h3>{step.title}</h3>
-
-                <p>{step.desc}</p>
-              </motion.div>
-            ))}
+            <div className="ad-tech-buttons">
+              <Link to="/contact" className="ad-btn ad-btn-orange">
+                Get a quote
+              </Link>
+              <Link to="/services" className="ad-btn ad-btn-dark">
+                All services
+              </Link>
+            </div>
           </div>
+        </section>
 
-          <motion.div
-            className="ad-final-cta"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <span>HAVE AN APP IDEA?</span>
+        {/* ================= PROCESS (split) ================= */}
+        <section className="ad-process">
+          <div className="ad-container ad-process-grid">
+            <div className="ad-process-media">
+              <img src={appImg} alt="" />
+              <span className="ad-ring ad-ring-one" />
+              <span className="ad-ring ad-ring-two" />
+            </div>
 
-            <h2>
-              Let's build it
-              <strong> together.</strong>
-            </h2>
+            <div className="ad-process-text">
+              <h2>From concept to launch</h2>
+              <p>
+                A simple, transparent process that turns your requirements into a reliable Android
+                app.
+              </p>
 
-            <p>
-              Tell us about your Android application and let's
-              discuss your project.
-            </p>
+              <ol className="ad-steps">
+                {steps.map((step, i) => (
+                  <li key={step.title}>
+                    <span className="ad-step-num">{i + 1}</span>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <p>{step.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
 
-            <Link to="/contact" className="ad-primary-btn">
-              Start Your Project
+        {/* ================= CTA ================= */}
+        <section className="ad-cta">
+          <div className="ad-container ad-cta-inner">
+            <h2>Have an app idea? Let's build it together.</h2>
+            <p>Tell us about your Android application and we'll discuss your project.</p>
+            <Link to="/contact" className="ad-btn ad-btn-dark">
+              Start your project
             </Link>
-          </motion.div>
-
-        </div>
-      </section>
-
-   
+          </div>
+        </section>
+      </main>
     </>
   );
 }

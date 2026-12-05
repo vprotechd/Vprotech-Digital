@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Layers, Palette, LifeBuoy, ArrowRight, Headset, Code2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import custom from "../assets/itand custom.jpg";
@@ -17,635 +17,324 @@ const services = [
   {
     id: "web-development",
     title: "Web Development",
-    category: "WEB SOLUTIONS",
+    category: "Web solutions",
     desc: "Custom web applications, e-commerce websites, real estate platforms, hotel booking systems and business management solutions.",
     imageKey: "services_web",
     img: custom,
     path: "/webdevelopment",
-    features: [
-      "Business Websites",
-      "Custom Web Applications",
-      "E-Commerce Development",
-      "Business Management Systems",
-    ],
+    features: ["Business Websites", "Custom Web Applications", "E-Commerce Development", "Business Management Systems"],
   },
   {
     id: "android-app-development",
     title: "Android App Development",
-    category: "MOBILE SOLUTIONS",
+    category: "Mobile solutions",
     desc: "Custom Android applications designed for startups, businesses and organizations with smooth, reliable digital experiences.",
     imageKey: "services_mobile",
     img: expertiseBg,
     path: "/mobile-apps",
-    features: [
-      "Custom Android Apps",
-      "Business Applications",
-      "API Integration",
-      "Mobile Solutions",
-    ],
+    features: ["Custom Android Apps", "Business Applications", "API Integration", "Mobile Solutions"],
   },
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    category: "DIGITAL GROWTH",
+    category: "Digital growth",
     desc: "Data-driven digital marketing strategies that help businesses improve visibility, connect with customers and generate leads.",
     imageKey: "services_marketing",
     img: digital,
     path: "/digital-marketing",
-    features: [
-      "Search Engine Optimization",
-      "Social Media Marketing",
-      "Google Ads",
-      "Lead Generation",
-    ],
+    features: ["Search Engine Optimization", "Social Media Marketing", "Google Ads", "Lead Generation"],
   },
   {
     id: "logo-designing",
     title: "Logo Designing",
-    category: "BRAND IDENTITY",
+    category: "Brand identity",
     desc: "Creative logo and visual identity solutions designed to give your business a professional and memorable brand presence.",
     imageKey: "services_logo",
     img: fullstack,
     path: "/logo-designing",
-    features: [
-      "Custom Logo Design",
-      "Brand Identity",
-      "Creative Concepts",
-      "Marketing Graphics",
-    ],
+    features: ["Custom Logo Design", "Brand Identity", "Creative Concepts", "Marketing Graphics"],
   },
   {
     id: "website-design",
     title: "Website Design",
-    category: "UI / UX DESIGN",
+    category: "UI / UX design",
     desc: "Beautiful, responsive and user-focused website designs created to represent your brand and provide an engaging experience.",
     imageKey: "services_website_design",
     img: mechanical,
     path: "/website-design",
-    features: [
-      "Responsive Design",
-      "UI / UX Design",
-      "Corporate Websites",
-      "Portfolio Websites",
-    ],
+    features: ["Responsive Design", "UI / UX Design", "Corporate Websites", "Portfolio Websites"],
   },
   {
     id: "interior-designing",
     title: "Interior Designing",
-    category: "SPACE DESIGN",
+    category: "Space design",
     desc: "Thoughtful residential and commercial interior design solutions that combine functionality, aesthetics and modern design.",
     imageKey: "services_interior",
     img: internship,
     path: "/interior-designing",
-    features: [
-      "Residential Interiors",
-      "Commercial Interiors",
-      "Space Planning",
-      "Modern Design Concepts",
-    ],
+    features: ["Residential Interiors", "Commercial Interiors", "Space Planning", "Modern Design Concepts"],
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.09,
-    },
+const whyCards = [
+  {
+    icon: Layers,
+    title: "Business-focused",
+    text: "We start with your goals and customers, then pick the technology that fits.",
   },
-};
+  {
+    icon: Palette,
+    title: "Modern design",
+    text: "Clean, responsive interfaces that look right on every screen and match your brand.",
+  },
+  {
+    icon: LifeBuoy,
+    title: "Launch support",
+    text: "We stay with you from the first idea through testing, deployment and after.",
+  },
+];
 
-const cardVariants = {
-  hidden: {
-    opacity: 0,
-    y: 35,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: "easeOut",
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 25,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: "easeOut",
-    },
-  },
-};
+const steps = [
+  { title: "Discover", text: "We learn about your business, goals, audience and requirements." },
+  { title: "Plan", text: "We define the right technology, features and project structure." },
+  { title: "Design", text: "We create interfaces and experiences aligned with your brand." },
+  { title: "Develop", text: "Our team turns the approved concept into a working product." },
+  { title: "Test & launch", text: "We test, deploy and help you take it live." },
+];
 
 export default function Services() {
-
   const navigate = useNavigate();
+  const [cloudinaryImages, setCloudinaryImages] = useState({});
 
+  useEffect(() => {
+    let isMounted = true;
 
-const [cloudinaryImages, setCloudinaryImages] = useState({});
+    const loadServiceImages = async () => {
+      try {
+        const response = await mediaService.getMedia();
+        const mediaItems = response.media || [];
+        const imageMap = {};
 
-useEffect(() => {
-  let isMounted = true;
+        mediaItems.forEach((item) => {
+          if (item.key.startsWith("services_")) {
+            imageMap[item.key] = item.imageUrl;
+          }
+        });
 
-  const loadServiceImages = async () => {
-    try {
-      const response = await mediaService.getMedia();
-      const mediaItems = response.media || [];
-
-      const imageMap = {};
-
-      mediaItems.forEach((item) => {
-        if (item.key.startsWith("services_")) {
-          imageMap[item.key] = item.imageUrl;
-        }
-      });
-
-      if (isMounted) {
-        setCloudinaryImages(imageMap);
+        if (isMounted) setCloudinaryImages(imageMap);
+      } catch (error) {
+        console.error("Failed to load Services images:", error);
       }
-    } catch (error) {
-      console.error("Failed to load Services images:", error);
-    }
-  };
+    };
 
-  loadServiceImages();
-
-  return () => {
-    isMounted = false;
-  };
-}, []);
-
-
-
-
-  const handleExplore = (path) => {
-    navigate(path);
-  };
+    loadServiceImages();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const scrollToServices = () => {
-    document.getElementById("services-list")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    document.getElementById("services-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <main className="services-page">
-
-      {/* =====================================================
-          HERO
-      ====================================================== */}
-
+    <main className="sv-page">
+      {/* ================= HERO ================= */}
       <section
-        className="services-hero"
-        style={{
-       backgroundImage: `url("${cloudinaryImages.services_hero || servicesBg}")`,
-        }}
+        className="sv-hero"
+        style={{ backgroundImage: `url("${cloudinaryImages.services_hero || servicesBg}")` }}
       >
-        <div className="services-hero-overlay"></div>
-        <div className="services-hero-grid"></div>
-
-        <div className="services-hero-content">
-
-          <motion.span
-            className="services-hero-label"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            OUR SERVICES
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.75,
-              delay: 0.1,
-            }}
-          >
-            Digital Solutions
-            <span> Built Around Your Business.</span>
-          </motion.h1>
-
-          <motion.p
-            className="services-hero-description"
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.2,
-            }}
-          >
-            From websites and mobile applications to digital
-            marketing, branding and design, we create practical
-            digital solutions that help businesses move forward.
-          </motion.p>
-
-          <motion.div
-            className="hero-service-points"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.3,
-            }}
-          >
-            <div>
-              <CheckCircle2 size={16} />
-              <span>Business-focused solutions</span>
-            </div>
-
-            <div>
-              <CheckCircle2 size={16} />
-              <span>Modern technology & design</span>
-            </div>
-
-            <div>
-              <CheckCircle2 size={16} />
-              <span>Support from idea to launch</span>
-            </div>
-          </motion.div>
-
-          <motion.button
-            className="services-hero-btn"
-            onClick={scrollToServices}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.4,
-            }}
-          >
-            Explore Our Services
-          </motion.button>
-        </div>
-
-        {/* HERO VISUAL */}
+        <div className="sv-hero-overlay" />
 
         <motion.div
-          className="hero-services-panel"
-          initial={{
-            opacity: 0,
-            x: 60,
-          }}
-          animate={{
-            opacity: 1,
-            x: 0,
-          }}
-          transition={{
-            duration: 0.8,
-            delay: 0.35,
-          }}
+          className="sv-hero-content"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
         >
-          <div className="hero-panel-top">
-            <span>WHAT WE BUILD</span>
-            <strong>Digital Experiences</strong>
-          </div>
-
-          <div className="hero-panel-services">
-
-            <div>
-              <span>01</span>
-              <p>Web Development</p>
-            </div>
-
-            <div>
-              <span>02</span>
-              <p>Mobile Applications</p>
-            </div>
-
-            <div>
-              <span>03</span>
-              <p>Digital Marketing</p>
-            </div>
-
-            <div>
-              <span>04</span>
-              <p>Brand & Design</p>
-            </div>
-
-          </div>
-
-          <div className="hero-panel-footer">
-            <span>VProTech Digital</span>
-            <span>Ideas / Solutions</span>
-          </div>
-        </motion.div>
-      </section>
-
-
-      {/* =====================================================
-          INTRO
-      ====================================================== */}
-
-      <section className="services-intro">
-
-        <motion.div
-          className="services-intro-inner"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-        >
-          <div className="intro-label-row">
-            <span className="section-label">
-              WHAT WE OFFER
-            </span>
-
-            <span className="intro-line"></span>
-          </div>
-
-          <div className="intro-content">
-
-            <h2>
-              Everything You Need For Your
-              <span> Digital Journey.</span>
-            </h2>
-
-            <p>
-              We combine technology, creativity and business
-              understanding to deliver digital solutions that
-              are designed around your requirements — from the
-              initial idea to the final product.
-            </p>
-
-          </div>
-        </motion.div>
-
-      </section>
-
-
-      {/* =====================================================
-          SERVICES
-      ====================================================== */}
-
-      <section
-        className="services-list-section"
-        id="services-list"
-      >
-
-        <div className="services-section-heading">
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <span className="section-label">
-              OUR EXPERTISE
-            </span>
-
-            <h2>
-              Explore Our
-              <span> Services.</span>
-            </h2>
-
-            <p>
-              Discover our range of professional services and
-              choose the solution that fits your business needs.
-            </p>
-          </motion.div>
-
-        </div>
-
-
-        <motion.div
-          className="services-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.05,
-          }}
-        >
-
-          {services.map((service, index) => (
-
-            <motion.article
-              className="service-card-wrapper"
-              key={service.id}
-              variants={cardVariants}
-            >
-
-              <div className="service-card">
-
-                <div className="service-card-image">
-
-                  <img
-                    src={cloudinaryImages[service.imageKey] || service.img}
-                    alt={service.title}
-                  />
-
-                  <div className="service-image-overlay"></div>
-
-                  <div className="service-image-number">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-
-                </div>
-
-
-                <div className="service-card-content">
-
-                  <div className="service-card-category">
-                    {service.category}
-                  </div>
-
-                  <h3>
-                    {service.title}
-                  </h3>
-
-                  <p>
-                    {service.desc}
-                  </p>
-
-
-                  <div className="service-feature-list">
-
-                    {service.features.map((feature) => (
-                      <div
-                        className="service-feature"
-                        key={feature}
-                      >
-                        <CheckCircle2 size={15} />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-
-                  </div>
-
-                </div>
-
-              </div>
-
-
-              <button
-                className="explore-btn"
-                onClick={() => handleExplore(service.path)}
-                aria-label={`Explore ${service.title}`}
-              >
-                Explore More
-              </button>
-
-            </motion.article>
-
-          ))}
-
-        </motion.div>
-
-      </section>
-
-
-      {/* =====================================================
-          PROCESS
-      ====================================================== */}
-
-      <section className="services-process">
-
-        <div className="process-container">
-
-          <motion.div
-            className="process-heading"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <span className="section-label">
-              HOW WE WORK
-            </span>
-
-            <h2>
-              From Idea To
-              <span> Launch.</span>
-            </h2>
-
-            <p>
-              A simple and transparent process helps us turn
-              your requirements into a reliable digital solution.
-            </p>
-          </motion.div>
-
-
-          <motion.div
-            className="process-grid"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{
-              once: true,
-              amount: 0.1,
-            }}
-          >
-
-            <div className="process-item">
-              <span className="process-number">01</span>
-              <h3>Discover</h3>
-              <p>
-                We understand your business, goals, audience
-                and project requirements.
-              </p>
-            </div>
-
-            <div className="process-item">
-              <span className="process-number">02</span>
-              <h3>Plan</h3>
-              <p>
-                We define the right technology, features,
-                structure and project direction.
-              </p>
-            </div>
-
-            <div className="process-item">
-              <span className="process-number">03</span>
-              <h3>Design</h3>
-              <p>
-                We create intuitive interfaces and experiences
-                aligned with your brand.
-              </p>
-            </div>
-
-            <div className="process-item">
-              <span className="process-number">04</span>
-              <h3>Develop</h3>
-              <p>
-                Our development team turns the approved concept
-                into a functional product.
-              </p>
-            </div>
-
-            <div className="process-item">
-              <span className="process-number">05</span>
-              <h3>Test & Launch</h3>
-              <p>
-                We test, deploy and help you move your digital
-                solution into the real world.
-              </p>
-            </div>
-
-          </motion.div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          CTA
-      ====================================================== */}
-
-      <section className="services-cta">
-
-        <div className="cta-decoration cta-decoration-one"></div>
-        <div className="cta-decoration cta-decoration-two"></div>
-
-        <motion.div
-          className="cta-content"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-
-          <span className="section-label">
-            LET'S BUILD TOGETHER
-          </span>
-
-          <h2>
-            Have An Idea?
-            <span> Let's Bring It To Life.</span>
-          </h2>
-
-          <p>
-            Tell us what you want to build and our team will
-            help you find the right digital solution.
+          <p className="sv-hero-tag">Our services</p>
+          <h1>Digital solutions built around your business</h1>
+          <p className="sv-hero-text">
+            Websites, mobile apps, digital marketing, branding and design — practical work that helps
+            your business move forward.
           </p>
 
-          <button
-            className="cta-button"
-            onClick={() => navigate("/contact")}
-          >
-            Start a Conversation
-          </button>
-
+          <div className="sv-hero-actions">
+            <button className="sv-btn sv-btn-primary" onClick={scrollToServices}>
+              Get started <ArrowRight size={15} />
+            </button>
+            <button className="sv-btn sv-btn-light" onClick={() => navigate("/contact")}>
+              Contact us
+            </button>
+          </div>
         </motion.div>
 
+        <svg
+          className="sv-wave"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0,50 C200,95 420,118 720,104 C1040,88 1230,20 1440,38 L1440,121 L0,121 Z" />
+        </svg>
       </section>
 
+      {/* ================= WHY CHOOSE US ================= */}
+      <section className="sv-why">
+        <div className="sv-container sv-why-grid">
+          <div className="sv-why-intro">
+            <span className="sv-kicker">Why choose us</span>
+            <h2>Why people choose our services</h2>
+            <p>
+              We combine technology, creativity and business understanding to deliver solutions
+              designed around your requirements, from the first idea to the final product.
+            </p>
+          </div>
+
+          <div className="sv-why-cards">
+            {whyCards.map(({ icon: Icon, title, text }) => (
+              <div className="sv-why-card" key={title}>
+                <span className="sv-why-icon">
+                  <Icon size={22} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <button className="sv-link" onClick={scrollToServices}>
+                  See services
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= ABOUT / SPLIT ================= */}
+      <section className="sv-split">
+        <div className="sv-container sv-split-grid">
+          <div className="sv-split-media">
+            <img
+              className="sv-split-img-main"
+              src={cloudinaryImages.services_about || custom}
+              alt="Our team at work"
+            />
+            <img
+              className="sv-split-img-small"
+              src={cloudinaryImages.services_about_small || digital}
+              alt=""
+            />
+            <div className="sv-badge">
+              <Layers size={26} />
+              <div>
+                <strong>6 services</strong>
+                <span>under one roof</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="sv-split-text">
+            <span className="sv-kicker">What we offer</span>
+            <h2>Connecting people and technology</h2>
+            <p>
+              Everything you need for your digital journey is handled by one team, so your website,
+              app, marketing and branding all work together instead of being pieced together from
+              different vendors.
+            </p>
+
+            <div className="sv-split-points">
+              <div>
+                <span className="sv-point-icon"><Code2 size={20} /></span>
+                <p>Skilled developers and designers</p>
+              </div>
+              <div>
+                <span className="sv-point-icon"><Headset size={20} /></span>
+                <p>Responsive support for clients</p>
+              </div>
+            </div>
+
+            <button className="sv-btn sv-btn-primary" onClick={() => navigate("/contact")}>
+              Get a quote <ArrowRight size={15} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= SERVICES ================= */}
+      <section className="sv-services" id="services-list">
+        <div className="sv-container">
+          <div className="sv-section-head">
+            <span className="sv-kicker">Our expertise</span>
+            <h2>Explore our services</h2>
+            <p>Choose the solution that fits your business needs.</p>
+          </div>
+
+          <div className="sv-grid">
+            {services.map((service) => (
+              <article className="sv-card" key={service.id}>
+                <div className="sv-card-image">
+                  <img src={cloudinaryImages[service.imageKey] || service.img} alt={service.title} />
+                </div>
+
+                <div className="sv-card-body">
+                  <span className="sv-card-cat">{service.category}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+
+                  <ul className="sv-features">
+                    {service.features.map((feature) => (
+                      <li key={feature}>
+                        <CheckCircle2 size={15} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    className="sv-link"
+                    onClick={() => navigate(service.path)}
+                    aria-label={`Explore ${service.title}`}
+                  >
+                    Read details <ArrowRight size={14} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PROCESS ================= */}
+      <section className="sv-process">
+        <div className="sv-container">
+          <div className="sv-section-head">
+            <span className="sv-kicker">How we work</span>
+            <h2>From idea to launch</h2>
+            <p>A simple, transparent process that turns your requirements into a reliable product.</p>
+          </div>
+
+          <ol className="sv-steps">
+            {steps.map((step, i) => (
+              <li key={step.title}>
+                <span className="sv-step-num">{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ================= CTA ================= */}
+      <section className="sv-cta">
+        <div className="sv-container sv-cta-inner">
+          <div>
+            <h2>Have an idea? Let's bring it to life.</h2>
+            <p>Tell us what you want to build and we'll help you find the right solution.</p>
+          </div>
+          <button className="sv-btn sv-btn-light" onClick={() => navigate("/contact")}>
+            Start a conversation <ArrowRight size={15} />
+          </button>
+        </div>
+      </section>
     </main>
   );
 }
