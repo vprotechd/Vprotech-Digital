@@ -21,12 +21,17 @@ const sendContactMessage = asyncHandler(async (req, res) => {
     throw new Error("Please enter a valid email address");
   }
 
-  // Validate phone (10 digits)
-  const phoneRegex = /^[0-9]{10}$/;
-  if (!phoneRegex.test(phone)) {
-    res.status(400);
-    throw new Error("Please enter a valid 10-digit phone number");
-  }
+// Validate phone number with country code
+const cleanPhone = phone.replace(/[\s()-]/g, "");
+
+const phoneRegex = /^\+[1-9]\d{10,12}$/;
+
+if (!phoneRegex.test(cleanPhone)) {
+  res.status(400);
+  throw new Error(
+    "Please enter a valid phone number with country code (e.g. +919876543210)"
+  );
+}
 
   // Check for duplicate messages (prevent spam)
   const existingMessage = await Contact.findOne({
@@ -44,7 +49,7 @@ const sendContactMessage = asyncHandler(async (req, res) => {
   const contact = await Contact.create({
     fullname,
     email,
-    phone,
+   phone: phone.replace(/[\s()-]/g, ""),
     subject,
     message,
     ipAddress: req.ip || req.connection.remoteAddress || "",

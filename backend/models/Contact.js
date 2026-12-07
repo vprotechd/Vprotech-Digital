@@ -20,15 +20,15 @@ const contactSchema = new mongoose.Schema(
         "Please enter a valid email address",
       ],
     },
-    phone: {
-      type: String,
-      required: [true, "Please enter your phone number"],
-      trim: true,
-      match: [
-        /^[0-9]{10}$/,
-        "Please enter a valid 10-digit phone number",
-      ],
-    },
+   phone: {
+  type: String,
+  required: [true, "Please enter your phone number"],
+  trim: true,
+  match: [
+    /^\+[1-9]\d{10,12}$/,
+    "Please enter a valid phone number with country code",
+  ],
+},
     subject: {
       type: String,
       required: [true, "Please enter a subject"],

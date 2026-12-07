@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import toast, { Toaster } from "react-hot-toast";
@@ -17,32 +18,92 @@ export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState(EMPTY_FORM);
 
+  // Handle input changes
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === "fullname") {
+      // Only alphabets and spaces
+      if (!/^[a-zA-Z\s]*$/.test(value)) return;
+    }
+
+    if (name === "phone") {
+      // Allow only digits and a leading +
+      const cleaned = value.replace(/[^\d+]/g, "");
+
+      if (!/^\+?\d*$/.test(cleaned)) return;
+
+      // Allow a 1-3 digit country code and a 10-digit phone number.
+      if (cleaned.replace(/\D/g, "").length > 13) return;
+
+      setFormData({ ...formData, phone: cleaned });
+      return;
+    }
+
+    setFormData({ ...formData, [name]: value });
   };
 
+  // Form validation
   const validateForm = () => {
     const { fullname, email, phone, subject, message } = formData;
 
-    if (!fullname.trim()) return toast.error("Please enter your full name."), false;
-    if (fullname.trim().length < 2)
-      return toast.error("Name must be at least 2 characters long."), false;
-    if (!phone.trim()) return toast.error("Please enter your phone number."), false;
-    if (phone.trim().length < 10)
-      return toast.error("Please enter a valid phone number."), false;
-    if (!email.trim()) return toast.error("Please enter your email address."), false;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return toast.error("Please enter a valid email address."), false;
-    if (!subject.trim()) return toast.error("Please enter a subject."), false;
-    if (!message.trim()) return toast.error("Please enter your message."), false;
-    if (message.trim().length < 10)
-      return toast.error("Message must be at least 10 characters long."), false;
+    if (!fullname.trim()) {
+      toast.error("Please enter your full name.");
+      return false;
+    }
+
+    if (fullname.trim().length < 2) {
+      toast.error("Name must be at least 2 characters long.");
+      return false;
+    }
+
+    if (!/^[a-zA-Z]+(?:\s[a-zA-Z]+)*$/.test(fullname.trim())) {
+      toast.error("Name can contain only alphabets and spaces.");
+      return false;
+    }
+
+   if (!phone.trim()) {
+  toast.error("Please enter your phone number.");
+  return false;
+}
+
+if (!/^\+[1-9]\d{10,12}$/.test(phone)) {
+  toast.error("Please include your country code, e.g. +919876543210.");
+  return false;
+}
+
+    if (!email.trim()) {
+      toast.error("Please enter your email address.");
+      return false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email.trim())) {
+      toast.error("Please enter a valid email address.");
+      return false;
+    }
+
+    if (!subject.trim()) {
+      toast.error("Please enter a subject.");
+      return false;
+    }
+
+    if (!message.trim()) {
+      toast.error("Please enter your message.");
+      return false;
+    }
+
+    if (message.trim().length < 10) {
+      toast.error("Message must be at least 10 characters long.");
+      return false;
+    }
 
     return true;
   };
 
+  // Submit form
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!validateForm()) return;
 
     const loadingToast = toast.loading("Sending your message...");
@@ -50,15 +111,20 @@ export default function ContactForm() {
 
     try {
       await sendContactMessage(formData);
+
       toast.dismiss(loadingToast);
+
       toast.success(
         "Message sent successfully! Our team will contact you within 24 hours."
       );
+
       setFormData(EMPTY_FORM);
     } catch (error) {
       toast.dismiss(loadingToast);
+
       toast.error(
-        error.response?.data?.message || "Something went wrong. Please try again."
+        error.response?.data?.message ||
+          "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -98,7 +164,12 @@ export default function ContactForm() {
         <div className="ct-form-wrap">
           <h2>Send us a message</h2>
 
-          <form className="ct-form" autoComplete="off" onSubmit={handleSubmit} noValidate>
+          <form
+            className="ct-form"
+            autoComplete="off"
+            onSubmit={handleSubmit}
+            noValidate
+          >
             <div className="ct-row">
               <div className="ct-field">
                 <label htmlFor="ct-fullname">Name</label>
@@ -109,8 +180,10 @@ export default function ContactForm() {
                   placeholder="Name"
                   value={formData.fullname}
                   onChange={handleChange}
+                  maxLength={60}
                 />
               </div>
+
               <div className="ct-field">
                 <label htmlFor="ct-company">Company</label>
                 <input
@@ -131,11 +204,13 @@ export default function ContactForm() {
                   id="ct-phone"
                   type="tel"
                   name="phone"
-                  placeholder="Phone"
+                  placeholder="+919876543210"
                   value={formData.phone}
                   onChange={handleChange}
+                  maxLength={14}
                 />
               </div>
+
               <div className="ct-field">
                 <label htmlFor="ct-email">Email</label>
                 <input
@@ -173,7 +248,11 @@ export default function ContactForm() {
               />
             </div>
 
-            <button type="submit" className="ct-send" disabled={loading}>
+            <button
+              type="submit"
+              className="ct-send"
+              disabled={loading}
+            >
               {loading ? "Sending..." : "Send"}
             </button>
           </form>

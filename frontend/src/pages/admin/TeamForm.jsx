@@ -2,12 +2,51 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTeam } from '../../context/TeamContext';
-import { DEPARTMENTS, DESIGNATIONS, SKILLS } from '../../constants/departments';
+import { SKILLS } from '../../constants/departments';
 import { FaUpload, FaTimes, FaSave, FaArrowLeft } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import './TeamForm.css';
 
+
+const DESIGNATIONS = [
+  "Founder & CEO",
+  "Co-Founder",
+  "HR Manager",
+  "HR Executive",
+  "HR Department",
+  "Senior Developer",
+  "Full Stack Developer",
+  "Frontend Developer",
+  "Backend Developer",
+  "UI/UX Designer",
+  "Graphic Designer",
+  "Digital Marketing Manager",
+  "SEO Specialist",
+  "Social Media Manager",
+  "Content Writer",
+  "Mechanical Engineer",
+  "AI & Python Developer",
+  "CAD Designer",
+  "Project Manager",
+  "Intern",
+  "Team Lead",
+  "Education & Training Specialist",
+  "Other",
+];
+
+const DEPARTMENTS = [
+  "Leadership",
+  "Development",
+  "Marketing & Design",
+  "Mechanical Team",
+  "HR",
+  "HR Department",
+  "Project Management",
+  "AI & Python",
+  "CAD Design",
+  "Management",
+];
 const TeamForm = () => {
   const { id } = useParams();
   const navigate = useNavigate();

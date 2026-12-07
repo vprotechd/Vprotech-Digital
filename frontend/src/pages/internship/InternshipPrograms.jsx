@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { getInternshipPrograms } from "../../services/internshipService";
-import InternshipCard from "../../components/internship/InternshipCard";
+import internImg from "../../assets/inter.jpg";
 import "./InternshipPrograms.css";
 
-export default function InternshipPrograms() {
-  const navigate = useNavigate();
+const APPLY_URL = "https://internship-portal-vprotech.onrender.com";
 
+export default function InternshipPrograms() {
   const [programs, setPrograms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -22,18 +21,17 @@ export default function InternshipPrograms() {
       setError("");
 
       const data = await getInternshipPrograms();
+      const list = data?.programs || [];
 
-      setPrograms(data?.programs || []);
+      // show only domains the admin has kept active
+      setPrograms(list.filter((p) => p.isActive !== false && p.active !== false));
     } catch (err) {
       console.error("Internship API error:", err);
-      console.error("Internship API response:", err?.response?.data);
 
       const message =
         err?.response?.data?.message ||
-        `Unable to load internship programs${
-          err?.response?.status
-            ? ` (HTTP ${err.response.status})`
-            : ""
+        `Unable to load open positions${
+          err?.response?.status ? ` (HTTP ${err.response.status})` : ""
         }. Please try again.`;
 
       setError(message);
@@ -43,68 +41,103 @@ export default function InternshipPrograms() {
     }
   };
 
-  const handleViewDetails = (program) => {
-    navigate(`/internship/${program._id}`);
-  };
+  // Field names may differ in your data; adjust here if needed
+  const getDomain = (p) => p.name || p.title || p.domain || "Internship";
+  const getDescription = (p) => p.description || "";
+  const getEligibility = (p) => p.eligibility || "";
 
   return (
-    <section className="internship-programs-page">
-      <div className="internship-container">
-        {/* Header */}
-        <div className="internship-page-header">
-          <span className="internship-label">INTERNSHIP PROGRAMS</span>
+    <section className="ip-page">
+      <div className="ip-container">
+        <img
+          className="ip-hero"
+          src={internImg}
+          alt="Interns working together"
+        />
 
-          <h1>Build Your Skills With Our Internship Programs</h1>
+        <h1 className="ip-title">Open Positions For Interns</h1>
+        <p className="ip-sub">
+          Choose your domain, check the details and click{" "}
+          <strong>Apply Now</strong>.
+        </p>
 
-        
-
-          <p>
-            Please{" "}
-            <Link to="/register">register yourself first</Link> to apply for
-            an internship and become eligible to take its test.
-          </p>
-        </div>
-
-        {/* Loading */}
         {loading && (
-          <div className="internship-state">
-            <div className="internship-loader"></div>
-            <p>Loading internship programs...</p>
+          <div className="ip-state">
+            <p>Loading open positions...</p>
           </div>
         )}
 
-        {/* Error */}
         {!loading && error && (
-          <div className="internship-state internship-error">
+          <div className="ip-state">
             <h3>Something went wrong</h3>
             <p>{error}</p>
-
-            <button onClick={fetchPrograms}>Try Again</button>
+            <button className="ip-apply" onClick={fetchPrograms}>
+              Try Again
+            </button>
           </div>
         )}
 
-        {/* Empty */}
         {!loading && !error && programs.length === 0 && (
-          <div className="internship-state internship-empty">
-            <h3>No Internship Programs Available</h3>
-
-            <p>
-              New internship programs will be added soon. Please check back
-              later.
-            </p>
+          <div className="ip-state">
+            <h3>No open positions right now</h3>
+            <p>New positions will be added soon. Please check back later.</p>
           </div>
         )}
 
-        {/* Programs */}
         {!loading && !error && programs.length > 0 && (
-          <div className="internship-programs-grid">
-            {programs.map((program) => (
-              <InternshipCard
-                key={program._id}
-                program={program}
-                onViewDetails={handleViewDetails}
-              />
-            ))}
+          <div className="ip-grid">
+            {programs.map((p) => {
+              const domain = getDomain(p);
+              const description = getDescription(p);
+              const eligibility = getEligibility(p);
+
+              return (
+                <article className="ip-card" key={p._id || domain}>
+                  <div className="ip-card-top">
+                    <div>
+                      <h3>{domain}</h3>
+                      <span className="ip-type">Internship</span>
+                    </div>
+
+                    <a
+                      className="ip-arrow"
+                      href={APPLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Apply for ${domain}`}
+                    >
+                      ↗
+                    </a>
+                  </div>
+
+                  <div className="ip-body">
+                    {description && (
+                      <p className="ip-desc">{description}</p>
+                    )}
+
+                    {eligibility && (
+                      <div className="ip-eligibility">
+                        <span className="ip-eligibility-label">
+                          Eligibility
+                        </span>
+                        <p>{eligibility}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="ip-card-bottom">
+                    <a
+                      className="ip-apply"
+                      href={APPLY_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Apply Now
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </div>
