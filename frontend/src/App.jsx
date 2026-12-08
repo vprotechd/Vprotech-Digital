@@ -67,7 +67,8 @@ import Portfolio from "./pages/Portfolio";
 import PortfolioCard from "./components/PortfolioCard";
 import StudentVerification from "./pages/verification/StudentVerification";
 import EmployeeVerification from "./pages/verification/EmployeeVerification";
-
+import WhatsAppButton from "./components/WhatsAppButton";
+import TopBar from "./components/TopBar";
 
 
 function App() {
@@ -98,7 +99,7 @@ function App() {
  <title>VProTech Digital - Web & Mobile App Development</title>
 
       </Helmet>
-
+  <TopBar />
         <Navbar />
         <CustomCursor />
 {/*         
@@ -421,7 +422,7 @@ function App() {
 />
         </Routes>
 
-   
+     <WhatsAppButton />
 
 
       {!isAdminPage && <Footer />}

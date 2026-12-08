@@ -55,9 +55,10 @@ body.menu-open {
   --nav-top: 18px;
   --nav-side: 28px;
   --nav-h: 70px;
+  --nav-offset: 40px; /* space reserved for the top header */
 
   position: fixed;
-  top: calc(var(--nav-top) + env(safe-area-inset-top, 0px));
+  top: calc(var(--nav-top) + env(safe-area-inset-top, 0px) + var(--nav-offset));
   left: 0;
   right: 0;
 
@@ -71,6 +72,7 @@ body.menu-open {
 
 .main-navbar.scrolled {
   --nav-top: 12px;
+  --nav-offset: 0px; /* back to the original place once scrolling starts */
 }
 
 /* =========================================================
@@ -584,18 +586,19 @@ body.menu-open {
   .nav-links {
     position: fixed;
     top: calc(
-      var(--nav-top) + var(--nav-h) + env(safe-area-inset-top, 0px) + 10px
+      var(--nav-top) + var(--nav-offset) + var(--nav-h) +
+        env(safe-area-inset-top, 0px) + 10px
     );
     right: var(--nav-side);
 
     width: min(380px, calc(100% - (var(--nav-side) * 2)));
     height: calc(
-      100vh - var(--nav-top) - var(--nav-h) - env(safe-area-inset-top, 0px) -
-        env(safe-area-inset-bottom, 0px) - 22px
+      100vh - var(--nav-top) - var(--nav-offset) - var(--nav-h) -
+        env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 22px
     );
     height: calc(
-      100dvh - var(--nav-top) - var(--nav-h) - env(safe-area-inset-top, 0px) -
-        env(safe-area-inset-bottom, 0px) - 22px
+      100dvh - var(--nav-top) - var(--nav-offset) - var(--nav-h) -
+        env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 22px
     );
 
     margin: 0;
@@ -759,4 +762,15 @@ body.menu-open {
   }
 }
 
+
+
 /* =========================================================
+   MOBILE — start lower so the 2-row top header stays visible
+   (only .main-navbar, so .scrolled still returns to 0)
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .main-navbar {
+    --nav-offset: 58px;
+  }
+}

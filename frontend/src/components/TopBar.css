@@ -1,0 +1,108 @@
+
+.vpro-topbar {
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #f1f6ff,
+    #ffffff,
+    #eaf4ff
+  );
+
+  border-bottom: 1px solid #e4ecf7;
+  color: #18345e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.vpro-topbar-left,
+.vpro-topbar-right,
+.vpro-topbar-right a {
+  display: flex;
+  align-items: center;
+}
+
+.vpro-topbar-left {
+  gap: 9px;
+}
+
+.vpro-topbar-left svg {
+  color: #2563eb;
+  font-size: 17px;
+}
+
+.vpro-topbar-right {
+  gap: 20px;
+}
+
+.vpro-topbar-right a {
+  gap: 9px;
+  text-decoration: none;
+  color: #18345e;
+  transition: color 0.3s ease;
+}
+
+.vpro-topbar-right a:hover {
+  color: #2563eb;
+}
+
+.vpro-topbar-right svg {
+  font-size: 16px;
+  color: #2563eb;
+}
+
+.vpro-topbar-right .topbar-whatsapp svg {
+  color: #16a34a;
+  font-size: 19px;
+}
+
+.topbar-divider {
+  height: 20px;
+  width: 1px;
+  background: #d5dfed;
+}
+
+@media (max-width: 768px) {
+  .vpro-topbar {
+    padding: 9px 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .vpro-topbar-left {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .vpro-topbar-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .vpro-topbar-right a {
+    gap: 5px;
+  }
+
+  .topbar-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .vpro-topbar-left {
+    font-size: 11px;
+  }
+
+  .vpro-topbar-right {
+    font-size: 11px;
+  }
+}

@@ -67,6 +67,7 @@ const fadeUp = (delay = 0) => ({
 export default function HeroSection() {
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
 const [slides, setSlides] = useState(BG_SLIDES);
 
@@ -105,11 +106,13 @@ useEffect(() => {
 
   /* auto-advance, one slide at a time */
 useEffect(() => {
+  if (paused) return;
+
   const id = setInterval(() => {
     setActive((i) => (i + 1) % slides.length);
   }, SLIDE_INTERVAL);
   return () => clearInterval(id);
-}, [slides.length]);
+}, [paused, slides.length]);
 
  const slideState = (i) => {
   if (i === active) return "is-active";

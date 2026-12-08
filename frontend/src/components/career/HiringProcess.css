@@ -1,372 +1,262 @@
-/* HiringProcess.css - Mobile-First Design */
+/* HiringProcess.css */
 
-/* ===== SECTION ===== */
-.hiring-process-section {
-  padding: 90px 8%;
-  background: #F9FAFB;
+.hp-section {
+  position: relative;
+  padding: 56px 5% 40px;
+  background: linear-gradient(180deg, #f8faff 0%, #f4f7ff 60%, #eef2ff 100%);
   overflow: hidden;
 }
 
-/* ===== HEADING CONTAINER ===== */
-.hiring-process-heading-container {
-  text-align: center;
-  margin-bottom: 80px;
+/* soft decorative circle (right side) */
+.hp-circle {
+  position: absolute;
+  top: 30%;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.06);
+  pointer-events: none;
 }
 
-.hiring-process-small {
-  color: #4F46E5;
+.hp-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.hp-header {
+  position: relative;
+  z-index: 3;
+  max-width: 480px;
+  margin-bottom: 0;
+}
+
+.hp-small {
+  display: block;
+  margin-bottom: 10px;
+  color: #2563eb;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-  font-size: 15px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.hiring-process-heading {
-  font-size: 54px;
-  font-weight: 800;
-  margin-bottom: 20px;
-  color: #111827;
-  line-height: 1.2;
-}
-
-.hiring-process-desc {
-  font-size: 18px;
-  color: #6B7280;
-  max-width: 700px;
-  margin: 0 auto;
-  line-height: 1.8;
-}
-
-/* ===== TIMELINE ===== */
-.hiring-process-timeline {
-  position: relative;
-  max-width: 1100px;
-  margin: 60px auto 0;
-}
-
-.hiring-process-center-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: #4F46E5;
-  transform: translateX(-50%);
-}
-
-/* ===== ROW ===== */
-.hiring-process-row {
-  display: flex;
-  margin-bottom: 70px;
-  position: relative;
-}
-
-.hiring-process-row.left {
-  justify-content: flex-start;
-}
-
-.hiring-process-row.right {
-  justify-content: flex-end;
-}
-
-/* ===== CARD ===== */
-.hiring-process-card {
-  width: 43%;
-  background: #ffffff;
-  padding: 35px;
-  border-radius: 20px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-  border: 1px solid #E5E7EB;
-  position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hiring-process-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-}
-
-/* ===== NUMBER ===== */
-.hiring-process-number {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: #4F46E5;
-  color: #ffffff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.hp-heading {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 46px);
   font-weight: 700;
-  font-size: 24px;
-  margin-bottom: 18px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
 }
 
-/* ===== TITLE ===== */
-.hiring-process-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 15px;
-  color: #111827;
-}
-
-/* ===== TEXT ===== */
-.hiring-process-text {
+.hp-desc {
+  margin: 0 0 20px;
+  color: #64748b;
   font-size: 16px;
-  line-height: 1.8;
-  color: #6B7280;
+  line-height: 1.7;
 }
 
-/* ========================================
-   RESPONSIVE - TABLET (768px - 1024px)
-   ======================================== */
-@media (max-width: 1024px) {
-  .hiring-process-section {
-    padding: 70px 5%;
-  }
-
-  .hiring-process-heading {
-    font-size: 42px;
-  }
-
-  .hiring-process-card {
-    width: 48%;
-    padding: 28px;
-  }
-
-  .hiring-process-title {
-    font-size: 24px;
-  }
+.hp-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* ========================================
-   RESPONSIVE - MOBILE (480px - 768px)
-   ======================================== */
-@media (max-width: 768px) {
-  .hiring-process-section {
-    padding: 60px 5%;
-  }
-
-  .hiring-process-heading-container {
-    margin-bottom: 50px;
-  }
-
-  .hiring-process-small {
-    font-size: 13px;
-    letter-spacing: 2px;
-  }
-
-  .hiring-process-heading {
-    font-size: 34px;
-  }
-
-  .hiring-process-desc {
-    font-size: 16px;
-    padding: 0 10px;
-  }
-
-  .hiring-process-timeline {
-    margin: 40px auto 0;
-  }
-
-  .hiring-process-center-line {
-    left: 30px;
-    transform: none;
-  }
-
-  .hiring-process-row {
-    justify-content: flex-start !important;
-    margin-bottom: 35px;
-    padding-left: 20px;
-  }
-
-  .hiring-process-card {
-    width: calc(100% - 60px);
-    margin-left: 60px;
-    padding: 22px;
-  }
-
-  .hiring-process-number {
-    position: absolute;
-    left: -88px;
-    top: 18px;
-    width: 55px;
-    height: 55px;
-    font-size: 18px;
-  }
-
-  .hiring-process-title {
-    font-size: 22px;
-    margin-bottom: 12px;
-  }
-
-  .hiring-process-text {
-    font-size: 15px;
-    line-height: 1.7;
-  }
+.hp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.4);
 }
 
-/* ========================================
-   RESPONSIVE - MOBILE SMALL (320px - 480px)
-   ======================================== */
-@media (max-width: 480px) {
-  .hiring-process-section {
-    padding: 50px 4%;
+/* =========================================================
+   CURVED STAGE (desktop)
+   ========================================================= */
+
+.hp-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 470; /* must match VB_H in the JSX */
+  margin-top: -130px; /* pulls the curve up beside the heading */
+}
+
+.hp-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 8px rgba(37, 99, 235, 0.2));
+}
+
+.hp-step {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+
+/* dot with a white ring, sits exactly on the line */
+.hp-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  border: 6px solid #ffffff;
+  border-radius: 50%;
+  background: #2563eb;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.15),
+    0 8px 18px rgba(37, 99, 235, 0.35);
+  z-index: 2;
+}
+
+/* big faded number */
+.hp-bignum {
+  position: absolute;
+  left: 16px;
+  top: -44px;
+  color: rgba(37, 99, 235, 0.08);
+  font-size: clamp(72px, 9vw, 124px);
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hp-text {
+  position: absolute;
+  left: -10px;
+  width: clamp(150px, 16vw, 200px);
+  z-index: 1;
+}
+
+.hp-step.below .hp-text {
+  top: 24px;
+}
+
+.hp-step.above .hp-text {
+  bottom: 24px;
+}
+
+.hp-title {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.hp-step-desc {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   TABLET + MOBILE — simple vertical timeline
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .hp-section {
+    padding: 44px 20px 36px;
   }
 
-  .hiring-process-heading-container {
-    margin-bottom: 35px;
+  .hp-circle {
+    top: 12%;
+    width: 380px;
+    height: 380px;
+    right: -170px;
   }
 
-  .hiring-process-small {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-  }
-
-  .hiring-process-heading {
-    font-size: 28px;
-  }
-
-  .hiring-process-desc {
-    font-size: 15px;
-    padding: 0 5px;
-  }
-
-  .hiring-process-timeline {
-    margin: 30px auto 0;
-  }
-
-  .hiring-process-center-line {
-    left: 20px;
-  }
-
-  .hiring-process-row {
+  .hp-header {
+    max-width: none;
     margin-bottom: 28px;
-    padding-left: 10px;
+    text-align: center;
   }
 
-  .hiring-process-card {
-    width: calc(100% - 50px);
-    margin-left: 50px;
-    padding: 18px 20px;
+  .hp-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    aspect-ratio: auto;
+    margin-top: 0;
+    padding-left: 38px;
   }
 
-  .hiring-process-number {
-    left: -75px;
-    top: 14px;
-    width: 48px;
-    height: 48px;
-    font-size: 16px;
+  .hp-curve {
+    display: none;
   }
 
-  .hiring-process-title {
-    font-size: 20px;
-    margin-bottom: 10px;
-  }
-
-  .hiring-process-text {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-}
-
-/* ========================================
-   RESPONSIVE - EXTRA SMALL (under 320px)
-   ======================================== */
-@media (max-width: 360px) {
-  .hiring-process-section {
-    padding: 40px 3%;
-  }
-
-  .hiring-process-heading {
-    font-size: 24px;
-  }
-
-  .hiring-process-desc {
-    font-size: 14px;
-  }
-
-  .hiring-process-center-line {
-    left: 16px;
+  /* straight line instead of the curve */
+  .hp-stage::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 8px;
     width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #2563eb, #93c5fd);
   }
 
-  .hiring-process-row {
-    margin-bottom: 22px;
-    padding-left: 6px;
+  .hp-step {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    padding-right: 70px;
   }
 
-  .hiring-process-card {
-    width: calc(100% - 40px);
-    margin-left: 40px;
-    padding: 14px 16px;
-    border-radius: 14px;
+  .hp-dot {
+    left: -26px;
+    top: 14px;
   }
 
-  .hiring-process-number {
-    left: -65px;
-    top: 12px;
-    width: 42px;
-    height: 42px;
-    font-size: 14px;
+  .hp-bignum {
+    left: auto;
+    right: 0;
+    top: -6px;
+    font-size: 64px;
   }
 
-  .hiring-process-title {
+  .hp-text,
+  .hp-step.below .hp-text,
+  .hp-step.above .hp-text {
+    position: static;
+    width: auto;
+  }
+
+  .hp-title {
     font-size: 18px;
   }
 
-  .hiring-process-text {
-    font-size: 13px;
+  .hp-step-desc {
+    font-size: 14.5px;
   }
 }
 
-/* ========================================
-   ANIMATIONS
-   ======================================== */
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
+@media (prefers-reduced-motion: reduce) {
+  .hp-btn {
+    transition: none;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.hiring-process-row.left .hiring-process-card {
-  animation: fadeInLeft 0.6s ease forwards;
-  opacity: 0;
-}
-
-.hiring-process-row.right .hiring-process-card {
-  animation: fadeInRight 0.6s ease forwards;
-  opacity: 0;
-}
-
-.hiring-process-row:nth-child(1) .hiring-process-card {
-  animation-delay: 0.1s;
-}
-.hiring-process-row:nth-child(2) .hiring-process-card {
-  animation-delay: 0.2s;
-}
-.hiring-process-row:nth-child(3) .hiring-process-card {
-  animation-delay: 0.3s;
-}
-.hiring-process-row:nth-child(4) .hiring-process-card {
-  animation-delay: 0.4s;
-}
-.hiring-process-row:nth-child(5) .hiring-process-card {
-  animation-delay: 0.5s;
 }

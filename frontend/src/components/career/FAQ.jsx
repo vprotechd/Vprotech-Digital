@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import "./FAQ.css";
 
 const faqs = [
   {
@@ -29,167 +31,114 @@ const faqs = [
   },
 ];
 
+const PlusIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+const ArrowIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="12"
+    height="12"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
 export default function FAQ() {
-  const [active, setActive] = useState(null);
+  const [active, setActive] = useState(0); // first question open by default
 
   const toggle = (index) => {
     setActive(active === index ? null : index);
   };
 
   return (
-    <section style={styles.section}>
+    <section className="faq-section">
+      {/* HEADING */}
       <motion.div
-        style={styles.headingContainer}
+        className="faq-header"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         viewport={{ once: true }}
       >
-        <p style={styles.smallHeading}>FREQUENTLY ASKED QUESTIONS</p>
+        
 
-        <h2 style={styles.heading}>
-          Everything You Need to{" "}
-          <span style={{ color: "#4F46E5" }}>Know</span>
-        </h2>
-
-        <p style={styles.description}>
-          Have questions about careers, internships, or our recruitment
-          process? Find answers to the most common questions below.
-        </p>
+        <h2 className="faq-title">Common Questions</h2>
       </motion.div>
 
-      <div style={styles.container}>
-        {faqs.map((faq, index) => (
-          <motion.div
-            key={index}
-            style={styles.card}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{
-              delay: index * 0.1,
-              duration: 0.5,
-            }}
-            viewport={{ once: true }}
-          >
-            <div
-              style={styles.questionRow}
-              onClick={() => toggle(index)}
+      {/* QUESTIONS */}
+      <div className="faq-list">
+        {faqs.map((faq, index) => {
+          const isOpen = active === index;
+
+          return (
+            <motion.div
+              key={index}
+              className={`faq-item ${isOpen ? "open" : ""}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.08, duration: 0.5 }}
+              viewport={{ once: true }}
             >
-              <h3 style={styles.question}>
-                {faq.question}
-              </h3>
-
-              <motion.div
-                animate={{
-                  rotate: active === index ? 45 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-                style={styles.icon}
+              <button
+                type="button"
+                className="faq-row"
+                onClick={() => toggle(index)}
+                aria-expanded={isOpen}
               >
-                +
-              </motion.div>
-            </div>
+                <span className="faq-number">{index + 1}</span>
+                <span className="faq-question">{faq.question}</span>
+                <span className="faq-toggle">
+                  <PlusIcon />
+                </span>
+              </button>
 
-            <AnimatePresence>
-              {active === index && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{
-                    height: "auto",
-                    opacity: 1,
-                  }}
-                  exit={{
-                    height: 0,
-                    opacity: 0,
-                  }}
-                  transition={{ duration: 0.35 }}
-                  style={{ overflow: "hidden" }}
-                >
-                  <p style={styles.answer}>
-                    {faq.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        ))}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35 }}
+                    style={{ overflow: "hidden" }}
+                  >
+                    <p className="faq-answer">{faq.answer}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* FOOTER */}
+      <div className="faq-footer">
+        <p>Have any other questions?</p>
+        <Link to="/contact" className="faq-contact">
+          Contact Us
+          <span className="faq-contact-icon">
+            <ArrowIcon />
+          </span>
+        </Link>
       </div>
     </section>
   );
 }
-
-const styles = {
-
-section:{
-padding:"50px 7%",
-background:"#fff",
-},
-
-headingContainer:{
-textAlign:"center",
-marginBottom:"60px",
-},
-
-smallHeading:{
-color:"#4F46E5",
-fontWeight:"700",
-letterSpacing:"3px",
-marginBottom:"15px",
-},
-
-heading:{
-fontSize:"52px",
-fontWeight:"800",
-color:"#111827",
-marginBottom:"18px",
-},
-
-description:{
-maxWidth:"700px",
-margin:"auto",
-fontSize:"18px",
-lineHeight:"1.8",
-color:"#6B7280",
-},
-
-container:{
-maxWidth:"900px",
-margin:"60px auto 0",
-},
-
-card:{
-background:"#F8FAFC",
-borderRadius:"18px",
-padding:"24px 30px",
-marginBottom:"20px",
-border:"1px solid #E5E7EB",
-cursor:"pointer",
-transition:"0.3s",
-},
-
-questionRow:{
-display:"flex",
-justifyContent:"space-between",
-alignItems:"center",
-},
-
-question:{
-fontSize:"22px",
-fontWeight:"600",
-color:"#111827",
-margin:0,
-},
-
-icon:{
-fontSize:"34px",
-fontWeight:"300",
-color:"#4F46E5",
-},
-
-answer:{
-marginTop:"18px",
-fontSize:"17px",
-lineHeight:"1.8",
-color:"#6B7280",
-},
-};

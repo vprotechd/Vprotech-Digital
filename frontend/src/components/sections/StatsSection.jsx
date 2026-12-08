@@ -1,22 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import {
-  FolderKanban,
-  Users,
-  Award,
-  Briefcase,
-  TrendingUp,
-  Clock,
-} from "lucide-react";
 
 import "./StatsSection.css";
 
 /* ============================================================
    COUNTER HOOK
-   Counts from 0 to `target` when the section is in view
+   Counts from 0 to `target` once the section scrolls into view
 ============================================================ */
 
-function useCounter(target, duration = 2000, inView = false) {
+function useCounter(target, inView, duration = 2000, decimals = 0) {
   const [value, setValue] = useState(0);
   const startedRef = useRef(false);
 
@@ -25,83 +17,48 @@ function useCounter(target, duration = 2000, inView = false) {
     startedRef.current = true;
 
     const start = performance.now();
+    let frame;
 
     const tick = (now) => {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Ease-out cubic — fast start, slow finish
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      setValue(Math.floor(eased * target));
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+      setValue(eased * target);
 
       if (progress < 1) {
-        requestAnimationFrame(tick);
+        frame = requestAnimationFrame(tick);
       } else {
         setValue(target);
       }
     };
 
-    requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [inView, target, duration]);
 
-  return value;
+  return decimals
+    ? value.toFixed(decimals)
+    : Math.floor(value).toLocaleString("en-IN");
 }
 
 /* ============================================================
-   SINGLE STAT CARD
+   SINGLE STAT
 ============================================================ */
 
-function StatCard({ stat, index, inView }) {
-  const Icon = stat.icon;
-  const count = useCounter(stat.value, 2000 + index * 120, inView);
+function Stat({ stat, index, inView }) {
+  const count = useCounter(stat.value, inView, 2000 + index * 150, stat.decimals);
 
   return (
     <motion.div
-      className="vpro-stat-card"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: "easeOut" }}
-      whileHover={{ y: -6 }}
+      className="vst-item"
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.12 }}
     >
-      {/* Icon badge */}
-      <div
-        className="vpro-stat-icon"
-        style={{
-          color: stat.color,
-          backgroundColor: `${stat.color}14`,
-        }}
-      >
-        <Icon size={24} strokeWidth={2.2} />
+      <div className="vst-value">
+        <span>{count}</span>
+        {stat.suffix && <em>{stat.suffix}</em>}
       </div>
-
-      {/* Number + suffix */}
-      <div className="vpro-stat-value">
-        <span className="vpro-stat-number">
-          {count.toLocaleString("en-IN")}
-        </span>
-        {stat.suffix && (
-          <span
-            className="vpro-stat-suffix"
-            style={{ color: stat.color }}
-          >
-            {stat.suffix}
-          </span>
-        )}
-      </div>
-
-      {/* Label */}
-      <h4 className="vpro-stat-label">{stat.label}</h4>
-
-      {/* Description */}
-      <p className="vpro-stat-desc">{stat.description}</p>
-
-      {/* Decorative bottom accent */}
-      <span
-        className="vpro-stat-accent"
-        style={{ background: stat.color }}
-      />
+      <p className="vst-label">{stat.label}</p>
     </motion.div>
   );
 }
@@ -110,73 +67,25 @@ function StatCard({ stat, index, inView }) {
    STATS SECTION
 ============================================================ */
 
-export default function StatsSection() {
-  const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.2 });
+const stats = [
+  { value: 40, suffix: "+", label: "projects delivered" },
+  { value: 25, suffix: "+", label: "happy clients" },
+  { value: 10000, suffix: "+", label: "students trained" },
+  /* add more, e.g. { value: 4.9, decimals: 1, label: "average rating" } */
+];
 
-  const stats = [
-    {
-      icon: FolderKanban,
-      value: 40,
-      suffix: "+",
-      label: "Projects Delivered",
-      description: "Web, mobile & enterprise builds shipped end-to-end.",
-      color: "#1557D6",
-    },
-    {
-      icon: Users,
-      value: 25,
-      suffix: "+",
-      label: "Happy Clients",
-      description: "Startups, SMEs & enterprises across 12 industries.",
-      color: "#20B486",
-    },
-    {
-      icon: Briefcase,
-      value: 10000,
-      suffix: "+",
-      label: "Students Trained",
-      description: "Upskilled through our industry-focused courses.",
-      color: "#2563EB",
-    },
-    
-  ];
+export default function StatsSection() {
+  const ref = useRef(null);
+  // fires once, when ~30% of the row is visible while scrolling
+  const inView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
-    <section className="vpro-stats-section" ref={sectionRef}>
-      {/* Heading */}
-      <motion.div
-        className="vpro-stats-heading"
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        <span className="vpro-stats-small-title">BY THE NUMBERS</span>
-        <h2>
-          Impact That Speaks in <span>Real Numbers</span>
-        </h2>
-        <p>
-          Every project, every student, every partnership — measured and
-          delivered with purpose.
-        </p>
-      </motion.div>
-
-      {/* Grid */}
-      <div className="vpro-stats-grid">
+    <section className="vst-section" ref={ref}>
+      <div className="vst-row">
         {stats.map((stat, index) => (
-          <StatCard
-            key={stat.label}
-            stat={stat}
-            index={index}
-            inView={inView}
-          />
+          <Stat key={stat.label} stat={stat} index={index} inView={inView} />
         ))}
       </div>
-
-      {/* Decorative background glow */}
-      <div className="vpro-stats-glow vpro-stats-glow-1" />
-      <div className="vpro-stats-glow vpro-stats-glow-2" />
     </section>
   );
 }

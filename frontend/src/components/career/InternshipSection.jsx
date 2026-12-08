@@ -1,207 +1,121 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { mediaService } from "../../services/api";
+import {
+  FaArrowRight,
+  FaLaptopCode,
+  FaUserTie,
+  FaRocket,
+  FaLayerGroup,
+  FaReact,
+  FaNodeJs,
+  FaBrain,
+  FaPenNib,
+  FaShieldAlt,
+  FaBullhorn,
+} from "react-icons/fa";
 
-import internshipImg from "../../assets/imagesss.png";
+import "./InternshipSection.css";
+
+const DOMAINS = [
+  { icon: <FaLayerGroup />, label: "MERN Stack" },
+  { icon: <FaReact />, label: "React.js" },
+  { icon: <FaNodeJs />, label: "Node.js" },
+  { icon: <FaBrain />, label: "AI & ML" },
+  { icon: <FaPenNib />, label: "UI / UX Design" },
+  { icon: <FaShieldAlt />, label: "Cyber Security" },
+  { icon: <FaBullhorn />, label: "Digital Marketing" },
+];
+
+const FEATURES = [
+  {
+    icon: <FaLaptopCode />,
+    title: "Work on Live Projects",
+    text: "Apply what you learn to live projects and get hands-on experience of real-world software development.",
+  },
+  {
+    icon: <FaUserTie />,
+    title: "Learn from Expert Mentors",
+    text: "Collaborate with experienced mentors who guide you through every task and clear your doubts.",
+  },
+  {
+    icon: <FaRocket />,
+    title: "Build Career-Ready Skills",
+    text: "Bridge the gap between academic learning and the industry with practical, job-focused skills.",
+  },
+];
 
 export default function InternshipSection() {
-
-const [image, setImage] = useState(internshipImg);
-
-useEffect(() => {
-  let isMounted = true;
-
-  const loadInternshipImage = async () => {
-    try {
-      const response = await mediaService.getMedia();
-      const mediaItems = response.media || [];
-
-      const internshipMedia = mediaItems.find(
-        (item) => item.key === "career_internship"
-      );
-
-      if (isMounted && internshipMedia?.imageUrl) {
-        setImage(internshipMedia.imageUrl);
-      }
-    } catch (error) {
-      console.error("Failed to load Internship image:", error);
-    }
-  };
-
-  loadInternshipImage();
-
-  return () => {
-    isMounted = false;
-  };
-}, []);
-
   return (
-    <section style={styles.section}>
-      <div style={styles.container}>
-
-        {/* LEFT CONTENT */}
-
+    <section className="intern-section">
+      <div className="intern-container">
+        {/* HEADING */}
         <motion.div
-          style={styles.left}
-          initial={{ opacity: 0, x: -80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          className="intern-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p style={styles.smallHeading}>
-            INTERNSHIP PROGRAM
-          </p>
+          <span className="intern-eyebrow">Internship Program</span>
 
-          <h2 style={styles.heading}>
-            Launch Your Career with
-            <span style={{ color: "#4F46E5" }}>
-              {" "}Industry Experience
-            </span>
+          <h2 className="intern-title">
+            Launch Your Career with <span>Industry Experience</span>
           </h2>
 
-          <p style={styles.description}>
+          <p className="intern-description">
             At VProTech Digital, our internship programs are designed to bridge
             the gap between academic learning and real-world software
-            development. Work on live projects, collaborate with experienced
-            mentors, and build practical skills that prepare you for a
-            successful career in technology.
+            development, so you can build practical skills for a successful
+            career in technology.
           </p>
-
-          <div style={styles.tags}>
-            <span style={styles.tag}>MERN Stack</span>
-            <span style={styles.tag}>React.js</span>
-            <span style={styles.tag}>Node.js</span>
-            <span style={styles.tag}>AI & Machine Learning</span>
-            <span style={styles.tag}>UI / UX Design</span>
-            <span style={styles.tag}>Cloud Computing</span>
-            <span style={styles.tag}>Cyber Security</span>
-            <span style={styles.tag}>Digital Marketing</span>
-          </div>
-
-          <Link to="/register">
-            <button style={styles.button}>
-              Apply for Internship
-            </button>
-          </Link>
         </motion.div>
 
-        {/* RIGHT IMAGE */}
-
+        {/* DOMAINS CARD */}
         <motion.div
-          style={styles.right}
-          initial={{ opacity: 0, x: 80 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9 }}
+          className="intern-domains-card"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
           viewport={{ once: true }}
         >
-          <motion.img
-  src={image}
-  alt="Internship"
-  style={styles.image}
-  animate={{
-    y: [0, -15, 0],
-  }}
-  transition={{
-    duration: 5,
-    repeat: Infinity,
-    ease: "easeInOut",
-  }}
-/>
+          <h3 className="intern-domains-title">
+            Choose from our internship domains
+          </h3>
+
+          <ul className="intern-domains-row">
+            {DOMAINS.map((domain) => (
+              <li className="intern-domain" key={domain.label}>
+                <span className="intern-domain-icon">{domain.icon}</span>
+                <span className="intern-domain-label">{domain.label}</span>
+              </li>
+            ))}
+          </ul>
         </motion.div>
 
+        {/* FEATURE CARDS */}
+        <div className="intern-cards">
+          {FEATURES.map((feature, index) => (
+            <motion.article
+              className="intern-card"
+              key={feature.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 * index }}
+              viewport={{ once: true }}
+            >
+              <span className="intern-card-icon">{feature.icon}</span>
+
+              <h4 className="intern-card-title">{feature.title}</h4>
+              <p className="intern-card-text">{feature.text}</p>
+
+              <Link to="/register" className="intern-card-link">
+                Apply now <FaArrowRight />
+              </Link>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
-
-
-
-const isMobile = window.innerWidth <= 768;
-const styles = {
-
-section:{
-  padding:isMobile ? "70px 20px" : "90px 5%",
-  background:"#F8FAFC",
-},
-
-container:{
-  display:"flex",
-  flexDirection:isMobile ? "column-reverse" : "row",
-  justifyContent:"space-between",
-  alignItems:"center",
-  gap:isMobile ? "40px" : "70px",
-  maxWidth:"1400px",
-  margin:"auto",
-},
-
-left:{
-  flex:1,
-  textAlign:isMobile ? "center" : "left",
-},
-
-right:{
-  flex:1,
-  display:"flex",
-  justifyContent:"center",
-},
-
-smallHeading:{
-  color:"#4F46E5",
-  fontWeight:"700",
-  letterSpacing:"3px",
-  marginBottom:"18px",
-  fontSize:isMobile ? "13px" : "15px",
-},
-
-heading:{
-  fontSize:isMobile ? "34px" : "52px",
-  fontWeight:"800",
-  lineHeight:"1.25",
-  color:"#111827",
-  marginBottom:"24px",
-},
-
-description:{
-  fontSize:isMobile ? "16px" : "18px",
-  lineHeight:"1.8",
-  color:"#6B7280",
-  marginBottom:"30px",
-},
-
-tags:{
-  display:"flex",
-  flexWrap:"wrap",
-  justifyContent:isMobile ? "center" : "flex-start",
-  gap:isMobile ? "10px" : "15px",
-  marginBottom:"35px",
-},
-
-tag:{
-  padding:isMobile ? "10px 16px" : "12px 22px",
-  background:"#EEF2FF",
-  color:"#4F46E5",
-  borderRadius:"30px",
-  fontWeight:"600",
-  fontSize:isMobile ? "13px" : "15px",
-},
-
-button:{
-  padding:isMobile ? "14px 30px" : "16px 36px",
-  border:"none",
-  borderRadius:"50px",
-  background:"#4F46E5",
-  color:"#fff",
-  fontSize:isMobile ? "15px" : "17px",
-  fontWeight:"700",
-  cursor:"pointer",
-  transition:".3s",
-},
-
-image:{
-  width:"100%",
-  maxWidth:isMobile ? "320px" : "550px",
-  objectFit:"contain",
-},
-
-};

@@ -151,9 +151,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="footer-legal-copyright">
-          © {new Date().getFullYear()} VProTech Digital. All rights reserved.
-        </p>
+       
       </div>
 
       {/* GIANT WORDMARK */}

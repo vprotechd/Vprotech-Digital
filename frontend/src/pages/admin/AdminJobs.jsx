@@ -148,6 +148,11 @@ export default function AdminJobs() {
       toast.error('Please add at least one requirement');
       return;
     }
+
+    if (formData.description.trim().length < 50) {
+      toast.error('Job description must be at least 50 characters');
+      return;
+    }
     
     try {
       let response;
@@ -506,6 +511,7 @@ export default function AdminJobs() {
                     onChange={handleChange}
                     placeholder="Describe the job role and responsibilities..."
                     rows="4"
+                    minLength={50}
                     required
                   />
                 </div>

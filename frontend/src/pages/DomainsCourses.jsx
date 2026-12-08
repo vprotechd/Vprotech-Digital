@@ -111,7 +111,7 @@ export default function DomainsCourses() {
         icon: <Cpu size={24} />, 
         desc: 'AI concepts and real-world applications', 
         color: '#F472B6',
-        duration: '10 Months',
+        duration: '6 Months & 45 days',
         students: '120+',
         level: 'Advanced',
         overview: 'Learn artificial intelligence concepts, neural networks, natural language processing, computer vision, and build AI applications.',
