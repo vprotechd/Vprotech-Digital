@@ -99,7 +99,6 @@ function App() {
  <title>VProTech Digital - Web & Mobile App Development</title>
 
       </Helmet>
-  <TopBar />
         <Navbar />
         <CustomCursor />
 {/*         

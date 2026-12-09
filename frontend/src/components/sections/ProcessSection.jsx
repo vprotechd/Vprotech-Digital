@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { FaClipboardList, FaMapSigns, FaRocket } from "react-icons/fa";
+import {
+  FaClipboardList,
+  FaMapSigns,
+  FaRocket,
+  FaTrophy,
+} from "react-icons/fa";
 
 import "./ProcessSection.css";
 
@@ -10,42 +15,28 @@ import designImg from "../../assets/designn.jpg";
 
 const steps = [
   {
-    image: shareImg,
     icon: <FaClipboardList />,
     title: "Share Your Requirements",
     desc: "Tell us about your business goals, website requirements, application needs, or digital challenges.",
   },
   {
-    image: strategyImg,
     icon: <FaMapSigns />,
     title: "Strategy & Planning",
     desc: "We prepare the perfect roadmap including design, development, timeline and execution plan.",
   },
   {
-    image: designImg,
     icon: <FaRocket />,
     title: "Design, Launch & Growth",
     desc: "Our experts build, test and launch your project while providing continuous support.",
   },
 ];
 
-const AUTO_MS = 5000; // time each slide stays on screen
-
-/* position (in % of the circle's box) on a ring just outside the photo */
-const onRing = (deg, radius = 55) => {
-  const r = (deg * Math.PI) / 180;
-  return {
-    left: `${50 + radius * Math.cos(r)}%`,
-    top: `${50 + radius * Math.sin(r)}%`,
-  };
-};
-
-const DOT_ANGLES = [112, 94, 76];
+const AUTO_MS = 4000; // how long each step stays highlighted
 
 export default function ProcessSection() {
   const [active, setActive] = useState(0);
 
-  /* auto-slide; restarts whenever the slide changes */
+  /* auto-highlight the steps one by one */
   useEffect(() => {
     const id = setTimeout(
       () => setActive((a) => (a + 1) % steps.length),
@@ -56,78 +47,74 @@ export default function ProcessSection() {
 
   return (
     <section className="pc-section">
-      {/* ======================= HERO ======================= */}
-      <div className="pc-hero">
-        <div className="pc-hero-text">
-          <h1>
-            How Can You <strong>Start</strong> Your Project?
-          </h1>
-          <p>
+      <div className="pc-wrap">
+        {/* ================= LEFT : IMAGE COLLAGE ================= */}
+        <div className="pc-collage">
+          <div className="pc-img pc-img-main">
+            <img src={shareImg} alt="Share your requirements" draggable="false" />
+          </div>
+
+          <div className="pc-img pc-img-top">
+            <img src={strategyImg} alt="Strategy and planning" draggable="false" />
+          </div>
+
+          <div className="pc-img pc-img-bottom">
+            <img src={designImg} alt="Design, launch and growth" draggable="false" />
+          </div>
+
+          {/* experience badge */}
+          <div className="pc-badge">
+            <span className="pc-badge-icon">
+              <FaTrophy />
+            </span>
+            <div>
+              <strong>5+</strong>
+              <small>Years Of Experience</small>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= RIGHT : CONTENT ================= */}
+        <div className="pc-content">
+          <h2 className="pc-title">
+            How Can You Start
+            <br />
+            Your Project?
+          </h2>
+
+          <p className="pc-lead">
             Three simple steps take your idea from a first conversation to a
             live, growing product. Tell us what you need and we handle the
             rest.
           </p>
-          <a href="/contact" className="pc-btn">
-            Get Started
-          </a>
 
-         
-        </div>
-
-        <div className="pc-visual">
-          <div className="pc-halo" />
-
-          <div className="pc-circle">
+          <div className="pc-steps">
             {steps.map((s, i) => (
-              <img
+              <article
                 key={s.title}
-                src={s.image}
-                alt={s.title}
-                draggable="false"
-                className={i === active ? "is-active" : ""}
-              />
+                className={`pc-step ${i === active ? "is-active" : ""}`}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+              >
+                <span className="pc-step-icon">{s.icon}</span>
+                <div className="pc-step-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
+              </article>
             ))}
           </div>
 
-          {/* round "1/3" progress indicator */}
-         
+          <div className="pc-foot">
+            <div className="pc-person">
+             
+              
+            </div>
 
-          {/* dots along the arc */}
-          {steps.map((s, i) => (
-            <button
-              key={s.title}
-              type="button"
-              aria-label={`Show step ${i + 1}`}
-              className={`pc-dot ${i === active ? "is-active" : ""}`}
-              style={onRing(DOT_ANGLES[i], 56)}
-              onClick={() => setActive(i)}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* ======================= STEP CARDS ======================= */}
-      <div className="pc-cards-wrap" id="pc-steps">
-        <h2 className="pc-heading">
-          Our Simple <strong>Working Process</strong>
-        </h2>
-
-        <div className="pc-cards">
-          {steps.map((s, i) => (
-            <article
-              key={s.title}
-              className={`pc-card ${i === active ? "is-active" : ""}`}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => setActive(i)}
-            >
-              <span className="pc-icon">{s.icon}</span>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-              <a href="/contact">
-                <u>START NOW</u>
-              </a>
-            </article>
-          ))}
+            <a href="/services" className="pc-btn">
+              Explore More
+            </a>
+          </div>
         </div>
       </div>
     </section>

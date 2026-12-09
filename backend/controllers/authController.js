@@ -274,6 +274,8 @@ const resendVerificationEmail = asyncHandler(async (req, res) => {
 
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
+  const ADMIN_LOGIN_MAX_ATTEMPTS = 3;
+  const ADMIN_LOGIN_LOCK_MS = 15 * 60 * 1000;
 
   if (!email || !password) {
     return res.status(400).json({
@@ -300,12 +302,81 @@ const login = asyncHandler(async (req, res) => {
     });
   }
 
+  if (
+    user.role === "admin" &&
+    user.loginLockedUntil &&
+    user.loginLockedUntil > new Date()
+  ) {
+    const retryAfterSeconds = Math.ceil(
+      (user.loginLockedUntil.getTime() - Date.now()) / 1000
+    );
+    res.set("Retry-After", String(retryAfterSeconds));
+    return res.status(429).json({
+      success: false,
+      message: "Too many failed admin login attempts. Try again in 15 minutes.",
+      retryAfter: retryAfterSeconds,
+    });
+  }
+
+  if (
+    user.role === "admin" &&
+    user.loginLockedUntil &&
+    user.loginLockedUntil <= new Date()
+  ) {
+    user.failedLoginAttempts = 0;
+    user.loginLockedUntil = null;
+    await User.updateOne(
+      { _id: user._id },
+      {
+        $set: {
+          failedLoginAttempts: 0,
+          loginLockedUntil: null,
+        },
+      }
+    );
+  }
+
   const isPasswordMatch = await bcrypt.compare(
     password,
     user.password
   );
 
   if (!isPasswordMatch) {
+    if (user.role === "admin") {
+      const failedAttempts = (user.failedLoginAttempts || 0) + 1;
+      const isLocked =
+        failedAttempts >= ADMIN_LOGIN_MAX_ATTEMPTS;
+      const update = {
+        $set: {
+          failedLoginAttempts: failedAttempts,
+        },
+      };
+
+      if (isLocked) {
+        update.$set.loginLockedUntil = new Date(
+          Date.now() + ADMIN_LOGIN_LOCK_MS
+        );
+      }
+
+      await User.updateOne({ _id: user._id }, update);
+
+      if (isLocked) {
+        res.set("Retry-After", String(ADMIN_LOGIN_LOCK_MS / 1000));
+        return res.status(429).json({
+          success: false,
+          message: "Too many failed admin login attempts. Try again in 15 minutes.",
+          retryAfter: ADMIN_LOGIN_LOCK_MS / 1000,
+        });
+      }
+
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password",
+        remainingAttempts:
+          ADMIN_LOGIN_MAX_ATTEMPTS - failedAttempts,
+      });
+    }
+
     return res.status(401).json({
       success: false,
       message: "Invalid email or password",
@@ -314,7 +385,13 @@ const login = asyncHandler(async (req, res) => {
 
   await User.updateOne(
     { _id: user._id },
-    { $set: { lastLogin: new Date() } }
+    {
+      $set: {
+        lastLogin: new Date(),
+        failedLoginAttempts: 0,
+        loginLockedUntil: null,
+      },
+    }
   );
 
   return res.status(200).json({

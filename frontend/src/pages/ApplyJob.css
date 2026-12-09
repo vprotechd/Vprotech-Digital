@@ -380,7 +380,7 @@
   align-items: center;
   justify-content: center;
   min-height: 80vh;
-  padding: 20px;
+  padding: 50px;
 }
 
 .apply-success-card {
@@ -482,4 +482,21 @@
   .file-upload-area {
     padding: 20px;
   }
+}
+
+
+.back-btn.primary {
+  background: #ffffff;   /* white button */
+  color: #2563eb;        /* blue text and icon */
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.back-btn.primary:hover {
+  background: #f8fafc;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
 }

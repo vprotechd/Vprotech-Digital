@@ -114,6 +114,13 @@ const userSchema = new mongoose.Schema(
     lastLogin: {
       type: Date,
     },
+    failedLoginAttempts: {
+      type: Number,
+      default: 0,
+    },
+    loginLockedUntil: {
+      type: Date,
+    },
     // ============ FORGOT PASSWORD FIELDS ============
     resetPasswordToken: {
       type: String,

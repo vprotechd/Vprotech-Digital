@@ -2009,18 +2009,7 @@ const filteredApplications = applications.filter(app => {
                           Mark as Read
                         </button>
                       )}
-                      {contact.status !== "replied" && contact.status !== "archived" && (
-                        <button
-                          className="action-btn reply"
-                          onClick={() => {
-                            setSelectedContact(contact);
-                            setShowReplyModal(true);
-                          }}
-                        >
-                          <Reply size={16} />
-                          Reply
-                        </button>
-                      )}
+                     
                       {contact.status === "read" && (
                         <button
                           className="action-btn archive"

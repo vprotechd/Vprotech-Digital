@@ -55,7 +55,7 @@ body.menu-open {
   --nav-top: 18px;
   --nav-side: 28px;
   --nav-h: 70px;
-  --nav-offset: 40px; /* space reserved for the top header */
+  --nav-offset: 0px; /* space reserved for the top header */
 
   position: fixed;
   top: calc(var(--nav-top) + env(safe-area-inset-top, 0px) + var(--nav-offset));
@@ -771,6 +771,6 @@ body.menu-open {
 
 @media (max-width: 768px) {
   .main-navbar {
-    --nav-offset: 58px;
+    --nav-offset: 0px;
   }
 }

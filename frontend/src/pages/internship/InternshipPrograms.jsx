@@ -57,9 +57,11 @@ export default function InternshipPrograms() {
 
         <h1 className="ip-title">Open Positions For Interns</h1>
         <p className="ip-sub">
-          Choose your domain, check the details and click{" "}
-          <strong>Apply Now</strong>.
-        </p>
+  Explore our internship domains, review the details, and click{" "}
+  <strong>Apply Now</strong> to begin. Register and log in to the portal using
+  valid credentials, select your preferred domain, and complete the online
+  application test to confirm your eligibility.
+</p>
 
         {loading && (
           <div className="ip-state">

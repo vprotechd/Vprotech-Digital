@@ -1,7 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Poppins:wght@400;500;600&display=swap");
 
 /* =========================================================
-   PROCESS SECTION  (round-photo hero + step cards)
+   PROCESS SECTION  (image collage + feature cards)
+   Change --pc-accent to recolor everything.
 ========================================================= */
 
 .pc-section,
@@ -12,407 +13,350 @@
 }
 
 .pc-section {
-  --pc-blue: #2563eb;
-  --pc-navy: #10213d;
-  --pc-text: #3b3f4a;
-  --pc-muted: #6b7385;
-  --pc-lav: #e4e9ff;
+  --pc-accent: #1a65de;          /* navbar blue */
+  --pc-grad: linear-gradient(90deg, #1450c4 0%, #3b9cf5 100%); /* same as "Register For Internship" */
+  --pc-accent-soft: rgba(26, 101, 222, 0.24);
+  --pc-navy: #1e2a5a;
+  --pc-text: #4b5365;
 
-  position: relative;
   width: 100%;
-  padding: 0 5% 60px;
+  padding: 80px 5%;
   background: #ffffff;
   color: var(--pc-text);
   font-family: "Poppins", system-ui, sans-serif;
   overflow: hidden;
 }
 
-/* force Poppins even if a global site style sets a serif font */
-.pc-section h1,
-.pc-section h2,
-.pc-section h3,
-.pc-section p,
-.pc-section a,
-.pc-section span,
-.pc-section button {
-  font-family: inherit;
-}
-
-.pc-section h1,
 .pc-section h2,
 .pc-section h3,
 .pc-section p {
   margin: 0;
 }
 
-/* =========================================================
-   HERO
-========================================================= */
-
-.pc-hero {
-  position: relative;
-  z-index: 1; /* hero decorations stay on their own layer */
-  max-width: 1250px;
+.pc-wrap {
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 20px;
+  gap: 70px;
 }
 
-.pc-hero-text {
+/* =========================================================
+   LEFT : COLLAGE
+========================================================= */
+
+.pc-collage {
   position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1.05;
+  margin: 0 auto;
+}
+
+.pc-img {
+  position: absolute;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.pc-img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  transition: transform 0.6s ease;
+}
+
+.pc-img:hover img {
+  transform: scale(1.06);
+}
+
+/* big center photo */
+.pc-img-main {
+  z-index: 1;
+  left: 12%;
+  top: 8%;
+  width: 76%;
+  height: 80%;
+  border-radius: 18px;
+}
+
+/* small photo, top-left */
+.pc-img-top {
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 36%;
+  height: 31%;
+  border: 6px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px rgba(30, 42, 90, 0.16);
+}
+
+/* small photo, bottom-right */
+.pc-img-bottom {
+  z-index: 3;
+  right: 0;
+  bottom: 8%;
+  width: 40%;
+  height: 40%;
+  border: 6px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px rgba(30, 42, 90, 0.16);
+}
+
+/* experience badge */
+.pc-badge {
+  position: absolute;
   z-index: 2;
-  max-width: 400px;
-  padding: 40px 0;
+  left: 0;
+  bottom: 0;
+  width: 66%;
+  height: 19%;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 24px;
+  background: var(--pc-grad);
+  color: #ffffff;
+  box-shadow: 0 18px 38px var(--pc-accent-soft);
 }
 
-.pc-hero-text h1 {
-  margin-bottom: 18px;
-  color: var(--pc-text);
-  font-size: clamp(32px, 3.9vw, 48px);
+.pc-badge-icon {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--pc-accent);
+  font-size: 28px;
+}
+
+.pc-badge strong {
+  display: block;
+  font-family: "Merriweather", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.pc-badge small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.5px;
+  opacity: 0.95;
 }
 
-.pc-hero-text h1 strong {
+/* =========================================================
+   RIGHT : CONTENT
+========================================================= */
+
+.pc-title {
+  margin-bottom: 18px;
+  color: var(--pc-navy);
+  font-family: "Merriweather", serif;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pc-lead {
+  margin-bottom: 28px;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.pc-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pc-step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 26px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 36px rgba(30, 42, 90, 0.08);
+  cursor: pointer;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pc-step.is-active {
+  transform: translateX(8px);
+  border-color: var(--pc-accent-soft);
+  box-shadow: 0 16px 42px var(--pc-accent-soft);
+}
+
+.pc-step-icon {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pc-grad);
+  color: #ffffff;
+  font-size: 22px;
+  box-shadow: 0 0 0 7px var(--pc-accent-soft);
+  transition: transform 0.3s ease;
+}
+
+.pc-step.is-active .pc-step-icon {
+  transform: scale(1.06);
+}
+
+.pc-step-body h3 {
+  margin-bottom: 6px;
+  color: var(--pc-navy);
+  font-family: "Merriweather", serif;
+  font-size: 16.5px;
   font-weight: 700;
 }
 
-.pc-hero-text p {
-  margin-bottom: 26px;
-  color: var(--pc-muted);
-  font-size: 13.5px;
-  line-height: 1.85;
+.pc-step-body p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* bottom row: person + button */
+.pc-foot {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pc-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pc-person img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(30, 42, 90, 0.18);
+}
+
+.pc-person strong {
+  display: block;
+  color: var(--pc-navy);
+  font-family: "Merriweather", serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pc-person small {
+  display: block;
+  margin-top: 2px;
+  color: #8a91a3;
+  font-size: 12px;
 }
 
 .pc-btn {
   display: inline-block;
-  padding: 12px 34px;
-  border-radius: 4px;
-  background: var(--pc-blue);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 500;
+  padding: 13px 30px;
+  border-radius: 50px;
+  background: var(--pc-grad);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
-  transition: transform 0.25s ease;
+  box-shadow: 0 12px 26px var(--pc-accent-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pc-btn:hover {
   transform: translateY(-3px);
-}
-
-.pc-scroll {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: max-content;
-  margin-top: 70px;
-  color: var(--pc-text);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-}
-
-.pc-scroll-btn {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--pc-navy);
-  font-size: 12px;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.18);
-}
-
-/* ---------- big round photo ---------- */
-
-.pc-visual {
-  position: relative;
-  width: 100%;
-  max-width: 660px;
-  aspect-ratio: 1;
-  /* bottom margin reserves space for the halo + dots */
-  margin: 10px -6% 70px auto;
-}
-
-/* soft lavender ring peeking out behind/below the photo */
-.pc-halo {
-  position: absolute;
-  inset: -3% -6% -9% -2%;
-  border-radius: 50%;
-  background: linear-gradient(160deg, #ffffff 30%, var(--pc-lav) 100%);
-  box-shadow: 0 30px 60px rgba(37, 99, 235, 0.1);
-}
-
-.pc-circle {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #cfe0f8;
-}
-
-.pc-circle img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.7s ease, transform 5s ease;
-  user-select: none;
-}
-
-.pc-circle img.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* "1/3" progress indicator on the circle edge */
-.pc-counter {
-  position: absolute;
-  z-index: 3;
-  width: 68px;
-  height: 68px;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.22);
-}
-
-.pc-counter svg {
-  position: absolute;
-  inset: 0;
-  transform: rotate(-90deg);
-}
-
-.pc-counter circle {
-  fill: none;
-  stroke-width: 3;
-}
-
-.pc-track {
-  stroke: #e3e8fb;
-}
-
-.pc-ring {
-  stroke: var(--pc-navy);
-  stroke-linecap: round;
-  stroke-dasharray: 188.5;
-  stroke-dashoffset: 188.5;
-  animation-name: pc-ring;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-@keyframes pc-ring {
-  to { stroke-dashoffset: 0; }
-}
-
-.pc-counter span {
-  position: relative;
-  color: var(--pc-navy);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-/* dots along the arc */
-.pc-dot {
-  position: absolute;
-  z-index: 3;
-  width: 11px;
-  height: 11px;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--pc-blue);
-  border-radius: 50%;
-  background: #fff;
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.pc-dot.is-active {
-  background: var(--pc-blue);
-  transform: translate(-50%, -50%) scale(1.25);
-}
-
-/* =========================================================
-   STEP CARDS
-========================================================= */
-
-.pc-cards-wrap {
-  position: relative;
-  z-index: 5; /* always above the hero decorations */
-  max-width: 1050px;
-  margin: 90px auto 0; /* room for halo + dots */
-}
-
-.pc-section .pc-heading {
-  margin: -20px 0 56px;   /* top: moves heading up, bottom: gap above the cards */
-  text-align: center;
-  color: var(--pc-text);
-  font-size: clamp(22px, 2.6vw, 28px);
-  font-weight: 400;
-}
-
-.pc-heading strong {
-  font-weight: 700;
-}
-
-.pc-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.pc-card {
-  padding: 30px 24px 28px;
-  border-bottom: 3px solid #8ea8f2;
-  border-radius: 3px;
-  background: #fff;
-  cursor: pointer;
-  box-shadow: 0 14px 38px rgba(37, 99, 235, 0.1);
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
-
-.pc-card.is-active {
-  background: var(--pc-blue);
-  border-bottom-color: var(--pc-blue);
-  transform: translateY(-6px);
-}
-
-.pc-icon {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 22px;
-  color: var(--pc-blue);
-  font-size: 24px;
-}
-
-.pc-icon::before {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: 8px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #eaeefd;
-  z-index: -1;
-}
-
-.pc-card.is-active .pc-icon {
-  color: #fff;
-}
-
-.pc-card.is-active .pc-icon::before {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.pc-card h3 {
-  margin-bottom: 10px;
-  color: var(--pc-navy);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.pc-card p {
-  margin-bottom: 18px;
-  color: var(--pc-muted);
-  font-size: 12.5px;
-  line-height: 1.8;
-}
-
-.pc-card a {
-  color: var(--pc-navy);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-}
-
-.pc-card.is-active h3,
-.pc-card.is-active p,
-.pc-card.is-active a {
-  color: #fff;
+  box-shadow: 0 16px 32px var(--pc-accent-soft);
 }
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .pc-section {
-    padding: 0 20px 44px;
+    padding: 56px 20px;
   }
 
-  .pc-hero {
+  .pc-wrap {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 50px;
   }
 
-  .pc-hero-text {
-    max-width: none;
-    padding: 36px 0 20px;
+  .pc-collage {
+    max-width: 480px;
   }
 
-  .pc-scroll {
-    display: none;
-  }
-
-  .pc-visual {
-    order: 2;
-    width: 84%;
-    max-width: 420px;
-    margin: 20px auto 70px;
-  }
-
-  .pc-cards-wrap {
-    margin-top: 50px;
-  }
-
-  .pc-cards {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .pc-card.is-active {
+  .pc-step.is-active {
     transform: none;
   }
 }
 
-@media (max-width: 480px) {
-  .pc-counter {
-    width: 54px;
-    height: 54px;
+@media (max-width: 520px) {
+  .pc-step {
+    padding: 16px 18px;
+    gap: 16px;
   }
 
-  .pc-counter span {
+  .pc-step-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 19px;
+  }
+
+  .pc-badge {
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .pc-badge-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .pc-badge strong {
+    font-size: 24px;
+  }
+
+  .pc-badge small {
     font-size: 11px;
+  }
+
+  .pc-img-top,
+  .pc-img-bottom {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .pc-foot {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-circle img,
-  .pc-card,
+  .pc-step,
+  .pc-step-icon,
   .pc-btn,
-  .pc-dot {
+  .pc-img img {
     transition: none;
-  }
-
-  .pc-ring {
-    animation: none;
-    stroke-dashoffset: 0;
   }
 }

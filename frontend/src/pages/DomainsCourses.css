@@ -1,6 +1,6 @@
 /* =========================================================
    DOMAINS & COURSES
-   Full Card Hover Popup Design
+   Full Card Hover Popup + Expandable Points
 ========================================================= */
 
 .dc-section,
@@ -25,9 +25,7 @@
   margin: 0 auto;
 }
 
-/* =========================================================
-   HEADER
-========================================================= */
+/* ---------- HEADER ---------- */
 
 .dc-header {
   text-align: center;
@@ -58,12 +56,7 @@
 }
 
 .dc-gradient {
-  background: linear-gradient(
-    90deg,
-    #4f46e5,
-    #7c3aed,
-    #ec4899
-  );
+  background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -77,9 +70,7 @@
   line-height: 1.7;
 }
 
-/* =========================================================
-   DOMAIN BUTTONS
-========================================================= */
+/* ---------- DOMAIN BUTTONS ---------- */
 
 .dc-domains {
   display: flex;
@@ -94,30 +85,19 @@
   border: 1px solid #e2e8f0;
   background: #ffffff;
   color: #475569;
-
   min-height: 52px;
   padding: 10px 20px;
-
   border-radius: 14px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   font-family: inherit;
   font-size: 14px;
   font-weight: 750;
-
   cursor: pointer;
-
   box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
-
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .dc-domain-btn:hover {
@@ -139,9 +119,7 @@
   justify-content: center;
 }
 
-/* =========================================================
-   COURSES WRAPPER
-========================================================= */
+/* ---------- COURSES WRAPPER ---------- */
 
 .dc-courses-wrapper {
   width: 100%;
@@ -155,84 +133,47 @@
   gap: 46px 42px;
 }
 
-/* =========================================================
-   COURSE CARD
-========================================================= */
+/* ---------- COURSE CARD ---------- */
 
 .dc-course-card {
   position: relative;
-
   width: 100%;
   min-width: 0;
-
-  min-height: 560px;
-
+  min-height: 600px;
   background: #ffffff;
-
   border: 1px solid #e2e8f0;
   border-radius: 30px;
-
   overflow: hidden;
-
   cursor: pointer;
-
   isolation: isolate;
-
-  box-shadow:
-    0 12px 35px rgba(15, 23, 42, 0.07);
-
-  transition:
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
-/*
-   IMPORTANT:
-   Do NOT put transform here because Framer Motion
-   already controls the card transform.
-*/
+/* Do NOT add transform here: Framer Motion controls it. */
 
 .dc-course-card:hover {
-  border-color: color-mix(
-    in srgb,
-    var(--card-color) 35%,
-    #e2e8f0
-  );
-
-  box-shadow:
-    0 28px 65px rgba(15, 23, 42, 0.16);
+  border-color: color-mix(in srgb, var(--card-color) 35%, #e2e8f0);
+  box-shadow: 0 28px 65px rgba(15, 23, 42, 0.16);
 }
 
-/* =========================================================
-   COURSE IMAGE
-========================================================= */
+/* ---------- COURSE IMAGE ---------- */
 
 .dc-card-image {
   position: relative;
-
   width: 100%;
   height: 255px;
-
   overflow: hidden;
-
   background: #e2e8f0;
-
-  transition:
-    opacity 0.3s ease,
-    transform 0.4s ease;
+  transition: opacity 0.3s ease, transform 0.4s ease;
 }
 
 .dc-card-image img {
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
-
-  transition:
-    transform 0.7s ease,
-    filter 0.5s ease;
+  transition: transform 0.7s ease, filter 0.5s ease;
 }
 
 .dc-course-card:hover .dc-card-image img {
@@ -242,153 +183,97 @@
 .dc-image-overlay {
   position: absolute;
   inset: 0;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(6, 29, 77, 0.78),
-      rgba(6, 29, 77, 0.12) 55%,
-      rgba(6, 29, 77, 0.05)
-    );
-
+  background: linear-gradient(
+    to top,
+    rgba(6, 29, 77, 0.78),
+    rgba(6, 29, 77, 0.12) 55%,
+    rgba(6, 29, 77, 0.05)
+  );
   pointer-events: none;
 }
 
-/* =========================================================
-   CARD BADGE
-========================================================= */
-
 .dc-card-badge {
   position: absolute;
-
   top: 18px;
   left: 22px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 36px;
   padding: 7px 16px;
-
   color: #ffffff;
-
   border-radius: 50px;
-
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.3px;
-
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
-
-/* =========================================================
-   CARD CONTENT
-========================================================= */
+/* ---------- CARD CONTENT ---------- */
 
 .dc-card-content {
   position: relative;
-
-  min-height: 305px;
-
+  min-height: 345px;
   padding: 0 28px 25px;
-
   background: #ffffff;
-
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
-
-/* =========================================================
-   CARD ICON
-========================================================= */
 
 .dc-card-icon {
   position: relative;
-
   width: 74px;
   height: 74px;
-
   margin-top: -37px;
   margin-bottom: 18px;
-
   border-radius: 22px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #ffffff;
-
   color: var(--card-color);
-
   border: 1px solid rgba(226, 232, 240, 0.9);
-
-  box-shadow:
-    0 12px 30px rgba(15, 23, 42, 0.12);
-
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
   z-index: 3;
 }
 
 .dc-card-content h3 {
   margin: 0 0 10px;
-
   color: #10213d;
-
   font-size: 28px;
   line-height: 1.15;
-
   font-weight: 900;
-
   letter-spacing: -0.8px;
 }
 
 .dc-card-description {
   margin: 0 0 22px;
-
   color: #64748b;
-
   font-size: 15px;
   line-height: 1.65;
-
   min-height: 48px;
 }
-
-/* =========================================================
-   CARD META
-========================================================= */
 
 .dc-card-meta {
   display: flex;
   align-items: center;
   gap: 10px;
-
   flex-wrap: wrap;
-
   margin-bottom: 22px;
 }
 
 .dc-meta-item {
   min-height: 38px;
-
   padding: 8px 12px;
-
   display: inline-flex;
   align-items: center;
   gap: 8px;
-
   border-radius: 12px;
-
   background: #f8fafc;
-
   color: #475569;
-
   font-size: 12px;
   font-weight: 700;
-
   border: 1px solid #eef2f7;
 }
 
@@ -397,21 +282,13 @@
   flex-shrink: 0;
 }
 
-/* =========================================================
-   EXPLORE
-========================================================= */
-
 .dc-explore {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   width: 100%;
-
   margin-top: auto;
-
   color: var(--explore-color);
-
   font-size: 15px;
   font-weight: 850;
 }
@@ -419,114 +296,59 @@
 .dc-explore-arrow {
   width: 48px;
   height: 48px;
-
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: color-mix(
-    in srgb,
-    var(--explore-color) 10%,
-    #ffffff
-  );
-
+  background: color-mix(in srgb, var(--explore-color) 10%, #ffffff);
   font-size: 21px;
-
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
 .dc-course-card:hover .dc-explore-arrow {
   transform: translateX(5px);
-
-  background: color-mix(
-    in srgb,
-    var(--explore-color) 15%,
-    #ffffff
-  );
+  background: color-mix(in srgb, var(--explore-color) 15%, #ffffff);
 }
 
 /* =========================================================
-   =========================================================
-   FULL CARD HOVER POPUP
-   THIS IS THE IMPORTANT PART
-   =========================================================
-   ========================================================= */
-
-/*
-   The popup covers the ENTIRE card.
-   It is NOT a small box inside the card.
-*/
+   FULL CARD HOVER POPUP (covers the entire card)
+========================================================= */
 
 .dc-hover-popup {
   position: absolute;
-
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   z-index: 50;
-
-  padding: 34px 34px 30px;
-
+  padding: 28px 30px 24px;
   background:
     radial-gradient(
       circle at 100% 0%,
-      color-mix(
-        in srgb,
-        var(--card-color) 12%,
-        transparent
-      ),
+      color-mix(in srgb, var(--card-color) 12%, transparent),
       transparent 32%
     ),
     #ffffff;
-
   border-radius: inherit;
-
   opacity: 0;
   visibility: hidden;
-
   transform: translateY(18px);
-
   pointer-events: none;
-
   display: flex;
   flex-direction: column;
-
+  overflow: hidden;
   transition:
     opacity 0.32s ease,
     visibility 0.32s ease,
-    transform 0.38s cubic-bezier(
-      0.22,
-      1,
-      0.36,
-      1
-    );
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
-   SHOW THE WHOLE CARD POPUP
-*/
-
 @media (hover: hover) and (pointer: fine) {
-
   .dc-course-card:hover .dc-hover-popup {
     opacity: 1;
     visibility: visible;
-
     transform: translateY(0);
-
     pointer-events: none;
   }
-
-  /*
-     Hide the normal card content visually.
-     Popup takes over the complete card.
-  */
 
   .dc-course-card:hover .dc-card-image,
   .dc-course-card:hover .dc-card-content {
@@ -535,467 +357,323 @@
   }
 }
 
-/* =========================================================
-   POPUP TOP
-========================================================= */
-
 .dc-popup-top {
   width: 100%;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  margin-bottom: 25px;
+  margin-bottom: 18px;
 }
 
 .dc-popup-number {
-  width: 48px;
-  height: 48px;
-
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-
-  border-radius: 15px;
-
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-
   color: #ffffff;
-
   font-size: 14px;
   font-weight: 900;
-
-  box-shadow:
-    0 10px 22px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
 }
 
 .dc-popup-category {
-  padding: 9px 15px;
-
+  padding: 8px 15px;
   border-radius: 50px;
-
   background: #f8fafc;
-
   color: #64748b;
-
   font-size: 12px;
   font-weight: 800;
-
   border: 1px solid #edf2f7;
 }
 
-/* =========================================================
-   POPUP COURSE TITLE
-========================================================= */
-
 .dc-hover-popup h4 {
-  margin: 0 0 13px;
-
+  margin: 0 0 10px;
   color: #10213d;
-
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1.15;
-
   font-weight: 900;
-
   letter-spacing: -0.8px;
 }
 
-/* =========================================================
-   POPUP OVERVIEW
-========================================================= */
-
+/* Longer overview text */
 .dc-popup-overview {
-  margin: 0 0 20px;
-
+  margin: 0 0 14px;
   color: #64748b;
-
-  font-size: 14px;
-  line-height: 1.7;
-
+  font-size: 13.5px;
+  line-height: 1.65;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
   overflow: hidden;
 }
 
-/* =========================================================
-   POPUP DETAILS
-========================================================= */
-
 .dc-popup-details {
   display: flex;
-  flex-direction: column;
-
-  gap: 9px;
-
-  padding: 15px 0;
-
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 0;
   border-top: 1px solid #e9eef5;
   border-bottom: 1px solid #e9eef5;
-
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .dc-popup-details > div {
   display: flex;
   align-items: center;
-
-  gap: 10px;
-
+  gap: 7px;
   min-width: 0;
-
   color: #475569;
-
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .dc-popup-details svg {
   flex-shrink: 0;
-
   color: var(--card-color);
 }
 
-/* =========================================================
-   POPUP LEARNING
-========================================================= */
+.dc-popup-block {
+  margin-bottom: 14px;
+}
+
+.dc-popup-block strong,
+.dc-popup-learning strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  color: #10213d;
+  font-size: 13.5px;
+  font-weight: 900;
+}
+
+.dc-popup-block strong svg {
+  color: var(--card-color);
+}
 
 .dc-popup-learning {
   margin-top: 0;
-
   flex: 1;
-
   min-height: 0;
-}
-
-.dc-popup-learning strong {
-  display: block;
-
-  margin-bottom: 12px;
-
-  color: #10213d;
-
-  font-size: 14px;
-  font-weight: 900;
 }
 
 .dc-popup-learning ul {
   margin: 0;
   padding: 0;
-
   list-style: none;
-
   display: flex;
   flex-direction: column;
-
-  gap: 9px;
+  gap: 7px;
 }
 
 .dc-popup-learning li {
   display: flex;
   align-items: flex-start;
-
   gap: 9px;
-
   color: #64748b;
-
-  font-size: 13px;
-  line-height: 1.45;
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
 .dc-popup-learning li svg {
   flex-shrink: 0;
-
   margin-top: 2px;
-
   color: var(--card-color);
 }
-
-/* =========================================================
-   POPUP EXPLORE
-========================================================= */
 
 .dc-popup-arrow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  margin-top: 20px;
-  padding-top: 18px;
-
+  margin-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid #e9eef5;
-
   font-size: 15px;
   font-weight: 900;
 }
 
 .dc-popup-arrow > span {
-  width: 42px;
-  height: 42px;
-
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  background: color-mix(
-    in srgb,
-    var(--card-color) 9%,
-    #ffffff
-  );
-
+  background: color-mix(in srgb, var(--card-color) 9%, #ffffff);
   font-size: 21px;
-
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .dc-course-card:hover .dc-popup-arrow > span {
   transform: translateX(5px);
+  background: color-mix(in srgb, var(--card-color) 15%, #ffffff);
+}
 
-  background: color-mix(
-    in srgb,
-    var(--card-color) 15%,
-    #ffffff
-  );
+/* ---------- CHIPS (tools, careers) ---------- */
+
+.dc-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--card-color, var(--modal-color)) 9%, #ffffff);
+  color: #334155;
+  border: 1px solid color-mix(in srgb, var(--card-color, var(--modal-color)) 22%, #ffffff);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.dc-chip-lg {
+  padding: 8px 14px;
+  font-size: 12.5px;
+}
+
+.dc-chip-career svg {
+  color: var(--modal-color);
 }
 
 /* =========================================================
-   MODAL OVERLAY
+   MODAL
 ========================================================= */
 
 .dc-modal-overlay {
   position: fixed;
-
   inset: 0;
-
   z-index: 99999;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 30px;
-
   background: rgba(8, 26, 51, 0.62);
-
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-
   overflow-y: auto;
 }
 
-/* =========================================================
-   MODAL CONTENT
-========================================================= */
-
 .dc-modal-content {
   position: relative;
-
   width: min(900px, 100%);
-
   max-height: calc(100vh - 60px);
-
   background: #ffffff;
-
   border-radius: 28px;
-
   overflow: hidden;
-
-  box-shadow:
-    0 35px 100px rgba(8, 26, 51, 0.28);
-
+  box-shadow: 0 35px 100px rgba(8, 26, 51, 0.28);
   display: flex;
   flex-direction: column;
 }
 
-/* =========================================================
-   MODAL CLOSE
-========================================================= */
-
 .dc-modal-close {
   position: absolute;
-
   top: 18px;
   right: 18px;
-
   z-index: 20;
-
   width: 44px;
   height: 44px;
-
   border: none;
-
   border-radius: 50%;
-
   background: #f8fafc;
-
   color: #475569;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   cursor: pointer;
-
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .dc-modal-close:hover {
   background: #10213d;
   color: #ffffff;
-
   transform: rotate(90deg);
 }
-
-/* =========================================================
-   MODAL HEADER
-========================================================= */
 
 .dc-modal-header {
   display: flex;
   align-items: center;
-
   gap: 20px;
-
   padding: 32px 70px 28px 32px;
-
   border-bottom: 3px solid var(--modal-color);
-
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(
-        in srgb,
-        var(--modal-color) 5%,
-        #ffffff
-      ),
-      #ffffff
-    );
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--modal-color) 5%, #ffffff),
+    #ffffff
+  );
 }
 
 .dc-modal-icon {
   width: 68px;
   height: 68px;
-
   flex-shrink: 0;
-
   border-radius: 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   color: #ffffff;
-
-  box-shadow:
-    0 12px 25px
-    color-mix(
-      in srgb,
-      var(--modal-color) 28%,
-      transparent
-    );
+  box-shadow: 0 12px 25px color-mix(in srgb, var(--modal-color) 28%, transparent);
 }
 
 .dc-modal-header h2 {
   margin: 0 0 7px;
-
   color: #10213d;
-
   font-size: 30px;
   line-height: 1.15;
-
   font-weight: 900;
 }
 
 .dc-modal-header p {
   margin: 0;
-
   color: #64748b;
-
   font-size: 14px;
   line-height: 1.6;
 }
 
-/* =========================================================
-   MODAL BODY
-========================================================= */
-
 .dc-modal-body {
   padding: 30px 32px;
-
   overflow-y: auto;
-
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
 }
 
-.dc-modal-body::-webkit-scrollbar {
-  width: 7px;
-}
-
-.dc-modal-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.dc-modal-body::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 10px;
-}
-
-/* =========================================================
-   MODAL STATS
-========================================================= */
+.dc-modal-body::-webkit-scrollbar { width: 7px; }
+.dc-modal-body::-webkit-scrollbar-track { background: transparent; }
+.dc-modal-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 
 .dc-modal-stats {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 14px;
-
   margin-bottom: 30px;
 }
 
 .dc-modal-stat {
   min-height: 72px;
-
   padding: 15px;
-
   display: flex;
   align-items: center;
-
   gap: 11px;
-
   border-radius: 16px;
-
   background: #f8fafc;
-
   border: 1px solid #edf2f7;
-
   color: #475569;
-
   font-size: 13px;
   font-weight: 700;
 }
 
 .dc-modal-stat svg {
   flex-shrink: 0;
-
   color: var(--modal-color);
 }
-
-/* =========================================================
-   MODAL SECTIONS
-========================================================= */
 
 .dc-modal-section {
   margin-bottom: 28px;
@@ -1007,137 +685,244 @@
 
 .dc-modal-section h4 {
   position: relative;
-
   margin: 0 0 12px;
-
   padding-left: 14px;
-
   color: #10213d;
-
   font-size: 19px;
   font-weight: 900;
 }
 
 .dc-modal-section h4::before {
   content: "";
-
   position: absolute;
-
   left: 0;
   top: 4px;
-
   width: 4px;
   height: 19px;
-
   border-radius: 10px;
-
   background: var(--modal-color);
 }
 
-.dc-modal-section p {
+.dc-modal-section > p {
   margin: 0;
-
   color: #64748b;
-
   font-size: 14px;
   line-height: 1.8;
 }
 
-/* =========================================================
-   MODAL LIST
-========================================================= */
+.dc-modal-section > p.dc-modal-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -4px 0 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dc-modal-hint svg {
+  color: var(--modal-color);
+}
+
+/* ---------- MODAL LIST + EXPANDABLE POINTS ---------- */
 
 .dc-modal-list {
   margin: 0;
   padding: 0;
-
   list-style: none;
-
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   gap: 10px 14px;
+  align-items: start;
 }
 
-.dc-modal-list li {
+.dc-point {
+  min-width: 0;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dc-point:hover {
+  border-color: color-mix(in srgb, var(--modal-color) 30%, #e2e8f0);
+}
+
+.dc-point.open {
+  grid-column: 1 / -1;
+  background: color-mix(in srgb, var(--modal-color) 5%, #ffffff);
+  border-color: color-mix(in srgb, var(--modal-color) 40%, #e2e8f0);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--modal-color) 10%, transparent);
+}
+
+.dc-point-btn {
+  width: 100%;
   min-height: 45px;
-
   padding: 10px 12px;
-
   display: flex;
   align-items: flex-start;
-
   gap: 9px;
-
-  border-radius: 12px;
-
-  background: #f8fafc;
-
+  border: none;
+  background: transparent;
   color: #475569;
-
+  font-family: inherit;
   font-size: 13px;
   line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
 }
 
-.dc-modal-list svg {
+.dc-point-btn > svg:first-child {
   flex-shrink: 0;
-
   margin-top: 1px;
-
   color: var(--modal-color);
 }
 
-/* =========================================================
-   MODAL FOOTER
-========================================================= */
+.dc-point-btn > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.dc-point.open .dc-point-btn {
+  color: #10213d;
+  font-weight: 800;
+}
+
+.dc-point-chevron {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #94a3b8;
+  transition: transform 0.25s ease;
+}
+
+.dc-point.open .dc-point-chevron {
+  transform: rotate(180deg);
+  color: var(--modal-color);
+}
+
+.dc-point-panel {
+  overflow: hidden;
+}
+
+.dc-point-panel-inner {
+  padding: 2px 16px 16px 37px;
+}
+
+.dc-point-panel h5 {
+  margin: 12px 0 8px;
+  color: #10213d;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.dc-point-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.dc-point-tags span {
+  padding: 5px 11px;
+  border-radius: 50px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--modal-color) 25%, #e2e8f0);
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 750;
+}
+
+.dc-point-text {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dc-point-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dc-point-bullets li {
+  position: relative;
+  padding-left: 16px;
+  color: #64748b;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.dc-point-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--modal-color);
+}
+
+.dc-point-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px dashed color-mix(in srgb, var(--modal-color) 45%, #e2e8f0);
+  color: #475569;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.dc-point-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--modal-color);
+}
+
+.dc-point-note strong {
+  color: #10213d;
+}
+
+/* ---------- MODAL FOOTER ---------- */
 
 .dc-modal-footer {
   padding: 20px 32px;
-
   border-top: 1px solid #e9eef5;
-
   display: flex;
   justify-content: flex-end;
-
   background: #ffffff;
 }
 
 .dc-modal-btn {
   min-height: 50px;
-
   padding: 12px 22px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 9px;
-
   border-radius: 13px;
-
   background: #10213d;
-
   color: #ffffff;
-
   text-decoration: none;
-
   font-size: 14px;
   font-weight: 800;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .dc-modal-btn:hover {
   background: #4f46e5;
-
   transform: translateY(-2px);
-
-  box-shadow:
-    0 12px 28px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
 }
 
 /* =========================================================
@@ -1145,31 +930,17 @@
 ========================================================= */
 
 @media (max-width: 1150px) {
-
-  .dc-container {
-    width: min(1100px, calc(100% - 50px));
-  }
+  .dc-container { width: min(1100px, calc(100% - 50px)); }
 
   .dc-courses-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 35px 28px;
   }
 
-  .dc-course-card {
-    min-height: 550px;
-  }
-
-  .dc-card-image {
-    height: 245px;
-  }
-
-  .dc-hover-popup {
-    padding: 30px;
-  }
-
-  .dc-hover-popup h4 {
-    font-size: 25px;
-  }
+  .dc-course-card { min-height: 590px; }
+  .dc-card-image { height: 245px; }
+  .dc-hover-popup { padding: 26px; }
+  .dc-hover-popup h4 { font-size: 24px; }
 }
 
 /* =========================================================
@@ -1177,102 +948,56 @@
 ========================================================= */
 
 @media (max-width: 760px) {
+  .dc-section { padding: 70px 0 80px; }
+  .dc-container { width: calc(100% - 30px); }
 
-  .dc-section {
-    padding: 70px 0 80px;
-  }
-
-  .dc-container {
-    width: calc(100% - 30px);
-  }
-
-  .dc-header {
-    margin-bottom: 32px;
-  }
-
-  .dc-header h1 {
-    font-size: 38px;
-    letter-spacing: -1.5px;
-  }
-
-  .dc-header p {
-    font-size: 15px;
-  }
+  .dc-header { margin-bottom: 32px; }
+  .dc-header h1 { font-size: 38px; letter-spacing: -1.5px; }
+  .dc-header p { font-size: 15px; }
 
   .dc-domains {
     justify-content: flex-start;
-
     overflow-x: auto;
     flex-wrap: nowrap;
-
     padding: 4px 2px 12px;
-
     margin-bottom: 35px;
-
     scrollbar-width: none;
   }
 
-  .dc-domains::-webkit-scrollbar {
-    display: none;
-  }
+  .dc-domains::-webkit-scrollbar { display: none; }
 
   .dc-domain-btn {
     flex-shrink: 0;
-
     padding: 10px 15px;
-
     min-height: 48px;
   }
 
   .dc-courses-grid {
     grid-template-columns: 1fr;
-
     gap: 28px;
   }
 
   .dc-course-card {
     min-height: 535px;
-
     border-radius: 25px;
   }
 
-  .dc-card-image {
-    height: 235px;
-  }
+  .dc-card-image { height: 235px; }
 
   .dc-card-content {
     min-height: 300px;
-
     padding-left: 23px;
     padding-right: 23px;
   }
 
-  .dc-card-content h3 {
-    font-size: 25px;
-  }
+  .dc-card-content h3 { font-size: 25px; }
 
-  /*
-     On mobile there is no reliable hover.
-     Keep the normal card visible.
-  */
+  /* No reliable hover on mobile: keep the normal card visible. */
+  .dc-hover-popup { display: none; }
 
-  .dc-hover-popup {
-    display: none;
-  }
-
-  .dc-card-description {
-    font-size: 14px;
-  }
-
-  .dc-card-meta {
-    gap: 7px;
-  }
-
-  .dc-meta-item {
-    font-size: 11px;
-  }
-
-  /* Modal */
+  .dc-card-description { font-size: 14px; }
+  .dc-card-meta { gap: 7px; }
+  .dc-meta-item { font-size: 11px; }
 
   .dc-modal-overlay {
     padding: 15px;
@@ -1281,60 +1006,40 @@
 
   .dc-modal-content {
     max-height: calc(100vh - 30px);
-
     border-radius: 22px;
-
     margin: auto 0;
   }
 
   .dc-modal-header {
     padding: 25px 55px 23px 22px;
-
     gap: 14px;
   }
 
   .dc-modal-icon {
     width: 56px;
     height: 56px;
-
     border-radius: 16px;
   }
 
-  .dc-modal-header h2 {
-    font-size: 23px;
-  }
+  .dc-modal-header h2 { font-size: 23px; }
+  .dc-modal-header p { font-size: 12px; }
 
-  .dc-modal-header p {
-    font-size: 12px;
-  }
-
-  .dc-modal-body {
-    padding: 22px;
-  }
+  .dc-modal-body { padding: 22px; }
 
   .dc-modal-stats {
     grid-template-columns: 1fr;
-
     gap: 9px;
-
     margin-bottom: 25px;
   }
 
-  .dc-modal-stat {
-    min-height: 55px;
-  }
+  .dc-modal-stat { min-height: 55px; }
 
-  .dc-modal-list {
-    grid-template-columns: 1fr;
-  }
+  .dc-modal-list { grid-template-columns: 1fr; }
 
-  .dc-modal-footer {
-    padding: 15px 22px;
-  }
+  .dc-point-panel-inner { padding: 2px 14px 14px 14px; }
 
-  .dc-modal-btn {
-    width: 100%;
-  }
+  .dc-modal-footer { padding: 15px 22px; }
+  .dc-modal-btn { width: 100%; }
 }
 
 /* =========================================================
@@ -1342,46 +1047,26 @@
 ========================================================= */
 
 @media (max-width: 420px) {
-
-  .dc-section {
-    padding-top: 60px;
-  }
-
-  .dc-container {
-    width: calc(100% - 22px);
-  }
-
-  .dc-header h1 {
-    font-size: 33px;
-  }
+  .dc-section { padding-top: 60px; }
+  .dc-container { width: calc(100% - 22px); }
+  .dc-header h1 { font-size: 33px; }
 
   .dc-tag {
     font-size: 10px;
     padding: 7px 13px;
   }
 
-  .dc-course-card {
-    min-height: 520px;
-  }
-
-  .dc-card-image {
-    height: 220px;
-  }
+  .dc-course-card { min-height: 520px; }
+  .dc-card-image { height: 220px; }
 
   .dc-card-icon {
     width: 65px;
     height: 65px;
-
     margin-top: -32px;
   }
 
-  .dc-card-content h3 {
-    font-size: 23px;
-  }
-
-  .dc-card-description {
-    min-height: auto;
-  }
+  .dc-card-content h3 { font-size: 23px; }
+  .dc-card-description { min-height: auto; }
 
   .dc-explore-arrow {
     width: 43px;
@@ -1394,7 +1079,6 @@
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .dc-section *,
   .dc-section *::before,
   .dc-section *::after {
