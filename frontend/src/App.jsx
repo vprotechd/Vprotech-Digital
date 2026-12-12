@@ -68,6 +68,7 @@ import PortfolioCard from "./components/PortfolioCard";
 import StudentVerification from "./pages/verification/StudentVerification";
 import EmployeeVerification from "./pages/verification/EmployeeVerification";
 import WhatsAppButton from "./components/WhatsAppButton";
+import CallButton from "./components/CallButton";
 import TopBar from "./components/TopBar";
 
 
@@ -420,8 +421,9 @@ function App() {
   }
 />
         </Routes>
-
+       <CallButton />
      <WhatsAppButton />
+
 
 
       {!isAdminPage && <Footer />}

@@ -1,0 +1,77 @@
+
+.call-float {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-decoration: none;
+  animation: call-zoom 1.8s ease-in-out infinite;
+}
+
+/* Stop animation on hover */
+.call-float:hover {
+  animation: none;
+  transform: scale(1.1);
+}
+
+/* Same zoom animation as WhatsApp */
+@keyframes call-zoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* Call icon - no white border, circle or shadow */
+.call-icon-wrap {
+  position: relative;
+  display: flex;
+  width: 55px;
+  height: 55px;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Remove white circle */
+.call-icon-wrap::before {
+  display: none;
+  content: none;
+}
+
+.call-icon-wrap svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #2563eb;
+  fill: #2563eb;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .call-float {
+    bottom: 72px;
+    right: 12px;
+  }
+
+  .call-icon-wrap {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .call-float {
+    animation: none;
+  }
+}

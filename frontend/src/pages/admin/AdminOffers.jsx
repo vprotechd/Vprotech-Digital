@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   Plus,
@@ -10,6 +11,7 @@ import {
 
 import { offerService } from "../../services/api";
 import { toast, Toaster } from "react-hot-toast";
+import "./AdminOffers.css";
 
 // ============================================
 // COURSE IMAGES
@@ -47,8 +49,101 @@ import etabsImage from "../../assets/images/courses/etabs.jpg";
 import vlsiVhdlImage from "../../assets/images/courses/vlsi-vhdl.jpg";
 import plcScadaImage from "../../assets/images/courses/plc-scada.jpg";
 
+// ============================================
+// COURSES
+// ============================================
 
-import "./AdminOffers.css";
+const courses = [
+  { name: "C/C++", slug: "c-cpp", image: cCppImage },
+  { name: "Web Designing", slug: "web-designing", image: webDesigningImage },
+  { name: "Digital Marketing", slug: "digital-marketing", image: digitalMarketingImage },
+  { name: "Java & Python", slug: "java-python", image: javaPythonImage },
+  { name: "JavaScript", slug: "javascript", image: javascriptImage },
+  { name: "Machine Learning", slug: "machine-learning", image: machineLearningImage },
+  { name: "IoT", slug: "iot", image: iotImage },
+  { name: "Networking", slug: "networking", image: networkingImage },
+  { name: "Data Science", slug: "data-science", image: dataScienceImage },
+  { name: "Artificial Intelligence", slug: "artificial-intelligence", image: artificialIntelligenceImage },
+  { name: "AutoCAD Mechanical", slug: "autocad-mechanical", image: autocadMechanicalImage },
+  { name: "AutoCAD Civil", slug: "autocad-civil", image: autocadCivilImage },
+  { name: "SolidWorks", slug: "solidworks", image: solidworksImage },
+  { name: "CATIA", slug: "catia", image: catiaImage },
+  { name: "Creo", slug: "creo", image: creoImage },
+  { name: "STAAD Pro", slug: "staad-pro", image: staadProImage },
+  { name: "Revit", slug: "revit", image: revitImage },
+  { name: "MATLAB", slug: "matlab", image: matlabImage },
+  { name: "Embedded System", slug: "embedded-system", image: embeddedSystemImage },
+  { name: "Robotics", slug: "robotics", image: roboticsImage },
+  { name: "Full Stack Development", slug: "full-stack", image: fullStackImage },
+  { name: "Ethical Hacking", slug: "ethical-hacking", image: ethicalHackingImage },
+  { name: "Cyber Security", slug: "cyber-security", image: cyberSecurityImage },
+  { name: "Data Analytics", slug: "data-analytics", image: dataAnalyticsImage },
+  { name: "Web Graphics", slug: "web-graphics", image: webGraphicsImage },
+  { name: "App Development", slug: "app-development", image: appDevelopmentImage },
+  { name: "Flutter", slug: "flutter", image: flutterImage },
+  { name: "Primavera", slug: "primavera", image: primaveraImage },
+  { name: "ETABS", slug: "etabs", image: etabsImage },
+  { name: "VLSI & VHDL", slug: "vlsi-vhdl", image: vlsiVhdlImage },
+  { name: "PLC & SCADA", slug: "plc-scada", image: plcScadaImage },
+];
+
+// ============================================
+// COURSE HELPERS
+// ============================================
+
+const findCourse = (value) => {
+  if (!value || value === "All Courses") return null;
+
+  return courses.find(
+    (course) =>
+      course.name === value ||
+      course.slug === value
+  );
+};
+
+const getOfferCourseValue = (offer) => {
+  if (offer?.appliesTo === "all") {
+    return "all";
+  }
+
+  const value =
+    offer?.courseSlug ||
+    offer?.courseName ||
+    offer?.courseSlugs?.[0] ||
+    "";
+
+  return findCourse(value)?.name || value;
+};
+
+const getCourseImage = (offer) => {
+  if (!offer) return "";
+
+  if (offer.image && !offer.image.startsWith("/src/")) {
+    return offer.image;
+  }
+
+  const course = findCourse(getOfferCourseValue(offer));
+
+  return course?.image || "";
+};
+
+// ============================================
+// PRICE VALIDATION
+// ============================================
+
+const hasValidPrice = (price) => {
+  if (
+    price === null ||
+    price === undefined ||
+    price === ""
+  ) {
+    return false;
+  }
+
+  const numericPrice = Number(price);
+
+  return Number.isFinite(numericPrice) && numericPrice > 0;
+};
 
 // ============================================
 // EMPTY FORM
@@ -56,6 +151,8 @@ import "./AdminOffers.css";
 
 const emptyForm = {
   title: "",
+  appliesTo: "selected",
+  courseSlugs: [],
   courseName: "",
   courseSlug: "",
   description: "",
@@ -73,221 +170,15 @@ const emptyForm = {
 };
 
 // ============================================
-// COURSES
-// IMPORTANT:
-// Do NOT use "/src/assets/..." here.
-// Vite imported image variables are used instead.
-// ============================================
-
-const courses = [
-  {
-    name: "C/C++",
-    slug: "c-cpp",
-    image: cCppImage,
-  },
-  {
-    name: "Web Designing",
-    slug: "web-designing",
-    image: webDesigningImage,
-  },
-  {
-    name: "Digital Marketing",
-    slug: "digital-marketing",
-    image: digitalMarketingImage,
-  },
-  {
-    name: "Java & Python",
-    slug: "java-python",
-    image: javaPythonImage,
-  },
-  {
-    name: "JavaScript",
-    slug: "javascript",
-    image: javascriptImage,
-  },
-  {
-    name: "Machine Learning",
-    slug: "machine-learning",
-    image: machineLearningImage,
-  },
-  {
-    name: "IoT",
-    slug: "iot",
-    image: iotImage,
-  },
-  {
-    name: "Networking",
-    slug: "networking",
-    image: networkingImage,
-  },
-  {
-    name: "Data Science",
-    slug: "data-science",
-    image: dataScienceImage,
-  },
-  {
-    name: "Artificial Intelligence",
-    slug: "artificial-intelligence",
-    image: artificialIntelligenceImage,
-  },
-  {
-    name: "AutoCAD Mechanical",
-    slug: "autocad-mechanical",
-    image: autocadMechanicalImage,
-  },
-  {
-    name: "AutoCAD Civil",
-    slug: "autocad-civil",
-    image: autocadCivilImage,
-  },
-  {
-    name: "SolidWorks",
-    slug: "solidworks",
-    image: solidworksImage,
-  },
-  {
-    name: "CATIA",
-    slug: "catia",
-    image: catiaImage,
-  },
-  {
-    name: "Creo",
-    slug: "creo",
-    image: creoImage,
-  },
-  {
-    name: "STAAD Pro",
-    slug: "staad-pro",
-    image: staadProImage,
-  },
-  {
-    name: "Revit",
-    slug: "revit",
-    image: revitImage,
-  },
-  {
-    name: "MATLAB",
-    slug: "matlab",
-    image: matlabImage,
-  },
-  {
-    name: "Embedded System",
-    slug: "embedded-system",
-    image: embeddedSystemImage,
-  },
-  {
-    name: "Robotics",
-    slug: "robotics",
-    image: roboticsImage,
-  },
-
-  {
-  name: "Full Stack Development",
-  slug: "full-stack",
-  image: fullStackImage,
-},
-{
-  name: "Ethical Hacking",
-  slug: "ethical-hacking",
-  image: ethicalHackingImage,
-},
-{
-  name: "Cyber Security",
-  slug: "cyber-security",
-  image: cyberSecurityImage,
-},
-{
-  name: "Data Analytics",
-  slug: "data-analytics",
-  image: dataAnalyticsImage,
-},
-{
-  name: "Web Graphics",
-  slug: "web-graphics",
-  image: webGraphicsImage,
-},
-{
-  name: "App Development",
-  slug: "app-development",
-  image: appDevelopmentImage,
-},
-{
-  name: "Flutter",
-  slug: "flutter",
-  image: flutterImage,
-},
-{
-  name: "Primavera",
-  slug: "primavera",
-  image: primaveraImage,
-},
-{
-  name: "ETABS",
-  slug: "etabs",
-  image: etabsImage,
-},
-{
-  name: "VLSI & VHDL",
-  slug: "vlsi-vhdl",
-  image: vlsiVhdlImage,
-},
-{
-  name: "PLC & SCADA",
-  slug: "plc-scada",
-  image: plcScadaImage,
-},
-];
-
-// ============================================
-// COURSE IMAGE MAP
-// ============================================
-
-const courseImageMap = courses.reduce((map, course) => {
-  map[course.slug] = course.image;
-  return map;
-}, {});
-
-// ============================================
-// GET CORRECT IMAGE
-// Handles both:
-// 1. New Vite-generated image paths
-// 2. Old broken "/src/..." database values
-// ============================================
-
-const getCourseImage = (offer) => {
-  if (!offer) {
-    return "";
-  }
-
-  const image = offer.image || "";
-  const slug = offer.courseSlug || "";
-
-  // If the old broken source path was saved
-  if (image.startsWith("/src/")) {
-    return courseImageMap[slug] || "";
-  }
-
-  // If there is no image but course slug exists
-  if (!image && slug) {
-    return courseImageMap[slug] || "";
-  }
-
-  return image;
-};
-
-// ============================================
-// COMPONENT
+// ADMIN OFFERS
 // ============================================
 
 const AdminOffers = () => {
   const [offers, setOffers] = useState([]);
   const [loading, setLoading] = useState(true);
-
   const [showForm, setShowForm] = useState(false);
-
   const [editingId, setEditingId] = useState(null);
-
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState({ ...emptyForm });
 
   // ==========================================
   // FETCH OFFERS
@@ -305,69 +196,82 @@ const AdminOffers = () => {
 
       toast.error(
         error.response?.data?.message ||
-          "Failed to load offers"
+        "Failed to load offers"
       );
     } finally {
       setLoading(false);
     }
   };
 
-  // ==========================================
-  // INITIAL LOAD
-  // ==========================================
-
   useEffect(() => {
     fetchOffers();
   }, []);
 
   // ==========================================
-  // HANDLE NORMAL INPUT CHANGE
+  // NORMAL INPUT CHANGE
   // ==========================================
 
   const handleChange = (e) => {
-    const {
-      name,
-      value,
-      type,
-      checked,
-    } = e.target;
+    const { name, value, type, checked } = e.target;
 
     setForm((previous) => ({
       ...previous,
-      [name]:
-        type === "checkbox"
-          ? checked
-          : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
   // ==========================================
-  // HANDLE COURSE CHANGE
-  // Automatically fills:
-  // - courseName
-  // - courseSlug
-  // - image
+  // COURSE DROPDOWN
   // ==========================================
 
-  const handleCourseChange = (e) => {
-    const selectedName = e.target.value;
+  const handleCourseDropdownChange = (e) => {
+    const value = e.target.value;
+
+    // ALL COURSES
+    if (value === "all") {
+      setForm((previous) => ({
+        ...previous,
+        appliesTo: "all",
+        courseName: "All Courses",
+        courseSlug: "All Courses",
+        courseSlugs: ["All Courses"],
+        image: previous.image,
+      }));
+
+      return;
+    }
+
+    // NO COURSE SELECTED
+    if (!value) {
+      setForm((previous) => ({
+        ...previous,
+        appliesTo: "selected",
+        courseName: "",
+        courseSlug: "",
+        courseSlugs: [],
+        image: "",
+      }));
+
+      return;
+    }
 
     const selectedCourse = courses.find(
-      (course) =>
-        course.name === selectedName
+      (course) => course.name === value
     );
 
+    if (!selectedCourse) {
+      toast.error("Invalid course selection");
+      return;
+    }
+
+    // INDIVIDUAL COURSE
     setForm((previous) => ({
       ...previous,
-
-      courseName:
-        selectedCourse?.name || "",
-
-      courseSlug:
-        selectedCourse?.slug || "",
-
-      image:
-        selectedCourse?.image || "",
+      appliesTo: "selected",
+      courseName: selectedCourse.name,
+      courseSlug: selectedCourse.name,
+      courseSlugs: [selectedCourse.name],
+      image: selectedCourse.image,
     }));
   };
 
@@ -376,10 +280,7 @@ const AdminOffers = () => {
   // ==========================================
 
   const resetForm = () => {
-    setForm({
-      ...emptyForm,
-    });
-
+    setForm({ ...emptyForm });
     setEditingId(null);
     setShowForm(false);
   };
@@ -391,71 +292,80 @@ const AdminOffers = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!form.title.trim()) {
+      toast.error("Please enter an offer title");
+      return;
+    }
+
+    if (
+      form.appliesTo === "selected" &&
+      !findCourse(form.courseName)
+    ) {
+      toast.error("Please select a valid course");
+      return;
+    }
+
+    const isAllCourses = form.appliesTo === "all";
+
+    const selectedCourse = isAllCourses
+      ? null
+      : findCourse(form.courseName);
+
+    const payload = {
+      ...form,
+
+      appliesTo: isAllCourses ? "all" : "selected",
+
+      courseName: isAllCourses
+        ? "All Courses"
+        : selectedCourse.name,
+
+      courseSlug: isAllCourses
+        ? "All Courses"
+        : selectedCourse.name,
+
+      courseSlugs: isAllCourses
+        ? ["All Courses"]
+        : [selectedCourse.name],
+
+      image: form.image || "",
+
+      // Empty optional prices are saved as null.
+      originalPrice:
+        form.originalPrice === ""
+          ? null
+          : Number(form.originalPrice),
+
+      offerPrice:
+        form.offerPrice === ""
+          ? null
+          : Number(form.offerPrice),
+
+      discountPercentage:
+        form.discountPercentage === ""
+          ? 0
+          : Number(form.discountPercentage),
+
+      priority: Number(form.priority || 0),
+    };
+
     try {
-      const payload = {
-        ...form,
-
-        originalPrice: Number(
-          form.originalPrice
-        ),
-
-        offerPrice: Number(
-          form.offerPrice
-        ),
-
-        discountPercentage:
-          form.discountPercentage
-            ? Number(
-                form.discountPercentage
-              )
-            : undefined,
-
-        priority: Number(
-          form.priority || 0
-        ),
-      };
-
-      // ======================================
-      // UPDATE
-      // ======================================
-
       if (editingId) {
-        await offerService.updateOffer(
-          editingId,
-          payload
-        );
-
-        toast.success(
-          "Offer updated successfully"
-        );
-      }
-
-      // ======================================
-      // CREATE
-      // ======================================
-
-      else {
-        await offerService.createOffer(
-          payload
-        );
-
-        toast.success(
-          "Offer created successfully"
-        );
+        await offerService.updateOffer(editingId, payload);
+        toast.success("Offer updated successfully");
+      } else {
+        await offerService.createOffer(payload);
+        toast.success("Offer created successfully");
       }
 
       resetForm();
-
       await fetchOffers();
     } catch (error) {
-      console.error(
-        "Failed to save offer:",
-        error
-      );
+      console.error("Failed to save offer:", error);
 
       toast.error(
         error.response?.data?.message ||
-          "Failed to save offer"
+        "Failed to save offer"
       );
     }
   };
@@ -465,70 +375,61 @@ const AdminOffers = () => {
   // ==========================================
 
   const handleEdit = (offer) => {
+    const isAllCourses = offer.appliesTo === "all";
+
+    const courseValue = getOfferCourseValue(offer);
+    const selectedCourse = findCourse(courseValue);
+
     setEditingId(offer._id);
-
-    /*
-     * IMPORTANT:
-     * If old database data contains:
-     *
-     * /src/assets/images/...
-     *
-     * use the imported Vite image instead.
-     */
-
-    const correctImage =
-      getCourseImage(offer);
 
     setForm({
       title: offer.title || "",
 
-      courseName:
-        offer.courseName || "",
+      appliesTo: isAllCourses ? "all" : "selected",
 
-      courseSlug:
-        offer.courseSlug || "",
+      courseName: isAllCourses
+        ? "All Courses"
+        : selectedCourse?.name || "",
 
-      description:
-        offer.description || "",
+      courseSlug: isAllCourses
+        ? "All Courses"
+        : selectedCourse?.name || "",
 
-      image:
-        correctImage || "",
+      courseSlugs: isAllCourses
+        ? ["All Courses"]
+        : selectedCourse
+          ? [selectedCourse.name]
+          : [],
 
-      originalPrice:
-        offer.originalPrice || "",
+      description: offer.description || "",
+      image: getCourseImage(offer),
 
-      offerPrice:
-        offer.offerPrice || "",
+      // Hide previously saved zero prices in the edit form.
+      originalPrice: hasValidPrice(offer.originalPrice)
+        ? offer.originalPrice
+        : "",
 
-      discountPercentage:
-        offer.discountPercentage || "",
+      offerPrice: hasValidPrice(offer.offerPrice)
+        ? offer.offerPrice
+        : "",
 
-      buttonText:
-        offer.buttonText ||
-        "View Course",
+      discountPercentage: offer.discountPercentage ?? "",
 
-      buttonLink:
-        offer.buttonLink ||
-        "/courses",
+      buttonText: offer.buttonText || "View Course",
+      buttonLink: offer.buttonLink || "/courses",
 
-      isActive:
-        offer.isActive ?? true,
+      isActive: offer.isActive ?? true,
+      showPopup: offer.showPopup ?? true,
 
-      showPopup:
-        offer.showPopup ?? true,
+      startDate: offer.startDate
+        ? offer.startDate.slice(0, 10)
+        : "",
 
-      startDate:
-        offer.startDate
-          ? offer.startDate.slice(0, 10)
-          : "",
+      endDate: offer.endDate
+        ? offer.endDate.slice(0, 10)
+        : "",
 
-      endDate:
-        offer.endDate
-          ? offer.endDate.slice(0, 10)
-          : "",
-
-      priority:
-        offer.priority || 0,
+      priority: offer.priority ?? 0,
     });
 
     setShowForm(true);
@@ -537,85 +438,77 @@ const AdminOffers = () => {
   // ==========================================
   // DELETE OFFER
   // ==========================================
-const handleDelete = async (id) => {
-  toast(
-    (t) => (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
-          minWidth: "280px",
-        }}
-      >
-        <strong>
-          Are you sure you want to delete this offer?
-        </strong>
 
+  const handleDelete = (id) => {
+    toast(
+      (t) => (
         <div
           style={{
             display: "flex",
-            gap: "10px",
-            justifyContent: "flex-end",
+            flexDirection: "column",
+            gap: "12px",
           }}
         >
-          <button
-            onClick={() => toast.dismiss(t.id)}
+          <strong>
+            Are you sure you want to delete this offer?
+          </strong>
+
+          <div
             style={{
-              padding: "7px 14px",
-              border: "1px solid #ddd",
-              borderRadius: "6px",
-              background: "#fff",
-              cursor: "pointer",
+              display: "flex",
+              gap: "10px",
+              justifyContent: "flex-end",
             }}
           >
-            Cancel
-          </button>
+            <button
+              onClick={() => toast.dismiss(t.id)}
+              style={{
+                padding: "7px 14px",
+                border: "1px solid #ddd",
+                borderRadius: "6px",
+                background: "#fff",
+                cursor: "pointer",
+              }}
+            >
+              Cancel
+            </button>
 
-          <button
-            onClick={async () => {
-              toast.dismiss(t.id);
+            <button
+              onClick={async () => {
+                toast.dismiss(t.id);
 
-              try {
-                await offerService.deleteOffer(id);
+                try {
+                  await offerService.deleteOffer(id);
 
-                toast.success(
-                  "Offer deleted successfully"
-                );
-
-                await fetchOffers();
-              } catch (error) {
-                console.error(
-                  "Failed to delete offer:",
-                  error
-                );
-
-                toast.error(
-                  error.response?.data?.message ||
+                  toast.success("Offer deleted successfully");
+                  await fetchOffers();
+                } catch (error) {
+                  toast.error(
+                    error.response?.data?.message ||
                     "Failed to delete offer"
-                );
-              }
-            }}
-            style={{
-              padding: "7px 14px",
-              border: "none",
-              borderRadius: "6px",
-              background: "#ef4444",
-              color: "#fff",
-              cursor: "pointer",
-            }}
-          >
-            Delete
-          </button>
+                  );
+                }
+              }}
+              style={{
+                padding: "7px 14px",
+                border: "none",
+                borderRadius: "6px",
+                background: "#ef4444",
+                color: "#fff",
+                cursor: "pointer",
+              }}
+            >
+              Delete
+            </button>
+          </div>
         </div>
-      </div>
-    ),
-    {
-      duration: Infinity,
-      position: "top-right",
-    }
-  );
-};
+      ),
+      {
+        duration: Infinity,
+        position: "top-right",
+      }
+    );
+  };
 
   // ==========================================
   // TOGGLE ACTIVE STATUS
@@ -625,20 +518,12 @@ const handleDelete = async (id) => {
     try {
       await offerService.toggleStatus(id);
 
-      toast.success(
-        "Offer status updated"
-      );
-
+      toast.success("Offer status updated");
       await fetchOffers();
     } catch (error) {
-      console.error(
-        "Failed to update status:",
-        error
-      );
-
       toast.error(
         error.response?.data?.message ||
-          "Failed to update status"
+        "Failed to update status"
       );
     }
   };
@@ -651,20 +536,12 @@ const handleDelete = async (id) => {
     try {
       await offerService.togglePopup(id);
 
-      toast.success(
-        "Popup visibility updated"
-      );
-
+      toast.success("Popup visibility updated");
       await fetchOffers();
     } catch (error) {
-      console.error(
-        "Failed to update popup:",
-        error
-      );
-
       toast.error(
         error.response?.data?.message ||
-          "Failed to update popup"
+        "Failed to update popup"
       );
     }
   };
@@ -676,62 +553,40 @@ const handleDelete = async (id) => {
   return (
     <div className="admin-offers">
       <Toaster
-  position="top-right"
-  toastOptions={{
-    duration: 3000,
-  }}
-/>
+        position="top-right"
+        toastOptions={{ duration: 3000 }}
+      />
 
-      {/* =====================================
-          HEADER
-      ====================================== */}
+      {/* HEADER */}
 
       <div className="admin-offers-header">
-
         <div>
-          <h2>
-            Course Offers
-          </h2>
-
+          <h2>Course Offers</h2>
           <p>
-            Manage promotional offers shown
-            on the homepage.
+            Manage promotional offers shown on the homepage.
           </p>
         </div>
 
         <button
           className="offer-add-btn"
           onClick={() => {
-            setForm({
-              ...emptyForm,
-            });
-
+            setForm({ ...emptyForm });
             setEditingId(null);
             setShowForm(true);
           }}
         >
           <Plus size={18} />
-
           Add Offer
         </button>
-
       </div>
 
-      {/* =====================================
-          FORM
-      ====================================== */}
+      {/* CREATE / EDIT FORM */}
 
       {showForm && (
         <div className="offer-form-card">
-
-          {/* FORM HEADER */}
-
           <div className="offer-form-header">
-
             <h3>
-              {editingId
-                ? "Edit Offer"
-                : "Create New Offer"}
+              {editingId ? "Edit Offer" : "Create New Offer"}
             </h3>
 
             <button
@@ -741,161 +596,122 @@ const handleDelete = async (id) => {
             >
               <X size={20} />
             </button>
-
           </div>
 
-          {/* FORM */}
-
           <form onSubmit={handleSubmit}>
-
             <div className="offer-form-grid">
 
-              {/* TITLE */}
+              {/* OFFER TITLE */}
 
               <div className="offer-field full">
-
-                <label>
-                  Offer Title
-                </label>
+                <label>Offer Title</label>
 
                 <input
                   type="text"
                   name="title"
                   value={form.title}
                   onChange={handleChange}
-                  placeholder="Special Web Development Offer"
+                  placeholder="Christmas Special Offer"
                   required
                 />
-
               </div>
 
-              {/* COURSE */}
+              {/* COURSE DROPDOWN */}
 
-              <div className="offer-field">
-
-                <label>
-                  Course
-                </label>
+              <div className="offer-field full">
+                <label>Select Course</label>
 
                 <select
-                  value={form.courseName}
-                  onChange={
-                    handleCourseChange
+                  value={
+                    form.appliesTo === "all"
+                      ? "all"
+                      : form.courseName
                   }
+                  onChange={handleCourseDropdownChange}
                   required
                 >
-
                   <option value="">
-                    Select Course
+                    Choose a course
                   </option>
 
-                  {courses.map(
-                    (course) => (
-                      <option
-                        key={course.slug}
-                        value={course.name}
-                      >
-                        {course.name}
-                      </option>
-                    )
-                  )}
+                  <option value="all">
+                    All Courses
+                  </option>
 
+                  {courses.map((course) => (
+                    <option
+                      key={course.name}
+                      value={course.name}
+                    >
+                      {course.name}
+                    </option>
+                  ))}
                 </select>
 
-              </div>
+                {form.appliesTo === "all" && (
+                  <small>
+                    This offer will apply to all courses.
+                  </small>
+                )}
 
-              {/* COURSE SLUG */}
-
-              <div className="offer-field">
-
-                <label>
-                  Course Slug
-                </label>
-
-                <input
-                  type="text"
-                  name="courseSlug"
-                  value={form.courseSlug}
-                  onChange={handleChange}
-                  placeholder="web-designing"
-                  required
-                />
-
+                {form.appliesTo === "selected" &&
+                  form.courseName && (
+                    <small>
+                      Selected course: {form.courseName}
+                    </small>
+                  )}
               </div>
 
               {/* ORIGINAL PRICE */}
 
               <div className="offer-field">
-
-                <label>
-                  Original Price
-                </label>
+                <label>Original Price (Optional)</label>
 
                 <input
                   type="number"
                   name="originalPrice"
-                  value={
-                    form.originalPrice
-                  }
+                  value={form.originalPrice}
                   onChange={handleChange}
                   placeholder="20000"
                   min="0"
-                  required
                 />
-
               </div>
 
               {/* OFFER PRICE */}
 
               <div className="offer-field">
-
-                <label>
-                  Offer Price
-                </label>
+                <label>Offer Price (Optional)</label>
 
                 <input
                   type="number"
                   name="offerPrice"
-                  value={
-                    form.offerPrice
-                  }
+                  value={form.offerPrice}
                   onChange={handleChange}
                   placeholder="9999"
                   min="0"
-                  required
                 />
-
               </div>
 
               {/* DISCOUNT */}
 
               <div className="offer-field">
-
-                <label>
-                  Discount %
-                </label>
+                <label>Discount Percentage (%)</label>
 
                 <input
                   type="number"
                   name="discountPercentage"
-                  value={
-                    form.discountPercentage
-                  }
+                  value={form.discountPercentage}
                   onChange={handleChange}
-                  placeholder="50"
+                  placeholder="20"
                   min="0"
                   max="100"
                 />
-
               </div>
 
               {/* PRIORITY */}
 
               <div className="offer-field">
-
-                <label>
-                  Priority
-                </label>
+                <label>Priority</label>
 
                 <input
                   type="number"
@@ -904,60 +720,47 @@ const handleDelete = async (id) => {
                   onChange={handleChange}
                   min="0"
                 />
-
               </div>
 
               {/* DESCRIPTION */}
 
               <div className="offer-field full">
-
-                <label>
-                  Description
-                </label>
+                <label>Description</label>
 
                 <textarea
                   name="description"
-                  value={
-                    form.description
-                  }
+                  value={form.description}
                   onChange={handleChange}
-                  placeholder="Learn modern web development..."
+                  placeholder="Describe your special offer..."
                   rows="4"
                 />
-
               </div>
 
               {/* IMAGE */}
 
               <div className="offer-field full">
-
-                <label>
-                  Image URL
-                </label>
+                <label>Image URL</label>
 
                 <input
                   type="text"
                   name="image"
                   value={form.image}
                   onChange={handleChange}
-                  placeholder="/assets/course-image.jpg"
+                  placeholder="Course image URL"
                 />
 
                 {form.image && (
                   <div
                     style={{
                       marginTop: "10px",
+                      maxWidth: "220px",
                       borderRadius: "10px",
                       overflow: "hidden",
-                      maxWidth: "220px",
                     }}
                   >
                     <img
                       src={form.image}
-                      alt={
-                        form.courseName ||
-                        "Course"
-                      }
+                      alt="Offer"
                       style={{
                         width: "100%",
                         display: "block",
@@ -965,153 +768,99 @@ const handleDelete = async (id) => {
                       }}
                       onError={(e) => {
                         const fallback =
-                          courseImageMap[
-                            form.courseSlug
-                          ];
+                          findCourse(form.courseName)?.image;
 
-                        if (
-                          fallback &&
-                          e.currentTarget
-                            .src !== fallback
-                        ) {
-                          e.currentTarget.src =
-                            fallback;
+                        if (fallback) {
+                          e.currentTarget.src = fallback;
                         }
                       }}
                     />
                   </div>
                 )}
-
               </div>
 
               {/* BUTTON TEXT */}
 
               <div className="offer-field">
-
-                <label>
-                  Button Text
-                </label>
+                <label>Button Text</label>
 
                 <input
                   type="text"
                   name="buttonText"
-                  value={
-                    form.buttonText
-                  }
+                  value={form.buttonText}
                   onChange={handleChange}
                   placeholder="View Course"
                 />
-
               </div>
 
               {/* BUTTON LINK */}
 
               <div className="offer-field">
-
-                <label>
-                  Button Link
-                </label>
+                <label>Button Link</label>
 
                 <input
                   type="text"
                   name="buttonLink"
-                  value={
-                    form.buttonLink
-                  }
+                  value={form.buttonLink}
                   onChange={handleChange}
                   placeholder="/courses"
                 />
-
               </div>
 
               {/* START DATE */}
 
               <div className="offer-field">
-
-                <label>
-                  Start Date
-                </label>
+                <label>Start Date</label>
 
                 <input
                   type="date"
                   name="startDate"
-                  value={
-                    form.startDate
-                  }
+                  value={form.startDate}
                   onChange={handleChange}
                 />
-
               </div>
 
               {/* END DATE */}
 
               <div className="offer-field">
-
-                <label>
-                  End Date
-                </label>
+                <label>End Date</label>
 
                 <input
                   type="date"
                   name="endDate"
-                  value={
-                    form.endDate
-                  }
+                  value={form.endDate}
                   onChange={handleChange}
                 />
-
               </div>
-
             </div>
 
-            {/* =================================
-                CHECKBOXES
-            ================================== */}
+            {/* CHECKBOXES */}
 
             <div className="offer-checkboxes">
-
               <label>
-
                 <input
                   type="checkbox"
                   name="isActive"
-                  checked={
-                    form.isActive
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  checked={form.isActive}
+                  onChange={handleChange}
                 />
-
                 Active Offer
-
               </label>
 
               <label>
-
                 <input
                   type="checkbox"
                   name="showPopup"
-                  checked={
-                    form.showPopup
-                  }
-                  onChange={
-                    handleChange
-                  }
+                  checked={form.showPopup}
+                  onChange={handleChange}
                 />
-
                 Show on Homepage Popup
-
               </label>
-
             </div>
 
-            {/* =================================
-                FORM ACTIONS
-            ================================== */}
+            {/* FORM ACTIONS */}
 
             <div className="offer-form-actions">
-
               <button
                 type="button"
                 className="offer-cancel-btn"
@@ -1130,148 +879,78 @@ const handleDelete = async (id) => {
                   ? "Update Offer"
                   : "Create Offer"}
               </button>
-
             </div>
-
           </form>
-
         </div>
       )}
 
-      {/* =====================================
-          OFFER LIST
-      ====================================== */}
+      {/* OFFER LIST */}
 
       <div className="offer-list">
-
-        {/* LOADING */}
-
         {loading ? (
           <div className="offer-empty">
-
             Loading offers...
-
           </div>
-        )
-
-        /* NO OFFERS */
-
-        : offers.length === 0 ? (
-
+        ) : offers.length === 0 ? (
           <div className="offer-empty">
-
-            <h3>
-              No offers created yet
-            </h3>
+            <h3>No offers created yet</h3>
 
             <p>
-              Click "Add Offer" to create
-              your first course offer.
+              Click "Add Offer" to create your first course offer.
             </p>
-
           </div>
-
-        )
-
-        /* OFFERS */
-
-        : (
-
+        ) : (
           offers.map((offer) => {
+            const imageUrl = getCourseImage(offer);
 
-            const imageUrl =
-              getCourseImage(offer);
+            const selectedCourse =
+              offer.appliesTo === "all"
+                ? "All Courses"
+                : getOfferCourseValue(offer) || "Course";
 
             return (
               <div
                 className="offer-admin-card"
                 key={offer._id}
               >
-
-                {/* =================================
-                    IMAGE
-                ================================== */}
+                {/* IMAGE */}
 
                 <div className="offer-admin-image">
-
                   {imageUrl ? (
-
                     <img
                       src={imageUrl}
-                      alt={
-                        offer.courseName ||
-                        "Course offer"
-                      }
+                      alt={offer.title || "Course offer"}
                       onError={(e) => {
-
-                        /*
-                         * If the database contains
-                         * an old/broken image path,
-                         * automatically try the
-                         * correct imported image.
-                         */
-
                         const fallback =
-                          courseImageMap[
-                            offer.courseSlug
-                          ];
+                          findCourse(getOfferCourseValue(offer))?.image;
 
-                        if (
-                          fallback &&
-                          e.currentTarget
-                            .src !== fallback
-                        ) {
-                          e.currentTarget.src =
-                            fallback;
+                        if (fallback) {
+                          e.currentTarget.src = fallback;
                         } else {
-                          e.currentTarget.style.display =
-                            "none";
+                          e.currentTarget.style.display = "none";
                         }
                       }}
                     />
-
                   ) : (
-
                     <div className="offer-no-image">
                       OFFER
                     </div>
-
                   )}
 
-                  {offer.discountPercentage >
-                    0 && (
-
+                  {offer.discountPercentage > 0 && (
                     <span className="offer-discount">
-
-                      {offer.discountPercentage}
-                      % OFF
-
+                      {offer.discountPercentage}% OFF
                     </span>
-
                   )}
-
                 </div>
 
-                {/* =================================
-                    CONTENT
-                ================================== */}
+                {/* CONTENT */}
 
                 <div className="offer-admin-content">
-
-                  {/* TOP */}
-
                   <div className="offer-admin-top">
-
                     <div>
-
-                      <h3>
-                        {offer.title}
-                      </h3>
-
-                      <p>
-                        {offer.courseName}
-                      </p>
-
+                      <h3>{offer.title}</h3>
+                      <p>{selectedCourse}</p>
                     </div>
 
                     <span
@@ -1281,14 +960,9 @@ const handleDelete = async (id) => {
                           : "status inactive"
                       }
                     >
-                      {offer.isActive
-                        ? "Active"
-                        : "Inactive"}
+                      {offer.isActive ? "Active" : "Inactive"}
                     </span>
-
                   </div>
-
-                  {/* DESCRIPTION */}
 
                   <p className="offer-admin-description">
                     {offer.description}
@@ -1296,41 +970,66 @@ const handleDelete = async (id) => {
 
                   {/* PRICES */}
 
-                  <div className="offer-prices">
-
-                    <span className="original">
-                      ₹
-                      {Number(
-                        offer.originalPrice
-                      ).toLocaleString(
-                        "en-IN"
+                  {(hasValidPrice(offer.originalPrice) ||
+                    hasValidPrice(offer.offerPrice)) && (
+                    <div className="offer-prices">
+                      {hasValidPrice(offer.originalPrice) && (
+                        <span className="original">
+                          ₹
+                          {Number(
+                            offer.originalPrice
+                          ).toLocaleString("en-IN")}
+                        </span>
                       )}
-                    </span>
 
-                    <span className="offer-price">
-                      ₹
-                      {Number(
-                        offer.offerPrice
-                      ).toLocaleString(
-                        "en-IN"
+                      {hasValidPrice(offer.offerPrice) && (
+                        <span className="offer-price">
+                          ₹
+                          {Number(
+                            offer.offerPrice
+                          ).toLocaleString("en-IN")}
+                        </span>
                       )}
-                    </span>
 
-                  </div>
+                      {offer.discountPercentage > 0 && (
+                        <span>
+                          {offer.discountPercentage}% discount
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* OFFER DATES */}
+
+                  {(offer.startDate || offer.endDate) && (
+                    <p
+                      style={{
+                        fontSize: "13px",
+                        color: "#666",
+                      }}
+                    >
+                      {offer.startDate
+                        ? `From: ${new Date(
+                            offer.startDate
+                          ).toLocaleDateString("en-IN")}`
+                        : "No start date"}
+
+                      {" — "}
+
+                      {offer.endDate
+                        ? `Until: ${new Date(
+                            offer.endDate
+                          ).toLocaleDateString("en-IN")}`
+                        : "No end date"}
+                    </p>
+                  )}
 
                   {/* ACTIONS */}
 
                   <div className="offer-admin-actions">
-
-                    {/* ACTIVE / INACTIVE */}
-
                     <button
                       type="button"
-                      onClick={() =>
-                        handleToggle(
-                          offer._id
-                        )
-                      }
+                      onClick={() => handleToggle(offer._id)}
                     >
                       <Power size={16} />
 
@@ -1339,14 +1038,10 @@ const handleDelete = async (id) => {
                         : "Enable"}
                     </button>
 
-                    {/* POPUP */}
-
                     <button
                       type="button"
                       onClick={() =>
-                        handleTogglePopup(
-                          offer._id
-                        )
+                        handleTogglePopup(offer._id)
                       }
                     >
                       {offer.showPopup
@@ -1354,49 +1049,31 @@ const handleDelete = async (id) => {
                         : "Show Popup"}
                     </button>
 
-                    {/* EDIT */}
-
                     <button
                       type="button"
-                      onClick={() =>
-                        handleEdit(
-                          offer
-                        )
-                      }
+                      onClick={() => handleEdit(offer)}
                     >
                       <Pencil size={16} />
-
                       Edit
                     </button>
-
-                    {/* DELETE */}
 
                     <button
                       type="button"
                       className="delete"
                       onClick={() =>
-                        handleDelete(
-                          offer._id
-                        )
+                        handleDelete(offer._id)
                       }
                     >
                       <Trash2 size={16} />
-
                       Delete
                     </button>
-
                   </div>
-
                 </div>
-
               </div>
             );
           })
-
         )}
-
       </div>
-
     </div>
   );
 };

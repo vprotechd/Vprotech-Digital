@@ -27,8 +27,8 @@
 .whatsapp-icon-wrap {
   position: relative;
   display: flex;
-  width: 70px;      /* was 84px */
-  height: 70px;
+  width: 65px;      /* was 84px */
+  height: 65px;
 
   filter:
     drop-shadow(3px 0 0 #fff)

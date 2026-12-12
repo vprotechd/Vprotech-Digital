@@ -1,3 +1,4 @@
+
 import {
   useEffect,
   useRef,
@@ -40,7 +41,6 @@ import matlabImage from "../assets/images/courses/matlab.jpg";
 import embeddedSystemImage from "../assets/images/courses/embedded-system.jpg";
 import roboticsImage from "../assets/images/courses/robotics.jpg";
 
-
 import fullStackImage from "../assets/images/courses/fulls.jpg";
 import ethicalHackingImage from "../assets/images/courses/ethical.jpg";
 import cyberSecurityImage from "../assets/images/courses/cyber.jpg";
@@ -62,35 +62,34 @@ const courseImages = {
   "web-designing": webDesigningImage,
   "digital-marketing": digitalMarketingImage,
   "java-python": javaPythonImage,
-  "javascript": javascriptImage,
+  javascript: javascriptImage,
   "machine-learning": machineLearningImage,
-  "iot": iotImage,
-  "networking": networkingImage,
+  iot: iotImage,
+  networking: networkingImage,
   "data-science": dataScienceImage,
   "artificial-intelligence": artificialIntelligenceImage,
   "autocad-mechanical": autocadMechanicalImage,
   "autocad-civil": autocadCivilImage,
-  "solidworks": solidworksImage,
-  "catia": catiaImage,
-  "creo": creoImage,
+  solidworks: solidworksImage,
+  catia: catiaImage,
+  creo: creoImage,
   "staad-pro": staadProImage,
-  "revit": revitImage,
-  "matlab": matlabImage,
+  revit: revitImage,
+  matlab: matlabImage,
   "embedded-system": embeddedSystemImage,
-  "robotics": roboticsImage,
-  
+  robotics: roboticsImage,
 
-"full-stack": fullStackImage,
-"ethical-hacking": ethicalHackingImage,
-"cyber-security": cyberSecurityImage,
-"data-analytics": dataAnalyticsImage,
-"web-graphics": webGraphicsImage,
-"app-development": appDevelopmentImage,
-"flutter": flutterImage,
-"primavera": primaveraImage,
-"etabs": etabsImage,
-"vlsi-vhdl": vlsiVhdlImage,
-"plc-scada": plcScadaImage,
+  "full-stack": fullStackImage,
+  "ethical-hacking": ethicalHackingImage,
+  "cyber-security": cyberSecurityImage,
+  "data-analytics": dataAnalyticsImage,
+  "web-graphics": webGraphicsImage,
+  "app-development": appDevelopmentImage,
+  flutter: flutterImage,
+  primavera: primaveraImage,
+  etabs: etabsImage,
+  "vlsi-vhdl": vlsiVhdlImage,
+  "plc-scada": plcScadaImage,
 };
 
 // ======================================================
@@ -114,6 +113,24 @@ const getCourseImage = (offer) => {
   }
 
   return image;
+};
+
+// ======================================================
+// CHECK WHETHER PRICE SHOULD BE DISPLAYED
+// ======================================================
+
+const hasValidPrice = (price) => {
+  if (
+    price === null ||
+    price === undefined ||
+    price === ""
+  ) {
+    return false;
+  }
+
+  const numericPrice = Number(price);
+
+  return Number.isFinite(numericPrice) && numericPrice > 0;
 };
 
 // ======================================================
@@ -144,6 +161,7 @@ const OffersPopup = () => {
         }
 
         const responseData = response.data;
+
         const activeOffers = Array.isArray(responseData)
           ? responseData
           : Array.isArray(responseData?.data)
@@ -157,9 +175,7 @@ const OffersPopup = () => {
         setOffers(activeOffers);
         setCurrentIndex(0);
 
-        // =================================================
         // FIRST POPUP — 6 SECONDS
-        // =================================================
 
         firstPopupTimerRef.current = setTimeout(() => {
           if (cancelled) {
@@ -198,16 +214,14 @@ const OffersPopup = () => {
   // ====================================================
 
   useEffect(() => {
-    if (!visible) {
-      return;
-    }
-
-    if (offers.length <= 1) {
+    if (!visible || offers.length <= 1) {
       return;
     }
 
     const autoSlideTimer = setInterval(() => {
-      setCurrentIndex((previous) => (previous + 1) % offers.length);
+      setCurrentIndex(
+        (previous) => (previous + 1) % offers.length
+      );
     }, 3000);
 
     return () => {
@@ -227,9 +241,7 @@ const OffersPopup = () => {
       repeatTimerRef.current = null;
     }
 
-    // ==================================================
     // SHOW AGAIN AFTER 20 SECONDS
-    // ==================================================
 
     repeatTimerRef.current = setTimeout(() => {
       setCurrentIndex(0);
@@ -242,7 +254,9 @@ const OffersPopup = () => {
   // ====================================================
 
   const nextOffer = () => {
-    setCurrentIndex((previous) => (previous + 1) % offers.length);
+    setCurrentIndex(
+      (previous) => (previous + 1) % offers.length
+    );
   };
 
   const previousOffer = () => {
@@ -262,13 +276,20 @@ const OffersPopup = () => {
   const offer = offers[currentIndex];
   const imageUrl = getCourseImage(offer);
 
+  // PRICE VALIDATION
+
+  const hasOriginalPrice = hasValidPrice(offer.originalPrice);
+  const hasOfferPrice = hasValidPrice(offer.offerPrice);
+
   // ====================================================
   // RENDER
   // ====================================================
 
   return (
     <div className="offers-popup">
+
       {/* CLOSE BUTTON */}
+
       <button
         className="offers-popup-close"
         onClick={closePopup}
@@ -279,6 +300,7 @@ const OffersPopup = () => {
       </button>
 
       {/* OFFER IMAGE */}
+
       <div className="offers-popup-image">
         {imageUrl ? (
           <img
@@ -287,7 +309,10 @@ const OffersPopup = () => {
             onError={(event) => {
               const fallback = courseImages[offer.courseSlug];
 
-              if (fallback && event.currentTarget.src !== fallback) {
+              if (
+                fallback &&
+                event.currentTarget.src !== fallback
+              ) {
                 event.currentTarget.src = fallback;
               }
             }}
@@ -306,26 +331,51 @@ const OffersPopup = () => {
       </div>
 
       {/* OFFER CONTENT */}
+
       <div className="offers-popup-content">
-        <span className="offers-popup-label">SPECIAL COURSE OFFER</span>
+
+        <span className="offers-popup-label">
+          SPECIAL COURSE OFFER
+        </span>
 
         <h2>{offer.title}</h2>
 
         <h3>{offer.courseName}</h3>
 
-        {offer.description && <p>{offer.description}</p>}
+        {offer.description && (
+          <p>{offer.description}</p>
+        )}
 
-        <div className="offers-popup-price">
-          <span className="old-price">
-            ₹{Number(offer.originalPrice).toLocaleString("en-IN")}
-          </span>
+        {/* OFFER PRICES */}
 
-          <span className="new-price">
-            ₹{Number(offer.offerPrice).toLocaleString("en-IN")}
-          </span>
-        </div>
+        {(hasOriginalPrice || hasOfferPrice) && (
+          <div className="offers-popup-price">
+
+            {hasOriginalPrice && (
+              <span className="old-price">
+                ₹
+                {Number(offer.originalPrice).toLocaleString(
+                  "en-IN"
+                )}
+              </span>
+            )}
+
+            {hasOfferPrice && (
+              <span className="new-price">
+                ₹
+                {Number(offer.offerPrice).toLocaleString(
+                  "en-IN"
+                )}
+              </span>
+            )}
+
+          </div>
+        )}
+
+        {/* BUTTONS */}
 
         <div className="offers-popup-buttons">
+
           <a
             href={offer.buttonLink || "/courses"}
             className="offers-popup-button"
@@ -334,16 +384,22 @@ const OffersPopup = () => {
             <ArrowRight size={18} />
           </a>
 
-          <a href="/register" className="offers-popup-register-button">
+          <a
+            href="/register"
+            className="offers-popup-register-button"
+          >
             <UserPlus size={18} />
             Register Now
           </a>
+
         </div>
       </div>
 
       {/* NAVIGATION */}
+
       {offers.length > 1 && (
         <div className="offers-popup-navigation">
+
           <button
             onClick={previousOffer}
             aria-label="Previous offer"
@@ -357,18 +413,26 @@ const OffersPopup = () => {
               <button
                 key={index}
                 type="button"
-                className={index === currentIndex ? "active" : ""}
+                className={
+                  index === currentIndex ? "active" : ""
+                }
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to offer ${index + 1}`}
               />
             ))}
           </div>
 
-          <button onClick={nextOffer} aria-label="Next offer" type="button">
+          <button
+            onClick={nextOffer}
+            aria-label="Next offer"
+            type="button"
+          >
             ›
           </button>
+
         </div>
       )}
+
     </div>
   );
 };
