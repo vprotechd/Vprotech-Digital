@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const offerSchema = new mongoose.Schema(
@@ -8,15 +9,26 @@ const offerSchema = new mongoose.Schema(
       trim: true,
     },
 
+    appliesTo: {
+      type: String,
+      enum: ["selected", "all"],
+      default: "selected",
+    },
+
+    courseSlugs: {
+      type: [String],
+      default: [],
+    },
+
     courseName: {
       type: String,
-      required: true,
+      default: "",
       trim: true,
     },
 
     courseSlug: {
       type: String,
-      required: true,
+      default: "",
       trim: true,
     },
 
@@ -32,13 +44,13 @@ const offerSchema = new mongoose.Schema(
 
     originalPrice: {
       type: Number,
-      required: true,
+      default: null,
       min: 0,
     },
 
     offerPrice: {
       type: Number,
-      required: true,
+      default: null,
       min: 0,
     },
 
@@ -59,13 +71,11 @@ const offerSchema = new mongoose.Schema(
       default: "/courses",
     },
 
-    // IMPORTANT
     isActive: {
       type: Boolean,
       default: true,
     },
 
-    // IMPORTANT
     showPopup: {
       type: Boolean,
       default: true,
@@ -96,6 +106,42 @@ const offerSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
+
+// ============================================
+// COURSE VALIDATION AND NORMALIZATION
+// ============================================
+
+offerSchema.pre("validate", function () {
+  if (this.appliesTo === "all") {
+    this.courseName = "All Courses";
+    this.courseSlug = "All Courses";
+    this.courseSlugs = ["All Courses"];
+
+    return;
+  }
+
+  if (this.appliesTo === "selected") {
+    const selectedName =
+      this.courseName?.trim() ||
+      this.courseSlug?.trim() ||
+      this.courseSlugs?.[0]?.trim() ||
+      "";
+
+    if (!selectedName) {
+      this.invalidate(
+        "courseSlug",
+        "Please select a course"
+      );
+
+      return;
+    }
+
+    // Course name is also used as the slug.
+    this.courseName = selectedName;
+    this.courseSlug = selectedName;
+    this.courseSlugs = [selectedName];
+  }
+});
 
 const Offer = mongoose.model("Offer", offerSchema);
 

@@ -1,105 +1,261 @@
+
 import asyncHandler from "express-async-handler";
+import mongoose from "mongoose";
 import Offer from "../models/Offer.js";
 
-export const getPopupOffers = asyncHandler(async (req, res) => {
-  try {
-    res.set("Cache-Control", "no-store");
+// ======================================================
+// HELPERS
+// ======================================================
 
-    const now = new Date();
+const throwBadRequest = (message) => {
+  const error = new Error(message);
+  error.statusCode = 400;
+  throw error;
+};
 
-    console.log("====================================");
-    console.log("POPUP OFFERS");
-    console.log("Current time:", now);
-
-    // Get all offers first for debugging
-    const allOffers = await Offer.find({})
-      .select(
-        "title isActive showPopup startDate endDate priority"
-      )
-      .lean();
-
-    console.log("Total offers:", allOffers.length);
-
-    console.log(
-      "Offers:",
-      allOffers.map((offer) => ({
-        id: offer._id,
-        title: offer.title,
-        isActive: offer.isActive,
-        showPopup: offer.showPopup,
-        startDate: offer.startDate,
-        endDate: offer.endDate,
-      }))
-    );
-
-    const offers = await Offer.find({
-      // Match the admin UI defaults for older records while respecting explicit opt-outs.
-      isActive: { $ne: false },
-      showPopup: { $ne: false },
-
-      // Start date
-      $and: [
-        {
-          $or: [
-            { startDate: null },
-            { startDate: { $exists: false } },
-            { startDate: { $lte: now } },
-          ],
-        },
-
-        // End date
-        {
-          $or: [
-            { endDate: null },
-            { endDate: { $exists: false } },
-            { endDate: { $gte: now } },
-          ],
-        },
-      ],
-    })
-      .sort({
-        priority: -1,
-        createdAt: -1,
-      })
-      .select("-createdBy -__v")
-      .lean();
-
-    console.log("Popup eligible offers:", offers.length);
-    console.log("====================================");
-
-    res.status(200).json({
-      success: true,
-      count: offers.length,
-      data: offers,
-    });
-  } catch (error) {
-    console.error("Get popup offers error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Failed to fetch popup offers",
-      error: error.message,
-    });
+const parseBoolean = (value, defaultValue = true) => {
+  if (value === undefined || value === null || value === "") {
+    return defaultValue;
   }
+
+  return value === true || value === "true";
+};
+
+// Generate slug from course name when one is not supplied.
+const generateSlug = (name = "") => {
+  return String(name)
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+};
+
+// Only one course OR all courses.
+const normalizeCourseSelection = (body, existingOffer = null) => {
+  const appliesTo =
+    body.appliesTo !== undefined
+      ? body.appliesTo
+      : existingOffer?.appliesTo || "selected";
+
+  if (!["selected", "all"].includes(appliesTo)) {
+    throwBadRequest("Invalid offer application type");
+  }
+
+  // ALL COURSES
+  if (appliesTo === "all") {
+    return {
+      appliesTo: "all",
+      courseName: "All Courses",
+      courseSlug: "",
+      courseSlugs: [],
+    };
+  }
+
+  // SINGLE COURSE
+  const courseName =
+    body.courseName !== undefined
+      ? String(body.courseName).trim()
+      : existingOffer?.courseName || "";
+
+  let courseSlug =
+    body.courseSlug !== undefined
+      ? String(body.courseSlug).trim()
+      : existingOffer?.courseSlug || "";
+
+  // Support older records that only contain courseSlugs.
+  if (!courseSlug && Array.isArray(body.courseSlugs)) {
+    courseSlug = body.courseSlugs[0] || "";
+  }
+
+  if (!courseSlug && existingOffer?.courseSlugs?.length) {
+    courseSlug = existingOffer.courseSlugs[0];
+  }
+
+  // Generate slug from course name if necessary.
+  if (!courseSlug && courseName) {
+    courseSlug = generateSlug(courseName);
+  }
+
+  if (!courseName || !courseSlug) {
+    throwBadRequest("Please select a course");
+  }
+
+  return {
+    appliesTo: "selected",
+    courseName,
+    courseSlug,
+    courseSlugs: [courseSlug],
+  };
+};
+
+const getOfferPricing = ({
+  originalPrice,
+  offerPrice,
+  discountPercentage,
+}) => {
+  const hasOriginalPrice =
+    originalPrice !== undefined &&
+    originalPrice !== null &&
+    originalPrice !== "";
+
+  const hasOfferPrice =
+    offerPrice !== undefined &&
+    offerPrice !== null &&
+    offerPrice !== "";
+
+  const hasDiscount =
+    discountPercentage !== undefined &&
+    discountPercentage !== null &&
+    discountPercentage !== "";
+
+  const original = hasOriginalPrice ? Number(originalPrice) : null;
+  const discounted = hasOfferPrice ? Number(offerPrice) : null;
+
+  let discount = hasDiscount ? Number(discountPercentage) : 0;
+
+  if (
+    (original !== null && !Number.isFinite(original)) ||
+    (discounted !== null && !Number.isFinite(discounted)) ||
+    !Number.isFinite(discount)
+  ) {
+    throwBadRequest("Invalid offer pricing values");
+  }
+
+  if (original !== null && original < 0) {
+    throwBadRequest("Original price cannot be negative");
+  }
+
+  if (discounted !== null && discounted < 0) {
+    throwBadRequest("Offer price cannot be negative");
+  }
+
+  if (discount < 0 || discount > 100) {
+    throwBadRequest("Discount percentage must be between 0 and 100");
+  }
+
+  if (
+    original !== null &&
+    discounted !== null &&
+    discounted > original
+  ) {
+    throwBadRequest("Offer price cannot be greater than original price");
+  }
+
+  if (original !== null && discounted !== null && !hasDiscount) {
+    discount =
+      original > 0
+        ? Math.round(((original - discounted) / original) * 100)
+        : 0;
+  }
+
+  return {
+    originalPrice: original,
+    offerPrice: discounted,
+    discountPercentage: discount,
+  };
+};
+
+const validateDates = (startDate, endDate) => {
+  const start = startDate ? new Date(startDate) : null;
+  const end = endDate ? new Date(endDate) : null;
+
+  if (
+    (start && Number.isNaN(start.getTime())) ||
+    (end && Number.isNaN(end.getTime()))
+  ) {
+    throwBadRequest("Invalid offer date");
+  }
+
+  if (start && end && end < start) {
+    throwBadRequest("End date cannot be before start date");
+  }
+
+  return { start, end };
+};
+
+const normalizeOffer = (offer) => {
+  const courseSlug =
+    offer.courseSlug ||
+    offer.courseSlugs?.[0] ||
+    "";
+
+  return {
+    ...offer,
+    appliesTo: offer.appliesTo || "selected",
+    courseName:
+      offer.appliesTo === "all"
+        ? "All Courses"
+        : offer.courseName || "",
+    courseSlug:
+      offer.appliesTo === "all" ? "" : courseSlug,
+    courseSlugs:
+      offer.appliesTo === "all"
+        ? []
+        : courseSlug
+          ? [courseSlug]
+          : [],
+  };
+};
+
+// ======================================================
+// GET POPUP OFFERS
+// GET /api/offers/popup
+// ======================================================
+
+export const getPopupOffers = asyncHandler(async (req, res) => {
+  res.set("Cache-Control", "no-store");
+
+  const now = new Date();
+
+  const offers = await Offer.find({
+    isActive: { $ne: false },
+    showPopup: { $ne: false },
+
+    $and: [
+      {
+        $or: [
+          { startDate: null },
+          { startDate: { $exists: false } },
+          { startDate: { $lte: now } },
+        ],
+      },
+      {
+        $or: [
+          { endDate: null },
+          { endDate: { $exists: false } },
+          { endDate: { $gte: now } },
+        ],
+      },
+    ],
+  })
+    .sort({ priority: -1, createdAt: -1 })
+    .select("-createdBy -__v")
+    .lean();
+
+  res.status(200).json({
+    success: true,
+    count: offers.length,
+    data: offers.map(normalizeOffer),
+  });
 });
 
 // ======================================================
 // GET ALL OFFERS - ADMIN
 // GET /api/offers/admin/all
 // ======================================================
+
 export const getAdminOffers = asyncHandler(async (req, res) => {
   const offers = await Offer.find()
-    .sort({
-      priority: -1,
-      createdAt: -1,
-    })
+    .sort({ priority: -1, createdAt: -1 })
     .populate("createdBy", "name email")
-    .select("-__v");
+    .select("-__v")
+    .lean();
 
   res.status(200).json({
     success: true,
     count: offers.length,
-    data: offers,
+    data: offers.map(normalizeOffer),
   });
 });
 
@@ -107,7 +263,12 @@ export const getAdminOffers = asyncHandler(async (req, res) => {
 // GET SINGLE OFFER - ADMIN
 // GET /api/offers/:id
 // ======================================================
+
 export const getOfferById = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    throwBadRequest("Invalid offer ID");
+  }
+
   const offer = await Offer.findById(req.params.id);
 
   if (!offer) {
@@ -117,7 +278,7 @@ export const getOfferById = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     success: true,
-    data: offer,
+    data: normalizeOffer(offer.toObject()),
   });
 });
 
@@ -125,11 +286,10 @@ export const getOfferById = asyncHandler(async (req, res) => {
 // CREATE OFFER - ADMIN
 // POST /api/offers
 // ======================================================
+
 export const createOffer = asyncHandler(async (req, res) => {
   const {
     title,
-    courseName,
-    courseSlug,
     description,
     image,
     originalPrice,
@@ -137,81 +297,45 @@ export const createOffer = asyncHandler(async (req, res) => {
     discountPercentage,
     buttonText,
     buttonLink,
-    isActive,
-    showPopup,
     startDate,
     endDate,
     priority,
   } = req.body;
 
-  // Required fields
-  if (!title || !courseName || !courseSlug) {
-    res.status(400);
-    throw new Error(
-      "Title, course name and course slug are required"
-    );
+  if (!title || !String(title).trim()) {
+    throwBadRequest("Offer title is required");
   }
 
-  // Validate prices
-  if (
-    originalPrice === undefined ||
-    originalPrice === null ||
-    offerPrice === undefined ||
-    offerPrice === null
-  ) {
-    res.status(400);
-    throw new Error("Original price and offer price are required");
-  }
+  const courseSelection = normalizeCourseSelection(req.body);
 
-  if (Number(offerPrice) > Number(originalPrice)) {
-    res.status(400);
-    throw new Error(
-      "Offer price cannot be greater than original price"
-    );
-  }
+  const pricing = getOfferPricing({
+    originalPrice,
+    offerPrice,
+    discountPercentage,
+  });
 
-  // Calculate discount automatically if not supplied
-  let calculatedDiscount = Number(discountPercentage);
-
-  if (
-    discountPercentage === undefined ||
-    discountPercentage === null ||
-    discountPercentage === ""
-  ) {
-    calculatedDiscount =
-      Number(originalPrice) > 0
-        ? Math.round(
-            ((Number(originalPrice) - Number(offerPrice)) /
-              Number(originalPrice)) *
-              100
-          )
-        : 0;
-  }
+  const { start, end } = validateDates(startDate, endDate);
 
   const offer = await Offer.create({
-    title,
-    courseName,
-    courseSlug,
+    title: String(title).trim(),
+
+    ...courseSelection,
+    ...pricing,
+
     description: description || "",
     image: image || "",
-    originalPrice: Number(originalPrice),
-    offerPrice: Number(offerPrice),
-    discountPercentage: calculatedDiscount,
+
     buttonText: buttonText || "View Course",
     buttonLink: buttonLink || "/courses",
-   isActive:
-  isActive === undefined
-    ? true
-    : isActive === true || isActive === "true",
 
-showPopup:
-  showPopup === undefined
-    ? true
-    : showPopup === true || showPopup === "true",
-    startDate: startDate || null,
-    endDate: endDate || null,
+    isActive: parseBoolean(req.body.isActive, true),
+    showPopup: parseBoolean(req.body.showPopup, true),
+
+    startDate: start,
+    endDate: end,
+
     priority: Number(priority) || 0,
-    createdBy: req.user._id,
+    createdBy: req.user?._id,
   });
 
   res.status(201).json({
@@ -225,7 +349,12 @@ showPopup:
 // UPDATE OFFER - ADMIN
 // PUT /api/offers/:id
 // ======================================================
+
 export const updateOffer = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    throwBadRequest("Invalid offer ID");
+  }
+
   const offer = await Offer.findById(req.params.id);
 
   if (!offer) {
@@ -235,8 +364,6 @@ export const updateOffer = asyncHandler(async (req, res) => {
 
   const {
     title,
-    courseName,
-    courseSlug,
     description,
     image,
     originalPrice,
@@ -244,78 +371,82 @@ export const updateOffer = asyncHandler(async (req, res) => {
     discountPercentage,
     buttonText,
     buttonLink,
-    isActive,
-    showPopup,
     startDate,
     endDate,
     priority,
   } = req.body;
 
-  if (title !== undefined) offer.title = title;
-  if (courseName !== undefined) offer.courseName = courseName;
-  if (courseSlug !== undefined) offer.courseSlug = courseSlug;
+  if (title !== undefined) {
+    if (!String(title).trim()) {
+      throwBadRequest("Offer title is required");
+    }
+
+    offer.title = String(title).trim();
+  }
+
+  // Update course selection when selection fields are supplied.
+  if (
+    req.body.appliesTo !== undefined ||
+    req.body.courseSlug !== undefined ||
+    req.body.courseName !== undefined ||
+    req.body.courseSlugs !== undefined
+  ) {
+    const courseSelection = normalizeCourseSelection(
+      req.body,
+      offer
+    );
+
+    Object.assign(offer, courseSelection);
+  }
+
   if (description !== undefined) offer.description = description;
   if (image !== undefined) offer.image = image;
+  if (buttonText !== undefined) offer.buttonText = buttonText;
+  if (buttonLink !== undefined) offer.buttonLink = buttonLink;
 
-  if (originalPrice !== undefined) {
-    offer.originalPrice = Number(originalPrice);
+  if (req.body.isActive !== undefined) {
+    offer.isActive = parseBoolean(req.body.isActive);
   }
 
-  if (offerPrice !== undefined) {
-    offer.offerPrice = Number(offerPrice);
+  if (req.body.showPopup !== undefined) {
+    offer.showPopup = parseBoolean(req.body.showPopup);
   }
 
-  if (offer.originalPrice < offer.offerPrice) {
-    res.status(400);
-    throw new Error(
-      "Offer price cannot be greater than original price"
-    );
-  }
-
-  // Recalculate discount when prices change
   if (
     originalPrice !== undefined ||
-    offerPrice !== undefined
+    offerPrice !== undefined ||
+    discountPercentage !== undefined
   ) {
-    offer.discountPercentage =
-      offer.originalPrice > 0
-        ? Math.round(
-            ((offer.originalPrice - offer.offerPrice) /
-              offer.originalPrice) *
-              100
-          )
-        : 0;
-  } else if (discountPercentage !== undefined) {
-    offer.discountPercentage = Number(discountPercentage);
+    const pricing = getOfferPricing({
+      originalPrice:
+        originalPrice !== undefined
+          ? originalPrice
+          : offer.originalPrice,
+
+      offerPrice:
+        offerPrice !== undefined
+          ? offerPrice
+          : offer.offerPrice,
+
+      discountPercentage:
+        discountPercentage !== undefined
+          ? discountPercentage
+          : offer.discountPercentage,
+    });
+
+    Object.assign(offer, pricing);
   }
 
-  if (buttonText !== undefined) {
-    offer.buttonText = buttonText;
-  }
+  const newStartDate =
+    startDate !== undefined ? startDate : offer.startDate;
 
-  if (buttonLink !== undefined) {
-    offer.buttonLink = buttonLink;
-  }
+  const newEndDate =
+    endDate !== undefined ? endDate : offer.endDate;
 
-  if (isActive !== undefined) {
-    offer.isActive =
-      isActive === true ||
-      isActive === "true";
-  }
+  const { start, end } = validateDates(newStartDate, newEndDate);
 
-  if (showPopup !== undefined) {
-    offer.showPopup =
-      showPopup === true ||
-      showPopup === "true";
-  }
-
-  if (startDate !== undefined) {
-    offer.startDate = startDate || null;
-  }
-
-  if (endDate !== undefined) {
-    offer.endDate = endDate || null;
-  }
+  offer.startDate = start;
+  offer.endDate = end;
 
   if (priority !== undefined) {
     offer.priority = Number(priority) || 0;
@@ -334,7 +465,12 @@ export const updateOffer = asyncHandler(async (req, res) => {
 // DELETE OFFER - ADMIN
 // DELETE /api/offers/:id
 // ======================================================
+
 export const deleteOffer = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    throwBadRequest("Invalid offer ID");
+  }
+
   const offer = await Offer.findById(req.params.id);
 
   if (!offer) {
@@ -354,52 +490,52 @@ export const deleteOffer = asyncHandler(async (req, res) => {
 // TOGGLE ACTIVE STATUS - ADMIN
 // PATCH /api/offers/:id/toggle
 // ======================================================
-export const toggleOfferStatus = asyncHandler(
-  async (req, res) => {
-    const offer = await Offer.findById(req.params.id);
 
-    if (!offer) {
-      res.status(404);
-      throw new Error("Offer not found");
-    }
-
-    offer.isActive = !offer.isActive;
-
-    await offer.save();
-
-    res.status(200).json({
-      success: true,
-      message: `Offer ${
-        offer.isActive ? "activated" : "deactivated"
-      } successfully`,
-      data: offer,
-    });
+export const toggleOfferStatus = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    throwBadRequest("Invalid offer ID");
   }
-);
+
+  const offer = await Offer.findById(req.params.id);
+
+  if (!offer) {
+    res.status(404);
+    throw new Error("Offer not found");
+  }
+
+  offer.isActive = !offer.isActive;
+  await offer.save();
+
+  res.status(200).json({
+    success: true,
+    message: `Offer ${offer.isActive ? "activated" : "deactivated"} successfully`,
+    data: offer,
+  });
+});
 
 // ======================================================
-// TOGGLE POPUP - ADMIN
+// TOGGLE POPUP VISIBILITY - ADMIN
 // PATCH /api/offers/:id/toggle-popup
 // ======================================================
-export const toggleOfferPopup = asyncHandler(
-  async (req, res) => {
-    const offer = await Offer.findById(req.params.id);
 
-    if (!offer) {
-      res.status(404);
-      throw new Error("Offer not found");
-    }
-
-    offer.showPopup = !offer.showPopup;
-
-    await offer.save();
-
-    res.status(200).json({
-      success: true,
-      message: `Popup ${
-        offer.showPopup ? "enabled" : "disabled"
-      } successfully`,
-      data: offer,
-    });
+export const toggleOfferPopup = asyncHandler(async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    throwBadRequest("Invalid offer ID");
   }
-);
+
+  const offer = await Offer.findById(req.params.id);
+
+  if (!offer) {
+    res.status(404);
+    throw new Error("Offer not found");
+  }
+
+  offer.showPopup = !offer.showPopup;
+  await offer.save();
+
+  res.status(200).json({
+    success: true,
+    message: `Popup ${offer.showPopup ? "enabled" : "disabled"} successfully`,
+    data: offer,
+  });
+});
